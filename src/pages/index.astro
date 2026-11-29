@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Frame from '../components/Frame.astro';
+import MediaScript from '../components/MediaScript.astro';
+import hero from '../data/hero.json';
 import ProjectCard from '../components/ProjectCard.astro';
 import PostCard from '../components/PostCard.astro';
 import ContactForm from '../components/ContactForm.astro';
@@ -17,6 +19,9 @@ const wall = projects.slice(0, 6);
 const fmt: Record<string, string> = { 'ai-video-production': '16:9', 'ai-commercial-ads': '16:9', 'ugc-video-ads': '9:16', 'fashion-campaigns': '9:16', 'product-photography': '1:1' };
 const lanes = services.filter((s) => s.id !== 'digital-qr-menus');
 const s = settings.social;
+/* Hero showcase media (managed in the CMS under "Home hero videos"); empty = the original animated frames */
+const hf: any[] = hero.frames;
+const hv = (f: any) => (f.video || f.videoWebm ? { mp4: f.video, webm: f.videoWebm, mobile: f.videoMobile } : null);
 
 const ld = [{
   '@context': 'https://schema.org', '@type': 'ProfessionalService',
@@ -33,7 +38,12 @@ const items = menuData.items.map((i: any) => ({ ...i, image: u(i.image) }));
 const cats = ['All', ...new Set(items.map((i: any) => i.category))] as string[];
 const menu = Object.fromEntries(cats.map((k) => [k, k === 'All' ? items : items.filter((i: any) => i.category === k)]));
 const fmt2: Record<string, string> = { ...fmt, 'professional-video-editing': 'Edit', 'real-estate-video': '16:9', 'doctor-healthcare-video': '9:16' };
-const industry = ['real-estate-video', 'doctor-healthcare-video', 'professional-video-editing'].map((id) => services.find((x) => x.id === id)).filter(Boolean);
+/* Industry cards: who we work for. The service lanes below are the production services. */
+const industry = [
+  { title: 'Real Estate & Property', text: services.find((x) => x.id === 'real-estate-video')?.data.tagline, href: '/services/real-estate-video/', go: 'Explore real estate video' },
+  { title: 'Doctors & Healthcare', text: services.find((x) => x.id === 'doctor-healthcare-video')?.data.tagline, href: '/services/doctor-healthcare-video/', go: 'Explore doctor videos' },
+  { title: 'Businesses & Other Industries', text: 'Restaurants, retail, fashion, education, travel and more: commercials, UGC-style ads, product visuals, websites and QR menus, made with AI or shot on camera.', href: '/services/', go: 'See all services' },
+];
 ---
 <Base title="AI Video Production & Video Editing Agency in Lahore | Faizan AI Works" description="Professional AI creative and video production agency in Lahore: AI and camera video, video editing, real estate and doctor videos, ads, websites and QR menus." path="/" jsonLd={ld}>
 
@@ -55,11 +65,11 @@ const industry = ['real-estate-video', 'doctor-healthcare-video', 'professional-
       <div class="stage" id="stage">
         <span class="orb a" aria-hidden="true"></span><span class="orb b" aria-hidden="true"></span>
         <div class="suite" id="suite" aria-label="Studio preview: 16:9 frame and 9:16 reel strip">
-          <div class="monitor"><Frame ratio="16:9" variant={1} label="Master · 16:9" time="00:00:00:00" rec={true} priority={true} /></div>
+          <div class="monitor"><Frame ratio="16:9" variant={1} label="Master · 16:9" time="00:00:00:00" rec={true} priority={true} src={hf[0].poster || undefined} alt={hf[0].alt} video={hv(hf[0])} /></div>
           <div class="strip">
-            <Frame ratio="9:16" variant={2} label="Reel · 9:16" time="00:00:07" />
-            <Frame ratio="9:16" variant={5} label="Reel · 9:16" time="00:00:15" />
-            <Frame ratio="9:16" variant={3} label="Reel · 9:16" time="00:00:22" />
+            <Frame ratio="9:16" variant={2} label="Reel · 9:16" time="00:00:07" src={hf[1].poster || undefined} alt={hf[1].alt} video={hv(hf[1])} />
+            <Frame ratio="9:16" variant={5} label="Reel · 9:16" time="00:00:15" src={hf[2].poster || undefined} alt={hf[2].alt} video={hv(hf[2])} />
+            <Frame ratio="9:16" variant={3} label="Reel · 9:16" time="00:00:22" src={hf[3].poster || undefined} alt={hf[3].alt} video={hv(hf[3])} />
           </div>
         </div>
       </div>
@@ -99,11 +109,11 @@ const industry = ['real-estate-video', 'doctor-healthcare-video', 'professional-
     <div class="sec-head"><h2 id="ind-h">Video for real estate, doctors and every other business</h2>
       <p class="lead">Faizan AI Works is a professional AI creative and video production agency. For each industry we offer two separate production routes, AI-generated or real-camera, and finish every project with professional editing.</p></div>
     <div class="grid g3">
-      {industry.map((x: any) => (
-        <a class="card" href={u(`/services/${x.id}/`)}>
-          <h3>{x.data.shortTitle}</h3><p>{x.data.tagline}</p>
-          {x.id !== 'professional-video-editing' && <div class="chips-wrap"><span>AI production</span><span>Real-camera production</span></div>}
-          <span class="go">Explore {x.data.shortTitle.toLowerCase()}</span>
+      {industry.map((x) => (
+        <a class="card" href={u(x.href)}>
+          <h3>{x.title}</h3><p>{x.text}</p>
+          <div class="chips-wrap"><span>AI production</span><span>Real-camera production</span></div>
+          <span class="go">{x.go}</span>
         </a>))}
     </div>
     <p class="lead" style="margin-top:1.6rem">The same services are open to other industries and businesses:</p>
@@ -200,6 +210,7 @@ const industry = ['real-estate-video', 'doctor-healthcare-video', 'professional-
   </div>
 </section>
 
+<MediaScript />
 <script type="application/json" id="menuData" set:html={JSON.stringify({ menu, currency: menuData.currency })} />
 <script is:inline>
 (function(){

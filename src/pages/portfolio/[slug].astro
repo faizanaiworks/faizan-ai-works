@@ -4,6 +4,8 @@ import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Frame from '../../components/Frame.astro';
 import Cta from '../../components/Cta.astro';
+import MediaItem from '../../components/MediaItem.astro';
+import MediaScript from '../../components/MediaScript.astro';
 import { getProjects, getServices, u, abs, asset, settings } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -29,7 +31,9 @@ if (d.video?.url && d.video.uploadDate && !d.placeholder) {
     <div style={d.format === '9:16' ? 'max-width:360px' : ''}>
       {d.video?.url
         ? <div class="frame r169" style={d.format === '9:16' ? 'aspect-ratio:9/16' : ''}><video controls preload="none" playsinline poster={asset(d.poster)}><source src={asset(d.video.url)} />{d.video.captions && <track kind="captions" src={asset(d.video.captions)} srclang="en" label="English" default />}</video></div>
-        : <Frame ratio={d.format} variant={d.variant} src={d.poster} alt={d.posterAlt || d.title} label={d.format} placeholder={d.placeholder} priority={true} />}
+        : d.video?.embedUrl
+          ? <><MediaItem item={{ embedUrl: d.video.embedUrl, poster: d.poster, title: d.title, ratio: d.format }} lazy={false} /><MediaScript /></>
+          : <Frame ratio={d.format} variant={d.variant} src={d.poster} alt={d.posterAlt || d.title} label={d.format} placeholder={d.placeholder} priority={true} />}
     </div>
     <div>
       <h1 style="font-size:clamp(2rem,5vw,3.2rem)">{d.title}</h1>

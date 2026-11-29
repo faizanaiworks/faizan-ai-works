@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Cta from '../../components/Cta.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import MediaGallery from '../../components/MediaGallery.astro';
 import { getServices, getProjects, u, abs, settings, waLink } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -45,6 +46,8 @@ const ld = [{
       {d.process.map((p: any) => <li><h3>{p.title}</h3><p>{p.text}</p></li>)}
     </ol>
   </div></section>
+
+  <MediaGallery items={d.gallery} />
 
   {projects.length > 0 && <section style="padding-top:1rem"><div class="wrap"><h2>Related work</h2><div class="wall">{projects.map((p) => <ProjectCard p={p} />)}</div></div></section>}
 

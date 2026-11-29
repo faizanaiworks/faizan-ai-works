@@ -3,7 +3,7 @@
 backend:
   name: github
   repo: faizanaiworks/faizan-ai-works
-  branch: claude-review   # review branch; change deliberately when you decide to publish from another branch
+  branch: final-portfolio-brandfix-review   # CMS reads and commits to this branch only; change deliberately when you decide to publish from another branch
   # For phone-friendly GitHub login, deploy the free sveltia-cms-auth Worker and add its URL:
   # base_url: https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev
   # (Alternative for a sole owner: sign in with a GitHub Personal Access Token. See README.)
@@ -127,6 +127,22 @@ collections:
       - { label: Process steps, name: process, widget: list, required: false, fields: [{label: Title, name: title, widget: string}, {label: Text, name: text, widget: text}] }
       - { label: FAQs, name: faqs, widget: list, required: false, fields: [{label: Question, name: q, widget: string}, {label: Answer, name: a, widget: text}] }
       - { label: Related service slugs, name: related, widget: list, required: false, default: [] }
+      - label: "Video and visual gallery"
+        name: gallery
+        widget: list
+        required: false
+        summary: "{{fields.title}}"
+        hint: "Shown on this service page only. Each item can be an image, an uploaded video, or a YouTube/Vimeo link."
+        fields:
+          - { label: Title, name: title, widget: string, required: false }
+          - { label: Caption, name: caption, widget: string, required: false }
+          - { label: "Image or thumbnail", name: image, widget: image, required: false }
+          - { label: Image description (alt text), name: alt, widget: string, required: false }
+          - { label: "Video file (MP4/WebM) or https link", name: video, widget: file, required: false, hint: "Upload under 25 MB, or paste a link to a hosted file." }
+          - { label: "Embed URL (YouTube, Vimeo or Cloudflare Stream)", name: embedUrl, widget: string, required: false, hint: "Paste the normal share link. Other sites are ignored for safety." }
+          - { label: "Video poster (if different from image)", name: poster, widget: image, required: false }
+          - { label: "Captions file (.vtt)", name: captions, widget: file, required: false }
+          - { label: Shape, name: ratio, widget: select, options: ["16:9", "9:16", "1:1", "4:3"], default: "16:9", required: false }
       - { label: Body, name: body, widget: markdown }
 
   - name: testimonials
@@ -143,6 +159,29 @@ collections:
       - { label: Quote, name: quote, widget: text }
       - { label: Verified by Faizan AI Works, name: verified, widget: boolean, default: false, hint: "Only turn on for real quotes you have permission to publish." }
       - { label: Status, name: status, widget: select, options: [draft, published], default: draft }
+
+  - name: hero
+    label: Home hero videos
+    files:
+      - label: Hero showcase (4 frames)
+        name: hero
+        file: src/data/hero.json
+        fields:
+          - label: Frames
+            name: frames
+            widget: list
+            allow_add: false
+            allow_remove: false
+            hint: "Exactly four frames. Leave Video empty to keep the original animated frame. Videos play muted, loop, and load only when visible."
+            summary: "{{fields.label}}"
+            fields:
+              - { label: Frame, name: label, widget: string, hint: "Position name. Do not change." }
+              - { label: Slot, name: slot, widget: hidden }
+              - { label: "Video (MP4) - upload under 25 MB, or paste an https link to a .mp4", name: video, widget: file, required: false, hint: "Recommended: H.264 MP4, no audio needed, under 6 MB, 10 to 15 seconds. 16:9 for the Master frame, 9:16 for Reels." }
+              - { label: "Video (WebM, optional smaller copy)", name: videoWebm, widget: file, required: false }
+              - { label: "Mobile video (optional, smaller)", name: videoMobile, widget: file, required: false, hint: "Lower-resolution copy used on phones. Under 3 MB is ideal." }
+              - { label: Poster image (shown while loading), name: poster, widget: image, required: false }
+              - { label: Poster description (alt text), name: alt, widget: string, required: false }
 
   - name: menu
     label: QR menu

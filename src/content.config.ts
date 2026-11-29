@@ -77,6 +77,21 @@ const services = defineCollection({
     process: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
     faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     related: z.array(z.string()).default([]),
+    gallery: z
+      .array(
+        z.object({
+          title: z.string().optional(),
+          caption: z.string().optional(),
+          image: z.string().optional(),
+          alt: z.string().optional(),
+          video: z.string().optional(),
+          embedUrl: z.string().optional(),
+          poster: z.string().optional(),
+          captions: z.string().optional(),
+          ratio: z.enum(['16:9', '9:16', '1:1', '4:3']).optional(),
+        }),
+      )
+      .default([]),
   }),
 });
 

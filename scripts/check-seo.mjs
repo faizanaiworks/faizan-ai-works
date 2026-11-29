@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 const dist = 'dist';
-const base = (process.env.BASE_PATH ?? '/faizan-ai-works').replace(/\/$/, '');
+const base = (process.env.BASE_PATH ?? (process.env.CF_PAGES === '1' ? '/' : '/faizan-ai-works')).replace(/\/$/, '');
 const files = [];
 (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); fs.statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') && files.push(p); } })(dist);
 const titles = new Map(), descs = new Map(); const problems = []; let noindex = 0;

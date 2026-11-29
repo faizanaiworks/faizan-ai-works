@@ -1,0 +1,17 @@
+---
+import { asset } from '../lib/site';
+import { toEmbed, videoType } from '../lib/media';
+const { item, lazy = true } = Astro.props;
+const embed = toEmbed(item.embedUrl);
+const poster = asset(item.poster || item.image);
+const thumb = poster || embed?.thumb;
+const cls = item.ratio === '9:16' ? 'r916' : item.ratio === '1:1' ? 'r11' : item.ratio === '4:3' ? 'r43' : '';
+const label = item.title || item.alt || 'Video';
+---
+<div class={`mg-media ${cls}`}>
+  {embed
+    ? <button type="button" class="mg-play" data-embed={embed.src} data-title={label} aria-label={`Play video: ${label}`}>{thumb && <img src={thumb} alt="" loading={lazy ? 'lazy' : 'eager'} decoding="async" />}</button>
+    : item.video
+      ? <video controls preload="none" playsinline poster={poster} aria-label={label}><source src={asset(item.video)} type={videoType(item.video)} />{item.captions && <track kind="captions" src={asset(item.captions)} srclang="en" label="English" default />}</video>
+      : item.image && <img src={asset(item.image)} alt={item.alt || item.title || ''} loading={lazy ? 'lazy' : 'eager'} decoding="async" />}
+</div>
