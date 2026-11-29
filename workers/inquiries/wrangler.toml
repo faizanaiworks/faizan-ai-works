@@ -1,0 +1,17 @@
+name = "faizan-ai-inquiries"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Comma-separated list of sites allowed to submit the form
+ALLOWED_ORIGINS = "https://faizanaiworks.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "faizan-ai-inquiries"
+database_id = "REPLACE_WITH_ID_FROM_wrangler_d1_create"
+
+# Secrets (never commit them). Set with:  npx wrangler secret put ADMIN_TOKEN
+#   ADMIN_TOKEN          long random string used to view inquiries
+#   IP_SALT              random string used to hash IP addresses
+#   TURNSTILE_SECRET     optional, enables Cloudflare Turnstile spam check

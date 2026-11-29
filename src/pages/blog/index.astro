@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts, slugify, u } from '../../lib/site';
+const posts = await getPosts();
+const cats = [...new Set(posts.map((p) => p.data.category))];
+---
+<Base title="AI Video & Marketing Insights | Faizan AI Works" description="Practical articles on AI video production, ads, UGC, product visuals and websites for businesses in Pakistan and beyond." path="/blog/">
+  <Breadcrumbs items={[{ name: 'Insights' }]} />
+  <section style="padding-top:2rem"><div class="wrap">
+    <h1 style="font-size:clamp(2.1rem,6vw,3.8rem)">Insights</h1>
+    <p class="lead">Practical notes on making better video, ads and websites with AI.</p>
+    <div class="tagrow">{cats.map((c) => <a href={u(`/blog/category/${slugify(c)}/`)}>{c}</a>)}</div>
+    <div class="search" style="margin-top:1.4rem"><label for="q">Search articles</label><input id="q" type="search" placeholder="Try “UGC” or “QR menu”" /></div>
+    <div class="grid g3" id="posts">{posts.map((p) => <PostCard p={p} />)}</div>
+    <p class="empty" id="none" hidden>No articles match your search.</p>
+  </div></section>
+  <script is:inline>
+    (function(){var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('#posts article')),none=document.getElementById('none');
+    q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),n=0;cards.forEach(function(c){var ok=!v||c.dataset.search.indexOf(v)>-1;c.hidden=!ok;if(ok)n++});none.hidden=n>0});})();
+  </script>
+</Base>

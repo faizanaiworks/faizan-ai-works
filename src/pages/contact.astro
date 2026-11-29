@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { settings, abs, waLink } from '../lib/site';
+const ld = [{ '@context': 'https://schema.org', '@type': 'ContactPage', url: abs('/contact/'), name: 'Contact Faizan AI Works' }];
+---
+<Base title="Contact Faizan AI Works | Start an AI Video or Ad Project" description="Send a project brief to Faizan AI Works in Lahore, or message us on WhatsApp or email. Tell us your goal, budget range and timeline." path="/contact/" jsonLd={ld}>
+  <Breadcrumbs items={[{ name: 'Contact' }]} />
+  <section style="padding-top:2rem"><div class="wrap grid g2" style="gap:2.5rem;align-items:start">
+    <div>
+      <h1 style="font-size:clamp(2.1rem,6vw,3.6rem)">Start a project</h1>
+      <p class="lead">Share the goal, the platform and a rough budget. We reply with a plan and a quote.</p>
+      <ul style="list-style:none;padding:0">
+        <li><strong>WhatsApp:</strong> <a href={waLink('Hello Faizan AI Works, I have a project inquiry.')} rel="noopener">{settings.phoneDisplay}</a></li>
+        <li><strong>Email:</strong> <a href={`mailto:${settings.email}`}>{settings.email}</a></li>
+        <li><strong>Location:</strong> {settings.city}, {settings.country} (remote studio, clients worldwide)</li>
+      </ul>
+    </div>
+    <div class="panel" id="start"><ContactForm id="contactInq" /></div>
+  </div></section>
+</Base>

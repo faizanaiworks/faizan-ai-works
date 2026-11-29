@@ -1,0 +1,9 @@
+---
+import { u, waLink } from '../lib/site';
+const { title = 'Have a project in mind?', text = 'Tell us what you need to make. We reply with a clear plan, not a template.', msg = 'Hello Faizan AI Works, I would like to discuss a project.' } = Astro.props;
+---
+<section><div class="wrap"><div class="cta-band">
+  <h2>{title}</h2><p class="lead">{text}</p>
+  <div class="btn-row"><a class="btn btn-primary" href={u('/contact/#start')}>Send a project brief</a>
+  <a class="btn btn-ghost" href={waLink(msg)} rel="noopener">Chat on WhatsApp</a></div>
+</div></div></section>

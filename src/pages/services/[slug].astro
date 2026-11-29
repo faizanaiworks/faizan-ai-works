@@ -1,0 +1,57 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Cta from '../../components/Cta.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getServices, getProjects, u, abs, settings, waLink } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const services = await getServices();
+  return services.map((s) => ({ params: { slug: s.id }, props: { s, all: services } }));
+}
+const { s, all } = Astro.props;
+const d = s.data;
+const { Content } = await render(s);
+const projects = (await getProjects()).filter((p) => p.data.service === s.id).slice(0, 3);
+const related = all.filter((x: any) => d.related.includes(x.id));
+const path = `/services/${s.id}/`;
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'Service', name: d.title, description: d.description, url: abs(path),
+  serviceType: d.keyword, provider: { '@id': abs('/') + '#organization' },
+  areaServed: [{ '@type': 'Country', name: settings.country }, 'Worldwide (remote)'],
+}];
+---
+<Base title={d.seoTitle} description={d.description} path={path} jsonLd={ld}>
+  <Breadcrumbs items={[{ name: 'Services', href: '/services/' }, { name: d.shortTitle }]} />
+  <section style="padding-top:2rem"><div class="wrap">
+    <h1 style="font-size:clamp(2.1rem,6vw,3.8rem);max-width:20ch">{d.title}</h1>
+    <p class="lead">{d.tagline}</p>
+    <div class="btn-row"><a class="btn btn-primary" href={u('/contact/#start')}>Get a quote</a>
+      <a class="btn btn-ghost" href={waLink(`Hello Faizan AI Works, I am interested in ${d.shortTitle}.`)} rel="noopener">WhatsApp us</a></div>
+  </div></section>
+
+  <section style="padding-top:1rem"><div class="wrap grid g2" style="gap:3rem;align-items:start">
+    <div class="prose"><Content /></div>
+    <aside>
+      <div class="panel"><h2 style="font-size:1.3rem">What you get</h2><ul style="padding-left:1.2rem;margin:0">{d.deliverables.map((x: string) => <li>{x}</li>)}</ul></div>
+      {d.forWho.length > 0 && <div class="panel" style="margin-top:1rem"><h2 style="font-size:1.3rem">Good fit for</h2><ul style="padding-left:1.2rem;margin:0">{d.forWho.map((x: string) => <li>{x}</li>)}</ul></div>}
+    </aside>
+  </div></section>
+
+  <section style="padding-top:1rem"><div class="wrap">
+    <h2>How the work runs</h2>
+    <ol class="pipeline" style="padding:0;margin:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))">
+      {d.process.map((p: any) => <li><h3>{p.title}</h3><p>{p.text}</p></li>)}
+    </ol>
+  </div></section>
+
+  {projects.length > 0 && <section style="padding-top:1rem"><div class="wrap"><h2>Related work</h2><div class="wall">{projects.map((p) => <ProjectCard p={p} />)}</div></div></section>}
+
+  {d.faqs.length > 0 && <section style="padding-top:1rem"><div class="wrap" style="max-width:820px"><h2>Questions we hear often</h2>
+    {d.faqs.map((f: any) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></section>}
+
+  {related.length > 0 && <section style="padding-top:1rem"><div class="wrap"><h2>Often combined with</h2><div class="grid g3">
+    {related.map((r: any) => <a class="card" href={u(`/services/${r.id}/`)}><h3>{r.data.title}</h3><p>{r.data.tagline}</p></a>)}</div></div></section>}
+  <Cta title={`Planning ${d.shortTitle.toLowerCase()}?`} msg={`Hello Faizan AI Works, I would like to discuss ${d.shortTitle}.`} />
+</Base>

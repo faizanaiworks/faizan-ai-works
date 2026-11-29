@@ -1,0 +1,145 @@
+{
+  "siteName": "Faizan AI Works",
+  "tagline": "Ideas | Videos | Brands | Beyond",
+  "description": "Faizan AI Works is an AI creative and video production agency in Lahore, Pakistan: AI and real-camera video, professional video editing, commercial ads, real estate and doctor videos, social media content, websites and digital QR menus.",
+  "founder": "Faizan Ali",
+  "city": "Lahore",
+  "country": "Pakistan",
+  "countryCode": "PK",
+  "whatsapp": "923446678815",
+  "phoneDisplay": "+92 344 6678815",
+  "email": "faizanaiworks01@gmail.com",
+  "chatbotEndpoint": "https://faizan-ai-chatbot.faizanaiworks01.workers.dev",
+  "inquiryEndpoint": "",
+  "turnstileSiteKey": "",
+  "googleSiteVerification": "",
+  "defaultOgImage": "/og-default.png",
+  "social": {
+    "instagram": "https://www.instagram.com/faizanaiwork",
+    "youtube": "https://www.youtube.com/@FaizanAIWorks",
+    "tiktok": "https://www.tiktok.com/@faizan.ai.works",
+    "threads": "https://www.threads.net/@faizanaiwork",
+    "x": "https://x.com/FaizanAIWorks",
+    "facebook": "https://www.facebook.com/share/19qoM47tmA/"
+  },
+  "socialChannels": [
+    {
+      "group": "Faizan AI Works (main brand)",
+      "platform": "Facebook",
+      "name": "Faizan AI Works",
+      "handle": "",
+      "url": "https://www.facebook.com/share/19qoM47tmA/",
+      "verified": true,
+      "main": true
+    },
+    {
+      "group": "Faizan AI Works (main brand)",
+      "platform": "Instagram",
+      "name": "Faizan AI Works",
+      "handle": "@faizanaiwork",
+      "url": "https://www.instagram.com/faizanaiwork?dlrf=MWtxNHF3M3p6ajV4Zg==",
+      "verified": true,
+      "main": true
+    },
+    {
+      "group": "Faizan AI Works (main brand)",
+      "platform": "TikTok",
+      "name": "Faizan AI Works",
+      "handle": "@faizan.ai.works",
+      "url": "https://www.tiktok.com/@faizan.ai.works?_r=1&_t=ZN-9BMqjMnpk1e",
+      "verified": true,
+      "main": true
+    },
+    {
+      "group": "Faizan AI Works (main brand)",
+      "platform": "Threads",
+      "name": "Faizan AI Works",
+      "handle": "@faizanaiwork",
+      "url": "https://www.threads.net/@faizanaiwork",
+      "verified": true,
+      "main": true
+    },
+    {
+      "group": "Faizan AI Works (main brand)",
+      "platform": "X",
+      "name": "Faizan AI Works",
+      "handle": "@FaizanAIWorks",
+      "url": "https://x.com/FaizanAIWorks",
+      "verified": true,
+      "main": true
+    },
+    {
+      "group": "Faizan AI Works (main brand)",
+      "platform": "YouTube",
+      "name": "Faizan AI Works",
+      "handle": "",
+      "url": "https://www.youtube.com/@FaizanAIWorks",
+      "verified": true,
+      "main": true
+    },
+    {
+      "group": "Other channels",
+      "platform": "YouTube",
+      "name": "VIDROMA",
+      "handle": "",
+      "url": "https://www.youtube.com/@VIDROMA",
+      "verified": true,
+      "main": false
+    },
+    {
+      "group": "Other channels",
+      "platform": "Facebook",
+      "name": "Safari Twist",
+      "handle": "",
+      "url": "https://www.facebook.com/share/1BC5rVVmWu/",
+      "verified": true,
+      "main": false
+    },
+    {
+      "group": "Other channels",
+      "platform": "Facebook",
+      "name": "Oil Rig Live",
+      "handle": "",
+      "url": "https://www.facebook.com/share/1E3usFfG8/",
+      "verified": true,
+      "main": false
+    },
+    {
+      "group": "Other channels",
+      "platform": "Facebook",
+      "name": "Personal profile",
+      "handle": "",
+      "url": "https://www.facebook.com/share/1btZGyTyFu/",
+      "verified": true,
+      "main": false
+    },
+    {
+      "group": "Other channels",
+      "platform": "YouTube",
+      "name": "Cargo Surge",
+      "handle": "",
+      "url": "https://www.youtube.com/results?search_query=Cargo+Surge",
+      "verified": false,
+      "main": false
+    },
+    {
+      "group": "Other channels",
+      "platform": "YouTube",
+      "name": "Oil Rig Live",
+      "handle": "",
+      "url": "https://www.youtube.com/results?search_query=Oil+Rig+Live",
+      "verified": false,
+      "main": false
+    },
+    {
+      "group": "Other channels",
+      "platform": "YouTube",
+      "name": "Safari Twist",
+      "handle": "",
+      "url": "https://www.youtube.com/results?search_query=Safari+Twist",
+      "verified": false,
+      "main": false
+    }
+  ],
+  "tel": "+923446678815"
+}

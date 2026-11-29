@@ -1,0 +1,146 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import BrandTop from '../components/BrandTop.astro';
+import BrandEnd from '../components/BrandEnd.astro';
+import { settings, u, abs, asset } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  image?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+  jsonLd?: object[];
+  published?: Date;
+  modified?: Date;
+  alternates?: { hreflang: string; href: string }[];
+}
+const { title, description, path, image, noindex = false, type = 'website', jsonLd = [], published, modified, alternates = [] } = Astro.props;
+const canonical = abs(path);
+const ogImage = image ? (asset(image)!.startsWith('http') ? asset(image)! : new URL(asset(image)!, Astro.site).toString()) : abs(settings.defaultOgImage);
+const sameAs = Object.values(settings.social);
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': abs('/') + '#organization',
+  name: settings.siteName,
+  url: abs('/'),
+  logo: abs('/brand/logo-banner.webp'),
+  founder: { '@type': 'Person', name: settings.founder },
+  email: settings.email,
+  telephone: '+' + settings.whatsapp,
+  slogan: settings.tagline,
+  address: { '@type': 'PostalAddress', addressLocality: settings.city, addressCountry: settings.countryCode },
+  sameAs,
+};
+const graph = [org, ...jsonLd];
+const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+  {settings.googleSiteVerification && <meta name="google-site-verification" content={settings.googleSiteVerification} />}
+  {alternates.length > 0 && <link rel="alternate" hreflang="en" href={canonical} />}
+  {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+  <meta property="og:site_name" content={settings.siteName} />
+  <meta property="og:type" content={type} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:locale" content="en_PK" />
+  {published && <meta property="article:published_time" content={published.toISOString()} />}
+  {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <meta name="theme-color" content="#0A5CFF" />
+  <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+  <link rel="sitemap" href={u('/sitemap-index.xml')} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500&family=Noto+Nastaliq+Urdu:wght@400&display=swap" rel="stylesheet" />
+  {graph.map((o) => <script type="application/ld+json" set:html={ld(o)} />)}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <BrandTop />
+  <Header path={path} />
+  <main id="main"><slot /></main>
+  <Footer />
+  <BrandEnd />
+
+  <button class="chat-fab" id="chatFab" aria-label="Open chat assistant" aria-expanded="false" aria-controls="chat">💬</button>
+  <div class="chat" id="chat" role="dialog" aria-label="Faizan AI Works assistant">
+    <header><span>Ask Faizan AI Works</span>
+      <span class="hb">
+        <select class="vsel" id="chatLang" aria-label="Voice language"><option value="en-US">English</option><option value="ur-PK">اردو</option></select>
+        <button type="button" id="chatSpeak" aria-pressed="false" aria-label="Speak replies aloud" title="Voice replies">🔊</button>
+        <button type="button" id="chatClose" aria-label="Close chat">×</button>
+      </span></header>
+    <div class="log" id="chatLog" aria-live="polite"><div class="m b">Assalam o Alaikum! Ask me about our AI video, video editing, real estate and doctor videos, ads, websites or QR menus. Type your question, or tap the mic to speak. English, Urdu or Roman Urdu all work.</div></div>
+    <form id="chatForm"><input id="chatInput" type="text" maxlength="1500" placeholder="Type or tap the mic" aria-label="Your message" autocomplete="off" required /><button type="button" class="mic" id="chatMic" aria-label="Speak your question" title="Speak your question">🎤</button><button type="submit">Send</button></form>
+  </div>
+  <script is:inline define:vars={{ endpoint: settings.chatbotEndpoint }}>
+    (function(){
+      var fab=document.getElementById('chatFab'),box=document.getElementById('chat'),log=document.getElementById('chatLog'),
+          form=document.getElementById('chatForm'),inp=document.getElementById('chatInput'),mic=document.getElementById('chatMic'),
+          spk=document.getElementById('chatSpeak'),lang=document.getElementById('chatLang'),hist=[],busy=false,speakOn=false,rec=null,viaVoice=false;
+      var SR=window.SpeechRecognition||window.webkitSpeechRecognition,TTS=('speechSynthesis' in window);
+      function toggle(o){box.classList.toggle('open',o);fab.setAttribute('aria-expanded',o);if(o)inp.focus();else{stop();cancelSpeech()}}
+      fab.onclick=function(){toggle(!box.classList.contains('open'))};
+      document.getElementById('chatClose').onclick=function(){toggle(false);fab.focus()};
+      document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('open')){toggle(false);fab.focus()}});
+      function add(t,c){var d=document.createElement('div');d.className='m '+c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+      /* ---- voice output (browser speech synthesis, free) ---- */
+      function cancelSpeech(){if(TTS)speechSynthesis.cancel()}
+      function say(text){
+        if(!TTS)return;cancelSpeech();
+        var clean=text.replace(/[*_`#>~]/g,'').replace(/https?:\/\/\S+/g,'').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,'');
+        var u=new SpeechSynthesisUtterance(clean);var l=lang.value;u.lang=l;
+        var vs=speechSynthesis.getVoices(),pre=l.slice(0,2),v=vs.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(pre)===0})[0];
+        if(v)u.voice=v;else if(pre==='ur'&&vs.length)add('No Urdu voice is installed on this device, so the reply is read with the default voice. The text is shown above.','sys');
+        u.rate=1;speechSynthesis.speak(u);
+      }
+      if(!TTS){spk.style.display='none'}
+      spk.onclick=function(){speakOn=!speakOn;spk.setAttribute('aria-pressed',speakOn);if(!speakOn)cancelSpeech();else if(TTS)speechSynthesis.getVoices()};
+      /* ---- voice input (browser speech recognition, free) ---- */
+      function stop(){if(rec){try{rec.stop()}catch(e){}}mic.classList.remove('rec')}
+      if(!SR){mic.style.display='none';mic.title='';}
+      mic.onclick=function(){
+        if(!SR){add('Voice input is not supported in this browser. Please type your question, or open the site in Chrome on Android.','sys');return}
+        if(mic.classList.contains('rec')){stop();return}
+        cancelSpeech();rec=new SR();rec.lang=lang.value;rec.interimResults=true;rec.maxAlternatives=1;rec.continuous=false;
+        var final='';
+        rec.onstart=function(){mic.classList.add('rec');inp.placeholder='Listening…'};
+        rec.onresult=function(ev){var t='';for(var i=0;i<ev.results.length;i++)t+=ev.results[i][0].transcript;inp.value=t;if(ev.results[ev.results.length-1].isFinal)final=t};
+        rec.onerror=function(ev){mic.classList.remove('rec');inp.placeholder='Type or tap the mic';
+          var m=ev.error==='not-allowed'||ev.error==='service-not-allowed'?'Microphone permission was blocked. Allow the microphone for this site, or type instead.':ev.error==='no-speech'?'I did not hear anything. Tap the mic and try again.':'Voice input could not start. Please type your question.';add(m,'sys')};
+        rec.onend=function(){mic.classList.remove('rec');inp.placeholder='Type or tap the mic';if(final.trim()){viaVoice=true;form.requestSubmit?form.requestSubmit():form.dispatchEvent(new Event('submit',{cancelable:true}))}};
+        try{rec.start()}catch(e){add('Voice input could not start. Please type your question.','sys')}
+      };
+      /* ---- original chatbot request: unchanged endpoint and payload ---- */
+      form.onsubmit=function(e){
+        e.preventDefault();var t=inp.value.trim();if(!t||busy)return;
+        var speakThis=speakOn||viaVoice;viaVoice=false;
+        add(t,'u');inp.value='';hist.push({role:'user',content:t});busy=true;var w=add('…','b');
+        fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-10)})})
+          .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})})
+          .then(function(x){if(!x.ok||!x.d.reply)throw new Error(x.d&&x.d.error||'Error');w.textContent=x.d.reply;hist.push({role:'assistant',content:x.d.reply});if(speakThis)say(x.d.reply)})
+          .catch(function(err){w.textContent='Sorry, the assistant could not answer right now. Please use WhatsApp or the contact form.'})
+          .finally(function(){busy=false});
+      };
+    })();
+  </script>
+</body>
+</html>
