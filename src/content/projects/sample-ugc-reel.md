@@ -11,7 +11,7 @@ seoTitle: ''
 description: Placeholder project showing a vertical 9:16 UGC-style reel layout. Replace with a real project in the CMS.
 posterAlt: ''
 video:
-  url: /uploads/whatsapp-video-2026-11-29-at-11.39.22-pm-1.mp4
+  url: /uploads/whatsapp-video-2026-11-29-at-11.38.23-pm.mp4
   embedUrl: ''
   durationISO: ''
   uploadDate: ''
