@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Cta from '../components/Cta.astro';
+import { settings, u, abs, getServices } from '../lib/site';
+const services = await getServices();
+const ld = [{ '@context': 'https://schema.org', '@type': 'AboutPage', url: abs('/about/'), name: 'About Faizan AI Works', about: { '@id': abs('/') + '#organization' } },
+  { '@context': 'https://schema.org', '@type': 'Person', name: settings.founder, jobTitle: 'Founder', worksFor: { '@id': abs('/') + '#organization' }, url: abs('/about/') }];
+---
+<Base title="About Faizan AI Works | AI Creative Studio in Lahore" description="Faizan AI Works is an AI creative production studio in Lahore, led by Faizan Ali. Learn how we work and what we make for brands in Pakistan and abroad." path="/about/" jsonLd={ld}>
+  <Breadcrumbs items={[{ name: 'About' }]} />
+  <section style="padding-top:2rem"><div class="wrap" style="max-width:860px">
+    <h1 style="font-size:clamp(2.1rem,6vw,3.8rem)">About the studio</h1>
+    <p class="lead">Faizan AI Works is an AI creative production studio based in {settings.city}, {settings.country}, led by founder {settings.founder}. The tagline says it plainly: {settings.tagline}.</p>
+    <div class="prose">
+      <h2>What we do</h2>
+      <p>We make video, ads, product visuals, websites and digital menus using AI tools, then finish them with the pacing, sound design and structure of a traditional edit. The goal is content that looks deliberate, not generated.</p>
+      <ul>{services.map((s) => <li><a href={u(`/services/${s.id}/`)}>{s.data.title}</a></li>)}</ul>
+      <h2>How we work</h2>
+      <p>Each project moves through four stages: idea, script, frame and final. You approve the script and the look before the full production begins, so changes are cheap and early. Work is remote, which lets us serve clients in Lahore and overseas with the same process.</p>
+      <h2>Where to find us</h2>
+      <p>We run an official presence on YouTube, Instagram, TikTok, X, Threads and Facebook, all under the name Faizan AI Works. Links are in the footer. We are a remote studio and do not operate a public walk-in office.</p>
+      <h2>Languages</h2>
+      <p>We work in English, Urdu and Roman Urdu. The website is English-first; Urdu pages will be added later.</p>
+    </div>
+  </div></section>
+  <Cta title="Let’s talk about your project" />
+</Base>

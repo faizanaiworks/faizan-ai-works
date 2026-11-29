@@ -1,0 +1,8 @@
+# Cloudflare Pages headers (ignored by GitHub Pages)
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

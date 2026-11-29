@@ -1,0 +1,191 @@
+---
+import Base from '../layouts/Base.astro';
+import Frame from '../components/Frame.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PostCard from '../components/PostCard.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { settings, u, abs, getServices, getProjects, getPosts, getTestimonials, waLink } from '../lib/site';
+
+const services = await getServices();
+const projects = await getProjects();
+const posts = (await getPosts()).slice(0, 3);
+const testimonials = await getTestimonials();
+const feature = projects.find((p) => p.data.caseStudy && p.data.featured) || projects.find((p) => p.data.caseStudy);
+const wall = projects.slice(0, 6);
+const fmt: Record<string, string> = { 'ai-video-production': '16:9', 'ai-commercial-ads': '16:9', 'ugc-video-ads': '9:16', 'fashion-campaigns': '9:16', 'product-photography': '1:1' };
+const lanes = services.filter((s) => s.id !== 'digital-qr-menus');
+const s = settings.social;
+
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'ProfessionalService',
+  '@id': abs('/') + '#service', name: settings.siteName, url: abs('/'), description: settings.description,
+  email: settings.email, telephone: '+' + settings.whatsapp,
+  address: { '@type': 'PostalAddress', addressLocality: settings.city, addressCountry: settings.countryCode },
+  areaServed: [{ '@type': 'City', name: settings.city }, { '@type': 'Country', name: settings.country }, 'Worldwide (remote)'],
+  parentOrganization: { '@id': abs('/') + '#organization' },
+  makesOffer: services.map((x) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: x.data.title, url: abs(`/services/${x.id}/`) } })),
+  sameAs: Object.values(s),
+}, { '@context': 'https://schema.org', '@type': 'WebSite', url: abs('/'), name: settings.siteName }];
+
+const menu: Record<string, [string, string][]> = {
+  Starters: [['Charred corn soup', 'Sample item with a short description'], ['Crispy calamari', 'Sample item with a short description'], ['Garden salad', 'Sample item with a short description']],
+  Mains: [['Grilled chicken plate', 'Sample item with a short description'], ['Slow-cooked beef karahi', 'Sample item with a short description'], ['Mushroom pasta', 'Sample item with a short description']],
+  Drinks: [['Fresh lime soda', 'Sample item with a short description'], ['Iced coffee', 'Sample item with a short description'], ['Mint lemonade', 'Sample item with a short description']],
+  Desserts: [['Chocolate brownie', 'Sample item with a short description'], ['Kheer cup', 'Sample item with a short description']],
+};
+---
+<Base title="AI Video, Ads & Creative Studio in Lahore | Faizan AI Works" description="AI creative production studio in Lahore, Pakistan: AI video, commercial and UGC-style ads, fashion campaigns, product visuals, websites and digital QR menus." path="/" jsonLd={ld}>
+
+<section class="hero" id="home" style="padding-bottom:0">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="rec">REC · Faizan AI Works · {settings.city}</p>
+      <h1>AI video, ads and brand visuals, edited like film.</h1>
+      <p class="lead">We are an AI creative production studio in {settings.city}, {settings.country}. We turn a brief into a script, frames and a finished cut for commercials, UGC-style ads, fashion campaigns, product visuals, websites and QR menus.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={u('/contact/#start')}>Start a project</a>
+        <a class="btn btn-ghost" href={u('/portfolio/')}>See the work</a>
+      </div>
+      <div class="proof" id="social" aria-label="Official channels">
+        <a href={s.youtube} rel="me noopener">YouTube</a><a href={s.instagram} rel="me noopener">Instagram</a><a href={s.tiktok} rel="me noopener">TikTok</a><a href={s.x} rel="me noopener">X</a><a href={s.threads} rel="me noopener">Threads</a><a href={s.facebook} rel="me noopener">Facebook</a>
+      </div>
+    </div>
+    <div class="suite" id="suite" aria-label="Studio preview: 16:9 frame and 9:16 reel strip">
+      <div class="monitor"><Frame ratio="16:9" variant={1} label="Master · 16:9" time="00:00:00:00" rec={true} priority={true} /></div>
+      <div class="strip">
+        <Frame ratio="9:16" variant={2} label="Reel · 9:16" time="00:00:07" />
+        <Frame ratio="9:16" variant={5} label="Reel · 9:16" time="00:00:15" />
+        <Frame ratio="9:16" variant={3} label="Reel · 9:16" time="00:00:22" />
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="ruler" aria-hidden="true"></div>
+    <button class="ctl" id="motionToggle" type="button" aria-pressed="false">Pause animation</button>
+  </div>
+</section>
+
+<section id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="work-h">The reel wall</h2>
+      <p class="lead">Vertical reels, widescreen films and stills, sorted by the format they were made for.</p></div>
+    <div class="wall">{wall.map((p) => <ProjectCard p={p} />)}</div>
+    <div class="btn-row"><a class="btn btn-ghost" href={u('/portfolio/')}>Open the full portfolio</a></div>
+  </div>
+</section>
+
+<section aria-labelledby="pipe-h" style="background:linear-gradient(180deg,transparent,#0a122466,transparent)">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="pipe-h">From idea to final cut</h2>
+      <p class="lead">Every project follows the same four stages, so you see progress early and can change direction before the expensive part.</p></div>
+    <ol class="pipeline" style="padding:0;margin:0">
+      <li><h3>Idea</h3><p>We agree the goal, audience, platform and format in a short brief.</p></li>
+      <li><h3>Script</h3><p>Story, hook and voice-over written and approved before any frame is made.</p></li>
+      <li><h3>Frame</h3><p>Key frames and test shots show the look, so you approve style early.</p></li>
+      <li><h3>Final</h3><p>Edit, sound, captions and delivery in every format you need.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="svc-h">Six service lanes</h2>
+      <p class="lead">Pick a lane or combine them. Each has its own page with deliverables, process and answers to common questions.</p></div>
+    <div class="grid g3">
+      {lanes.map((x) => (
+        <a class="card lane" href={u(`/services/${x.id}/`)}>
+          <span class="fmt">{x.id === 'website-design' ? 'Web' : fmt[x.id] || '16:9'}</span>
+          <div><h3>{x.id === 'website-design' ? 'Website design and QR menus' : x.data.shortTitle}</h3><p>{x.data.tagline}</p><span class="go">Explore {x.data.shortTitle.toLowerCase()}</span></div>
+        </a>))}
+    </div>
+  </div>
+</section>
+
+{feature && (
+<section aria-labelledby="case-h">
+  <div class="wrap grid g2" style="align-items:center;gap:2.5rem">
+    <Frame ratio={feature.data.format} variant={feature.data.variant} src={feature.data.poster} alt={feature.data.posterAlt || feature.data.title} label="Featured case study" placeholder={feature.data.placeholder} />
+    <div>
+      <h2 id="case-h">Featured case study</h2>
+      <h3>{feature.data.title}</h3>
+      <p class="lead">{feature.data.summary}</p>
+      <div class="btn-row"><a class="btn btn-primary" href={u(`/case-studies/${feature.id}/`)}>Read the case study</a></div>
+    </div>
+  </div>
+</section>)}
+
+<section id="custom-solutions" aria-labelledby="qr-h">
+  <div class="wrap qr-grid">
+    <div>
+      <h2 id="qr-h">A QR menu you can try right now</h2>
+      <p class="lead">Guests scan a code on the table and see a fast, mobile-first menu you can update yourself. This is a demo with sample items, not a real restaurant.</p>
+      <div class="btn-row"><a class="btn btn-primary" href={u('/services/digital-qr-menus/')}>How QR menus work</a>
+        <a class="btn btn-ghost" href={waLink('Hello Faizan AI Works, I need a Digital Restaurant QR Menu. Please discuss the requirements.')} rel="noopener">Ask about a menu</a></div>
+    </div>
+    <div class="phone" id="qrDemo">
+      <h3>Sample Café</h3><div class="mono muted">Table 4 · demo</div>
+      <div class="tabs" role="tablist" aria-label="Menu sections">
+        {Object.keys(menu).map((k, i) => <button role="tab" type="button" aria-selected={i === 0} data-tab={k}>{k}</button>)}
+      </div>
+      <ul id="qrList" role="tabpanel" aria-live="polite">{menu.Starters.map(([n, d]) => <li><b>{n}</b><span>{d}</span></li>)}</ul>
+      <div class="note">Demo menu. Items are samples.</div>
+    </div>
+  </div>
+</section>
+
+<section id="about" aria-labelledby="about-h" style="background:linear-gradient(180deg,transparent,#0a122466,transparent)">
+  <div class="wrap grid g2" style="gap:2.5rem">
+    <div>
+      <h2 id="about-h">A small studio with a film-editor’s habits</h2>
+      <p class="lead">Faizan AI Works is led by {settings.founder} in {settings.city}. We use AI tools for speed and range, and traditional editing discipline for pacing, sound and finish.</p>
+      <div class="btn-row"><a class="btn btn-ghost" href={u('/about/')}>About the studio</a></div>
+    </div>
+    <div class="panel">
+      <h3>How we work and price</h3>
+      <p>Every project is scoped on its own. Length, number of cuts, formats and revisions change the effort a lot, so we do not publish fixed package prices.</p>
+      <p>Send a brief with a budget range. We reply with what fits, the timeline and exactly what is included. Revisions are agreed in writing before work starts.</p>
+    </div>
+  </div>
+</section>
+
+{testimonials.length > 0 && (
+<section aria-labelledby="t-h"><div class="wrap">
+  <h2 id="t-h">What clients say</h2>
+  <div class="grid g3">{testimonials.map((t) => <figure class="card" style="margin:0"><blockquote style="margin:0 0 .8rem">{t.data.quote}</blockquote><figcaption class="muted">{t.data.name}{t.data.company ? `, ${t.data.company}` : ''}</figcaption></figure>)}</div>
+</div></section>)}
+
+{posts.length > 0 && (
+<section aria-labelledby="blog-h"><div class="wrap">
+  <div class="sec-head"><h2 id="blog-h">Latest insights</h2></div>
+  <div class="grid g3">{posts.map((p) => <PostCard p={p} />)}</div>
+  <div class="btn-row"><a class="btn btn-ghost" href={u('/blog/')}>All articles</a></div>
+</div></section>)}
+
+<section id="contact" aria-labelledby="contact-h">
+  <div class="wrap grid g2" style="gap:2.5rem;align-items:start">
+    <div>
+      <h2 id="contact-h">Tell us what you want to make</h2>
+      <p class="lead">A few details are enough to start. We reply by email or WhatsApp.</p>
+      <p><a href={waLink('Hello Faizan AI Works, I have a project inquiry.')} rel="noopener">WhatsApp {settings.phoneDisplay}</a><br /><a href={`mailto:${settings.email}`}>{settings.email}</a></p>
+    </div>
+    <div class="panel" id="start"><ContactForm id="homeInq" /></div>
+  </div>
+</section>
+
+<script type="application/json" id="menuData" set:html={JSON.stringify(menu)} />
+<script is:inline>
+(function(){
+  var st=document.getElementById('suite'),tc=st.querySelector('.monitor [data-tc]'),btn=document.getElementById('motionToggle'),
+      reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,paused=reduce,t=0;
+  function fmt(n){return String(n).padStart(2,'0')}
+  function tick(){if(!paused){t++;tc.textContent='00:00:'+fmt(Math.floor(t/24)%60)+':'+fmt(t%24)}}
+  setInterval(tick,1000/24);
+  function apply(){document.body.classList.toggle('paused',paused);btn.setAttribute('aria-pressed',paused);btn.textContent=paused?'Play animation':'Pause animation'}
+  btn.onclick=function(){paused=!paused;apply()};apply();
+  var tabs=document.querySelectorAll('#qrDemo [role=tab]'),list=document.getElementById('qrList');
+  var data=JSON.parse(document.getElementById('menuData').textContent);
+  tabs.forEach(function(b){b.onclick=function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===b)});
+    list.innerHTML='';data[b.dataset.tab].forEach(function(i){var li=document.createElement('li');li.innerHTML='<b></b><span></span>';li.firstChild.textContent=i[0];li.lastChild.textContent=i[1];list.appendChild(li)})}});
+})();
+</script>
+</Base>

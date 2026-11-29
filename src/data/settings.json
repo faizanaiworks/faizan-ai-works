@@ -1,0 +1,25 @@
+{
+  "siteName": "Faizan AI Works",
+  "tagline": "Ideas | Videos | Brands | Beyond",
+  "description": "Faizan AI Works is an AI creative production studio in Lahore, Pakistan, making AI video, commercial ads, UGC-style ads, fashion campaigns, product visuals, websites and digital QR menus.",
+  "founder": "Faizan Ali",
+  "city": "Lahore",
+  "country": "Pakistan",
+  "countryCode": "PK",
+  "whatsapp": "923446678815",
+  "phoneDisplay": "+92 344 6678815",
+  "email": "fmuhsanalii@gmail.com",
+  "chatbotEndpoint": "https://faizan-ai-chatbot.faizanaiworks01.workers.dev",
+  "inquiryEndpoint": "",
+  "turnstileSiteKey": "",
+  "googleSiteVerification": "",
+  "defaultOgImage": "/og-default.png",
+  "social": {
+    "instagram": "https://www.instagram.com/faizanaiwork",
+    "youtube": "https://www.youtube.com/@FaizanAIWorks",
+    "tiktok": "https://www.tiktok.com/@faizan.ai.works",
+    "threads": "https://www.threads.net/@faizanaiwork",
+    "x": "https://x.com/FaizanAIWorks",
+    "facebook": "https://www.facebook.com/share/19qoM47tmA/"
+  }
+}

@@ -1,0 +1,57 @@
+---
+import { settings, getServices, waLink } from '../lib/site';
+const services = await getServices();
+const { id = 'inq' } = Astro.props;
+const wa = waLink('Hello Faizan AI Works, I would like to discuss a project.');
+---
+<form class="inq" id={id} novalidate data-endpoint={settings.inquiryEndpoint} data-sitekey={settings.turnstileSiteKey}>
+  <div class="f2">
+    <div><label for={`${id}-name`}>Your name</label><input id={`${id}-name`} name="name" required autocomplete="name" maxlength="120" /></div>
+    <div><label for={`${id}-email`}>Email</label><input id={`${id}-email`} name="email" type="email" required autocomplete="email" maxlength="200" /></div>
+  </div>
+  <div class="f2">
+    <div><label for={`${id}-type`}>Project type</label>
+      <select id={`${id}-type`} name="projectType" required>
+        <option value="">Choose one</option>
+        {services.map((s) => <option>{s.data.shortTitle}</option>)}
+        <option>Something else</option>
+      </select></div>
+    <div><label for={`${id}-budget`}>Budget range (USD)</label>
+      <select id={`${id}-budget`} name="budget">
+        <option value="">Not sure yet</option><option>Under $200</option><option>$200 – $500</option><option>$500 – $1,500</option><option>$1,500 and above</option>
+      </select></div>
+  </div>
+  <div class="f2">
+    <div><label for={`${id}-time`}>Expected timeline</label>
+      <select id={`${id}-time`} name="timeline"><option value="">Flexible</option><option>Within a week</option><option>1 – 2 weeks</option><option>2 – 4 weeks</option><option>More than a month</option></select></div>
+    <div><label for={`${id}-refs`}>Reference links (optional)</label><input id={`${id}-refs`} name="references" maxlength="500" placeholder="Links to videos or brands you like" /></div>
+  </div>
+  <div><label for={`${id}-msg`}>Project details</label><textarea id={`${id}-msg`} name="message" required minlength="20" maxlength="4000" placeholder="What do you want to make, who is it for, and where will it run?"></textarea></div>
+  <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+  {settings.turnstileSiteKey && <div class="cf-turnstile" data-sitekey={settings.turnstileSiteKey}></div>}
+  <div><button class="btn btn-primary" type="submit">Send project brief</button></div>
+  <div class="form-msg" role="status" aria-live="polite"></div>
+  <p class="muted" style="font-size:.85rem;margin:0">Prefer to talk now? <a href={wa} rel="noopener">WhatsApp {settings.phoneDisplay}</a> or <a href={`mailto:${settings.email}`}>email us</a>.</p>
+</form>
+{settings.turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+<script is:inline define:vars={{ id, wa: settings.whatsapp, em: settings.email }}>
+  (function(){
+    var f=document.getElementById(id),msg=f.querySelector('.form-msg');
+    function show(t,c,html){msg.className='form-msg show '+c;if(html)msg.innerHTML=html;else msg.textContent=t}
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var d=Object.fromEntries(new FormData(f).entries());
+      if(!d.name||!/^\S+@\S+\.\S+$/.test(d.email||'')||!d.projectType||!d.message||d.message.length<20){show('Please fill in your name, a valid email, the project type and at least 20 characters of details.','err');return}
+      var ep=f.dataset.endpoint;
+      if(!ep){show('','err','The online form is not connected yet, so your message was <strong>not sent</strong>. Please use <a href="https://wa.me/'+wa+'">WhatsApp</a> or <a href="mailto:'+em+'">email</a>.');return}
+      var btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending…';
+      fetch(ep.replace(/\/$/,'')+'/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+        .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+        .then(function(x){
+          if(x.ok&&x.j.ok===true&&x.j.id){f.reset();show('Thank you. Your brief was received (reference #'+x.j.id+'). We will reply by email or WhatsApp.','ok')}
+          else show((x.j&&x.j.error)||'The message could not be sent. Please try again or use WhatsApp.','err')})
+        .catch(function(){show('Network error. Your message was not sent. Please try again or use WhatsApp.','err')})
+        .finally(function(){btn.disabled=false;btn.textContent='Send project brief'});
+    });
+  })();
+</script>

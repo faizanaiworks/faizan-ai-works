@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Frame from '../../components/Frame.astro';
+import Cta from '../../components/Cta.astro';
+import { getProjects, u } from '../../lib/site';
+const studies = (await getProjects()).filter((p) => p.data.caseStudy);
+const allPlaceholders = studies.every((p) => p.data.placeholder);
+---
+<Base title="AI Production Case Studies | Faizan AI Works" description="Behind-the-scenes case studies from Faizan AI Works: the brief, the creative approach, the tools and the final deliverables for each project." path="/case-studies/" noindex={allPlaceholders}>
+  <Breadcrumbs items={[{ name: 'Case studies' }]} />
+  <section style="padding-top:2rem"><div class="wrap">
+    <h1 style="font-size:clamp(2.1rem,6vw,3.8rem)">Case studies</h1>
+    <p class="lead">The brief, the approach and the finished work, told project by project.</p>
+    <div class="grid g2" style="margin-top:2rem">
+      {studies.map((p) => (
+        <a class="card" href={u(`/case-studies/${p.id}/`)} style="display:grid;gap:1rem">
+          <Frame ratio="16:9" variant={p.data.variant} src={p.data.poster} alt={p.data.posterAlt || p.data.title} placeholder={p.data.placeholder} label={p.data.industry} />
+          <div><h2 style="font-size:1.35rem">{p.data.title}</h2><p>{p.data.summary}</p><span class="go">Read the case study</span></div>
+        </a>))}
+    </div>
+    {studies.length === 0 && <p class="empty">No case studies published yet.</p>}
+  </div></section>
+  <Cta />
+</Base>

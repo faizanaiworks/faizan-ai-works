@@ -1,0 +1,56 @@
+---
+title: UGC-Style Video Ads
+shortTitle: UGC Video Ads
+order: 3
+seoTitle: UGC-Style Video Ads for Brands | Faizan AI Works
+description: UGC-style video ads for TikTok, Reels and Shorts. Scripted, vertical, creator-style videos produced with AI for brands in Pakistan and worldwide.
+keyword: UGC video ads
+tagline: Vertical, creator-style ads built for TikTok, Instagram Reels and YouTube Shorts.
+variant: 3
+format: 9:16
+forWho:
+  - E-commerce and D2C brands testing many creatives
+  - Apps and services that need a human-feeling explainer
+  - Brands without access to a creator network
+deliverables:
+  - Hook-led script variations
+  - Vertical 9:16 videos with captions
+  - Voice-over and music
+  - Alternate hooks for testing
+process:
+  - title: Angle research
+    text: We list the pain points and benefits worth talking about.
+  - title: Script batch
+    text: Several short scripts with different hooks.
+  - title: Production
+    text: Visuals, voice and captions made in the style of native social video.
+  - title: Delivery
+    text: Files named by hook so you can test and compare cleanly.
+faqs:
+  - q: Is this real user-generated content?
+    a: No. UGC-style means the format and tone of creator videos, produced by us with AI. It is not made by real customers, and we do not present it as customer testimonials.
+  - q: Do I need to disclose AI use?
+    a: Platform and local rules on AI disclosure change. Check the current policy of each platform you advertise on, and tell us if you need specific labels.
+  - q: Can the video show a person using my product?
+    a: We can create scenes of product use. Rules around realistic people and claims apply, so we keep claims accurate and avoid fake reviews.
+related:
+  - ai-commercial-ads
+  - product-photography
+---
+UGC-style ads work because they feel native to the feed: vertical, fast, captioned and direct. We produce that format with AI so you can test several angles without recruiting and shipping product to creators.
+
+## What makes these ads work
+
+The first two seconds decide everything. We write each ad around a hook, such as a problem, a surprising result or a direct question, then show the product quickly and end on one action.
+
+## Honest by design
+
+We do not fabricate customer reviews, before-and-after results or testimonials. UGC-style content from us is clearly scripted creative. If you have real reviews, we can build ads around them with your permission.
+
+## A testing-friendly workflow
+
+We deliver several hooks over the same core body, named clearly, so your ad account shows which angle wins. Captions are burned in for sound-off viewing, and text stays inside the platform safe zones.
+
+## Good briefs for UGC ads
+
+Send the product, three customer pain points, the main benefit and any claims you are allowed to make. Add competitor or inspiration links in the contact form.
