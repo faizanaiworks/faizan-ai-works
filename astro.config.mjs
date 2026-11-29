@@ -6,7 +6,7 @@ import path from 'node:path';
 // Production (GitHub Pages project site) defaults. Override per environment:
 //   Cloudflare Pages staging: SITE_URL=https://<project>.pages.dev  BASE_PATH=/
 const site = process.env.SITE_URL || 'https://faizanaiworks.github.io';
-const base = process.env.BASE_PATH || '/faizan-ai-works';
+const base = '/';
 
 // Placeholder projects are noindex, so they are kept out of the sitemap.
 const placeholderSlugs = new Set();
