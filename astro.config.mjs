@@ -9,7 +9,7 @@ import path from 'node:path';
 // Cloudflare sets CF_PAGES=1 during its builds, so no dashboard variables are needed any more.
 // SITE_URL and BASE_PATH, if set, always win (the GitHub workflow sets both explicitly).
 const onCloudflarePages = process.env.CF_PAGES === '1';
-const site = process.env.SITE_URL || (onCloudflarePages && process.env.CF_PAGES_URL) || 'https://faizanaiworks.github.io';
+const site = 'https://faizan-ai-works.pages.dev';
 const base = process.env.BASE_PATH || (onCloudflarePages ? '/' : '/faizan-ai-works');
 
 // Placeholder projects are noindex, so they are kept out of the sitemap.
