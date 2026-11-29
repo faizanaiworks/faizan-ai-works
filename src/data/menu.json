@@ -1,0 +1,65 @@
+{
+  "cafeName": "Sample Caf\u00e9",
+  "tableLabel": "Table 4",
+  "currency": "Rs",
+  "note": "Demo menu: invented sample items, prices and illustrations for demonstration only.",
+  "items": [
+    {
+      "category": "Mains",
+      "name": "Zinger Burger",
+      "description": "Crispy fried chicken fillet, lettuce, tomato and house sauce in a toasted sesame bun.",
+      "price": 650,
+      "image": "/menu/zinger-burger.svg",
+      "alt": "Zinger Burger"
+    },
+    {
+      "category": "Mains",
+      "name": "Chicken Shawarma",
+      "description": "Marinated chicken, garlic sauce, pickles and fresh veg wrapped in warm pita.",
+      "price": 350,
+      "image": "/menu/chicken-shawarma.svg",
+      "alt": "Chicken Shawarma"
+    },
+    {
+      "category": "Mains",
+      "name": "Pepperoni Pizza",
+      "description": "Hand-stretched crust, mozzarella and spicy pepperoni. 9-inch.",
+      "price": 1100,
+      "image": "/menu/pepperoni-pizza.svg",
+      "alt": "Pepperoni Pizza"
+    },
+    {
+      "category": "Sides",
+      "name": "Crispy Fries",
+      "description": "Golden salted fries served with ketchup and garlic mayo.",
+      "price": 250,
+      "image": "/menu/crispy-fries.svg",
+      "alt": "Crispy Fries"
+    },
+    {
+      "category": "Drinks",
+      "name": "Cappuccino",
+      "description": "Double espresso with steamed milk and a thick foam cap.",
+      "price": 420,
+      "image": "/menu/cappuccino.svg",
+      "alt": "Cappuccino"
+    },
+    {
+      "category": "Drinks",
+      "name": "Fresh Mint Lemonade",
+      "description": "Hand-squeezed lemon, fresh mint and a little sugar over ice.",
+      "price": 280,
+      "image": "/menu/mint-lemonade.svg",
+      "alt": "Fresh Mint Lemonade"
+    },
+    {
+      "category": "Desserts",
+      "name": "Chocolate Brownie",
+      "description": "Warm fudge brownie topped with a cherry and chocolate drizzle.",
+      "price": 380,
+      "image": "/menu/chocolate-brownie.svg",
+      "alt": "Chocolate Brownie"
+    }
+  ],
+  "demo": true
+}

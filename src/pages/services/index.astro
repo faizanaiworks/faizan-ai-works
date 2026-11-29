@@ -7,11 +7,11 @@ import { getServices, u, abs } from '../../lib/site';
 const services = await getServices();
 const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: services.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/services/${s.id}/`), name: s.data.title })) }];
 ---
-<Base title="AI Creative Services: Video, Ads, Fashion, Web | Faizan AI Works" description="AI video production, commercial and UGC-style ads, fashion campaigns, product photography, website design and digital QR menus from a Lahore studio." path="/services/" jsonLd={ld}>
+<Base title="Video Production, Editing and AI Ad Services | Faizan AI Works" description="AI and camera video production, professional video editing, real estate and doctor videos, commercial ads, product photography, websites and QR menus from Lahore." path="/services/" jsonLd={ld}>
   <Breadcrumbs items={[{ name: 'Services' }]} />
   <section style="padding-top:2rem"><div class="wrap">
     <h1 style="font-size:clamp(2.1rem,6vw,3.8rem)">Services</h1>
-    <p class="lead">Seven ways we help brands make better content, from a single product shot to a full AI-produced commercial.</p>
+    <p class="lead">{services.length} ways we help brands and professionals make better content, from a single product shot to a full AI or real-camera production. These services are open to every industry, including real estate, healthcare, retail, restaurants and more.</p>
     <div class="grid g2" style="margin-top:2rem">
       {services.map((s) => (
         <a class="card" href={u(`/services/${s.id}/`)} style="display:grid;gap:1rem">

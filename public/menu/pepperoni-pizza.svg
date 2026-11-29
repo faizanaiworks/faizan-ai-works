@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Pepperoni pizza"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff5d6"/><stop offset="1" stop-color="#ffd079"/></linearGradient></defs><rect width="400" height="400" fill="url(#g)"/><ellipse cx="200" cy="330" rx="130" ry="18" fill="#0003"/>
+<circle cx="200" cy="195" r="140" fill="#e6a23a"/><circle cx="200" cy="195" r="122" fill="#ffcf4d"/><circle cx="200" cy="195" r="112" fill="#ffb938" opacity=".5"/>
+<g fill="#d7382f"><circle cx="150" cy="150" r="22"/><circle cx="235" cy="140" r="22"/><circle cx="260" cy="215" r="22"/><circle cx="190" cy="235" r="22"/><circle cx="130" cy="225" r="20"/><circle cx="205" cy="185" r="16"/></g>
+<g fill="#b52a22" opacity=".6"><circle cx="145" cy="146" r="5"/><circle cx="240" cy="137" r="5"/><circle cx="256" cy="212" r="5"/><circle cx="186" cy="232" r="5"/></g>
+<g fill="#4fb03a"><ellipse cx="180" cy="130" rx="9" ry="5" transform="rotate(30 180 130)"/><ellipse cx="270" cy="170" rx="9" ry="5"/><ellipse cx="160" cy="190" rx="9" ry="5" transform="rotate(-30 160 190)"/></g>
+<path d="M200 195L330 150M200 195L200 55M200 195L100 100" stroke="#e6a23a" stroke-width="3" opacity=".7"/></svg>

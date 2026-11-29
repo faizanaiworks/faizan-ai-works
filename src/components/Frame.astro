@@ -7,7 +7,7 @@ const img = asset(src);
 ---
 <div class={`frame ${cls} v${variant}`}>
   {img ? <img src={img} alt={alt} width={dims[0]} height={dims[1]} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} decoding="async" /> : <div class="art" aria-hidden="true"></div>}
-  {placeholder && <span class="badge">Placeholder · replace in CMS</span>}
+  {placeholder && <span class="badge">DEMO · sample, not a real project</span>}
   {rec && <span class="rec recdot" aria-hidden="true">REC</span>}
   <div class="tag" aria-hidden="true"><span>{label || ratio}</span><span data-tc>{time}</span></div>
 </div>

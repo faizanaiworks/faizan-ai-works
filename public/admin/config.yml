@@ -3,7 +3,7 @@
 backend:
   name: github
   repo: faizanaiworks/faizan-ai-works
-  branch: main            # use "dev" while testing the staging branch
+  branch: claude-review   # review branch; change deliberately when you decide to publish from another branch
   # For phone-friendly GitHub login, deploy the free sveltia-cms-auth Worker and add its URL:
   # base_url: https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev
   # (Alternative for a sole owner: sign in with a GitHub Personal Access Token. See README.)
@@ -69,7 +69,7 @@ collections:
       - { label: Placeholder sample, name: placeholder, widget: boolean, default: false, hint: "Turn OFF for real projects. Placeholders are hidden from Google." }
       - { label: Featured on home page, name: featured, widget: boolean, default: false }
       - { label: Has a case study page, name: caseStudy, widget: boolean, default: false }
-      - { label: Service, name: service, widget: select, options: [ai-video-production, ai-commercial-ads, ugc-video-ads, fashion-campaigns, product-photography, website-design, digital-qr-menus] }
+      - { label: Service, name: service, widget: select, options: [ai-video-production, ai-commercial-ads, ugc-video-ads, fashion-campaigns, product-photography, website-design, digital-qr-menus, professional-video-editing, real-estate-video, doctor-healthcare-video] }
       - { label: Industry, name: industry, widget: string, default: General }
       - { label: Format, name: format, widget: select, options: ["16:9", "9:16", "1:1"], default: "16:9" }
       - { label: Year, name: year, widget: number, required: false, value_type: int }
@@ -144,6 +144,29 @@ collections:
       - { label: Verified by Faizan AI Works, name: verified, widget: boolean, default: false, hint: "Only turn on for real quotes you have permission to publish." }
       - { label: Status, name: status, widget: select, options: [draft, published], default: draft }
 
+  - name: menu
+    label: QR menu
+    files:
+      - label: QR menu items
+        name: menu
+        file: src/data/menu.json
+        fields:
+          - { label: Cafe or restaurant name, name: cafeName, widget: string }
+          - { label: Table label, name: tableLabel, widget: string }
+          - { label: Currency, name: currency, widget: string }
+          - { label: Note under menu, name: note, widget: string }
+          - label: Menu items
+            name: items
+            widget: list
+            summary: "{{fields.name}} · {{fields.price}}"
+            fields:
+              - { label: Category, name: category, widget: string }
+              - { label: Item name, name: name, widget: string }
+              - { label: Description, name: description, widget: text }
+              - { label: Price (number), name: price, widget: number, value_type: int }
+              - { label: Picture, name: image, widget: image, hint: "Every item needs its own picture." }
+              - { label: Picture description (alt text), name: alt, widget: string }
+
   - name: settings
     label: Website settings
     files:
@@ -160,7 +183,8 @@ collections:
           - { label: Country code, name: countryCode, widget: string }
           - { label: WhatsApp (digits only, with country code), name: whatsapp, widget: string }
           - { label: Phone shown on site, name: phoneDisplay, widget: string }
-          - { label: Email, name: email, widget: string }
+          - { label: Business email, name: email, widget: string, hint: "Used everywhere on the site: header, footer, contact page, forms and search-engine data." }
+          - { label: Phone link (tel), name: tel, widget: string, hint: "Example: +923446678815" }
           - { label: Chatbot endpoint, name: chatbotEndpoint, widget: string }
           - { label: Inquiry form endpoint, name: inquiryEndpoint, widget: string, required: false, hint: "URL of the inquiries Worker. Leave empty until it is deployed." }
           - { label: Turnstile site key, name: turnstileSiteKey, widget: string, required: false }
@@ -176,3 +200,16 @@ collections:
               - { label: Threads, name: threads, widget: string }
               - { label: X, name: x, widget: string }
               - { label: Facebook, name: facebook, widget: string }
+          - label: "Social channels (Social Media section)"
+            name: socialChannels
+            widget: list
+            required: false
+            summary: "{{fields.name}} · {{fields.platform}}"
+            fields:
+              - { label: Group, name: group, widget: select, options: ["Faizan AI Works (main brand)", "Other channels"] }
+              - { label: Platform, name: platform, widget: select, options: [Facebook, Instagram, TikTok, Threads, X, YouTube] }
+              - { label: Channel name, name: name, widget: string }
+              - { label: Handle, name: handle, widget: string, required: false }
+              - { label: Link, name: url, widget: string }
+              - { label: Verified channel link, name: verified, widget: boolean, default: false }
+              - { label: Main brand channel, name: main, widget: boolean, default: false }

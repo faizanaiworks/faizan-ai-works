@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+import { settings, waLink } from '../lib/site';
+const all: any[] = settings.socialChannels;
+const main = all.filter((c) => c.main);
+const others = all.filter((c) => !c.main && c.verified);
+const pending = all.filter((c) => !c.main && !c.verified);
+---
+<section id="social" aria-labelledby="social-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="social-h">Follow Faizan AI Works</h2>
+      <p class="lead">Our main brand channels are listed first. Sister channels and projects are labelled separately so you always know whose page you are on.</p></div>
+    <h3 class="soc-head">Faizan AI Works: main brand</h3>
+    <div class="social-grid">
+      {main.map((c) => <a class="soc main" href={c.url} target="_blank" rel="me noopener noreferrer"><Icon name={c.platform} /><span><b>{c.platform}</b><small>{c.handle || c.name}</small></span></a>)}
+      <a class="soc main" href={waLink('Hello Faizan AI Works, I would like to discuss a project.')} target="_blank" rel="noopener noreferrer"><Icon name="WhatsApp" /><span><b>WhatsApp</b><small>{settings.phoneDisplay}</small></span></a>
+      <a class="soc main" href={`tel:${settings.tel}`}><Icon name="Phone" /><span><b>Call</b><small>{settings.phoneDisplay}</small></span></a>
+      <a class="soc main" href={`mailto:${settings.email}`}><Icon name="Mail" /><span><b>Email</b><small>{settings.email}</small></span></a>
+    </div>
+    <h3 class="soc-head">Other channels and projects</h3>
+    <div class="social-grid">
+      {others.map((c) => <a class="soc" href={c.url} target="_blank" rel="noopener noreferrer"><Icon name={c.platform} /><span><b>{c.name}</b><small>{c.platform}</small></span></a>)}
+      {pending.map((c) => <a class="soc" href={c.url} target="_blank" rel="noopener noreferrer"><Icon name={c.platform} /><span><b>{c.name}</b><small>YouTube search</small></span></a>)}
+    </div>
+  </div>
+</section>

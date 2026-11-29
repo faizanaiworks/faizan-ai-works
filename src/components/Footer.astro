@@ -8,7 +8,7 @@ const s = settings.social;
     <div class="fgrid">
       <div>
         <a class="logo" href={u('/')}><i></i>Faizan AI Works</a>
-        <p class="muted" style="margin-top:.8rem;max-width:34ch">{settings.tagline}. An AI creative production studio in {settings.city}, {settings.country}, working with clients worldwide.</p>
+        <p class="muted" style="margin-top:.8rem;max-width:34ch">{settings.tagline}. A professional AI creative and video production agency in {settings.city}, {settings.country}, working with clients worldwide.</p>
         <p class="mono muted">Remote studio · no public walk-in address</p>
       </div>
       <div><h2>Services</h2><ul>{services.map((x) => <li><a href={u(`/services/${x.id}/`)}>{x.data.shortTitle}</a></li>)}</ul></div>
@@ -18,8 +18,8 @@ const s = settings.social;
       <div><h2>Talk to us</h2><ul>
         <li><a href={waLink('Hello Faizan AI Works, I would like to discuss a project.')} rel="noopener">WhatsApp {settings.phoneDisplay}</a></li>
         <li><a href={`mailto:${settings.email}`}>{settings.email}</a></li>
-        <li><a href={s.instagram} rel="me noopener">Instagram</a></li><li><a href={s.youtube} rel="me noopener">YouTube</a></li>
-        <li><a href={s.tiktok} rel="me noopener">TikTok</a></li><li><a href={s.x} rel="me noopener">X</a></li><li><a href={s.threads} rel="me noopener">Threads</a></li><li><a href={s.facebook} rel="me noopener">Facebook</a></li></ul></div>
+        <li><a href={`tel:${settings.tel}`}>Call {settings.phoneDisplay}</a></li>
+        <li><a href={u('/#social')}>All social channels</a></li><li><a href={s.instagram} target="_blank" rel="me noopener">Instagram</a></li><li><a href={s.youtube} target="_blank" rel="me noopener">YouTube</a></li><li><a href={s.tiktok} target="_blank" rel="me noopener">TikTok</a></li><li><a href={s.facebook} target="_blank" rel="me noopener">Facebook</a></li></ul></div>
     </div>
     <p class="legal">© {new Date().getFullYear()} Faizan AI Works. All rights reserved. Founded by {settings.founder}.</p>
   </div>

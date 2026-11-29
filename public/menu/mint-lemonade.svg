@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Fresh mint lemonade"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6fff4"/><stop offset="1" stop-color="#8fe8c4"/></linearGradient></defs><rect width="400" height="400" fill="url(#g)"/><ellipse cx="200" cy="330" rx="130" ry="18" fill="#0003"/>
+<path d="M130 120h140l-14 190q-1 14-15 14h-82q-14 0-15-14z" fill="#d8ffe9" stroke="#fff" stroke-width="6" opacity=".95"/>
+<path d="M138 170h124l-10 140q-1 8-9 8h-86q-8 0-9-8z" fill="#c8f56a"/><path d="M138 170h124l-3 34H141z" fill="#e9ffa3" opacity=".7"/>
+<circle cx="175" cy="230" r="9" fill="#fff" opacity=".6"/><circle cx="215" cy="268" r="7" fill="#fff" opacity=".6"/><circle cx="235" cy="215" r="6" fill="#fff" opacity=".6"/>
+<g fill="#2fa84f"><ellipse cx="170" cy="110" rx="22" ry="11" transform="rotate(-30 170 110)"/><ellipse cx="205" cy="100" rx="22" ry="11" transform="rotate(10 205 100)"/><ellipse cx="238" cy="112" rx="22" ry="11" transform="rotate(35 238 112)"/></g>
+<circle cx="268" cy="150" r="36" fill="#ffe24a"/><circle cx="268" cy="150" r="28" fill="#fff6a6"/><path d="M268 122v56M240 150h56M248 130l40 40M288 130l-40 40" stroke="#ffe24a" stroke-width="3"/>
+<rect x="212" y="60" width="12" height="130" rx="6" fill="#ff5a4f" transform="rotate(10 212 60)"/></svg>
