@@ -3,10 +3,15 @@ import sitemap from '@astrojs/sitemap';
 import fs from 'node:fs';
 import path from 'node:path';
 
-// Production (GitHub Pages project site) defaults. Override per environment:
-//   Cloudflare Pages staging: SITE_URL=https://<project>.pages.dev  BASE_PATH=/
-const site = process.env.SITE_URL || 'https://faizanaiworks.github.io';
-const base = '/';
+// Where the site is served decides the base path:
+//   GitHub Pages project site  -> https://faizanaiworks.github.io/faizan-ai-works/  (base "/faizan-ai-works")
+//   Cloudflare Pages (any branch preview or production) -> served from the domain ROOT (base "/")
+// Cloudflare sets CF_PAGES=1 during its builds, so no dashboard variables are needed any more.
+// SITE_URL and BASE_PATH, if set, always win (the GitHub workflow sets both explicitly).
+const onCloudflarePages = process.env.CF_PAGES === '1';
+const site = process.env.SITE_URL || (onCloudflarePages && process.env.CF_PAGES_URL) || 'https://faizanaiworks.github.io';
+const base = process.env.BASE_PATH || (onCloudflarePages ? '/' : '/faizan-ai-works');
+
 // Placeholder projects are noindex, so they are kept out of the sitemap.
 const placeholderSlugs = new Set();
 const projDir = path.resolve('src/content/projects');

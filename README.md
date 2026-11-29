@@ -29,7 +29,7 @@ Needs Node 22 (`.nvmrc`). The default base path is `/faizan-ai-works` (GitHub Pa
 
 1. **Backup**: in GitHub, create a branch `backup-before-edit-suite` from `main` (or download the repo ZIP). Keep your current `index.html` and Worker code.
 2. **Create branch `dev`** from `main`. Copy this project's files into it (keep any existing Google verification file, see section 8). Commit.
-3. **Staging preview (free)**: Cloudflare dashboard > Workers & Pages > Create > Pages > Connect to Git > pick the repo > production branch `main`, **preview branch `dev`**. Build command `npm run build`, output `dist`, environment variables `BASE_PATH=/` and `SITE_URL` = the `https://<project>.pages.dev` address Cloudflare shows. Open the `dev` branch preview URL.
+3. **Staging preview (free)**: Cloudflare dashboard > Workers & Pages > Create > Pages > Connect to Git > pick the repo > production branch `main`, **preview branch `dev`**. Build command `npm run build`, output directory `dist`, root directory = the folder that contains `package.json`. No environment variables are needed: the build detects Cloudflare (`CF_PAGES`) and uses base `/`. Open the `dev` branch preview URL.
 4. Review, fix, repeat. When you approve, merge `dev` into `main`. The workflow `deploy-github-pages.yml` then publishes to GitHub Pages (Settings > Pages > Source: **GitHub Actions**).
 5. To roll back at any time: revert the merge, or redeploy the backup branch.
 
