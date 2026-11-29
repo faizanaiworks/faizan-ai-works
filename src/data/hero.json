@@ -1,8 +1,40 @@
 {
   "frames": [
-    { "slot": "master", "label": "Master 16:9 (large frame)", "video": "", "videoWebm": "", "videoMobile": "", "poster": "", "alt": "" },
-    { "slot": "reel1", "label": "Reel 1 (left, 9:16)", "video": "", "videoWebm": "", "videoMobile": "", "poster": "", "alt": "" },
-    { "slot": "reel2", "label": "Reel 2 (middle, 9:16)", "video": "", "videoWebm": "", "videoMobile": "", "poster": "", "alt": "" },
-    { "slot": "reel3", "label": "Reel 3 (right, 9:16)", "video": "", "videoWebm": "", "videoMobile": "", "poster": "", "alt": "" }
+    {
+      "label": "Master 16:9 (large frame)",
+      "slot": "master",
+      "video": "/uploads/fiverr_gig_edit_faizanaiworks.mp4",
+      "videoWebm": "",
+      "videoMobile": "",
+      "poster": "",
+      "alt": ""
+    },
+    {
+      "label": "Reel 1 (left, 9:16)",
+      "slot": "reel1",
+      "video": "/uploads/whatsapp-video-2026-11-29-at-11.39.22-pm-1.mp4",
+      "videoWebm": "",
+      "videoMobile": "",
+      "poster": "",
+      "alt": ""
+    },
+    {
+      "label": "Reel 2 (middle, 9:16)",
+      "slot": "reel2",
+      "video": "/uploads/whatsapp-video-2026-11-29-at-11.38.23-pm.mp4",
+      "videoWebm": "",
+      "videoMobile": "",
+      "poster": "",
+      "alt": ""
+    },
+    {
+      "label": "Reel 3 (right, 9:16)",
+      "slot": "reel3",
+      "video": "/uploads/whatsapp-video-2026-11-29-at-11.39.22-pm.mp4",
+      "videoWebm": "",
+      "videoMobile": "",
+      "poster": "",
+      "alt": ""
+    }
   ]
 }
