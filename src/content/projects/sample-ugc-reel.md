@@ -14,7 +14,7 @@ video:
   url: /uploads/whatsapp-video-2026-11-29-at-11.38.23-pm.mp4
   embedUrl: ''
   durationISO: ''
-  uploadDate: ''
+  uploadDate: 2026-11-30
   captions: ''
 gallery: []
 challenge: ''
