@@ -1,3 +1,4 @@
+
 ---
 title: "UGC-Style Ads vs Real UGC: What Brands Should Know"
 description: UGC-style ads copy the look of creator videos, while real UGC comes from customers or creators. Learn the differences, risks and when to use each.
@@ -12,6 +13,11 @@ tags:
   - Social ads
   - Advertising
 imageAlt: Phone showing a vertical video ad
+video:
+  url: /uploads/insights/ugc-style-ads-vs-real-ugc-faizan-ai-works.mp4
+  poster: /uploads/insights/poster-ugc-style-ads-vs-real-ugc.jpg
+  posterAlt: UGC-Style Ads vs Real UGC video poster
+  format: '16:9'
 ---
 “UGC” stands for user-generated content, but in advertising the term is used for two different things. Understanding the difference protects your brand.
 
