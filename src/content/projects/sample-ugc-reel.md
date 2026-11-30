@@ -5,7 +5,6 @@ placeholder: true
 service: ugc-video-ads
 industry: E-commerce
 format: 9:16
-year: null
 summary: Layout sample for a vertical 9:16 reel. Replace with a genuine UGC-style ad project in the CMS.
 seoTitle: ''
 description: Placeholder project showing a vertical 9:16 UGC-style reel layout. Replace with a real project in the CMS.
