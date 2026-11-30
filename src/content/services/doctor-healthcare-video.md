@@ -1,3 +1,4 @@
+
 ---
 title: Doctor and Healthcare Video Content
 shortTitle: Doctor Videos
@@ -8,7 +9,7 @@ description: Doctor presenter videos, medical education, clinic promos and reels
 keyword: doctor video production
 tagline: Educational and promotional video for doctors, clinics and hospitals, produced with AI or recorded on camera.
 variant: 2
-format: 9:16
+format: 16:9
 forWho:
   - Doctors building a trusted online presence
   - Clinics and hospitals promoting services
@@ -32,6 +33,13 @@ process:
     text: Video is produced, edited, captioned and branded for each platform.
   - title: Review and delivery
     text: The doctor approves the final video before it is delivered in the formats you need.
+gallery:
+  - title: AI Medical Explainer
+    caption: Medical educational explainer video produced with an AI presenter by Faizan AI Works.
+    video: "/uploads/services/ai-medical-explainer-faizan-ai.mp4"
+    poster: "/uploads/services/poster-ai-medical-explainer-faizan-ai.jpg"
+    alt: "AI-generated doctor presenting a medical educational explainer video by Faizan AI Works"
+    ratio: "16:9"
 faqs:
   - q: Do you make AI doctor videos and real recordings?
     a: Yes, both. AI-based videos suit explainers and regular educational content. Real-camera recordings suit doctors who want to appear as themselves. We help you choose.
