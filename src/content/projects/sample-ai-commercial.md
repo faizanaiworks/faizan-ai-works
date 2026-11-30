@@ -15,8 +15,7 @@ variant: 1
 poster: /uploads/portfolio/poster-ai-commercial-hair-care-ad.jpg
 posterAlt: AI Hair Care Commercial video poster
 video:
-  url: /uploads/portfolio/ai-commercial-hair-care.mp4
-tools:
+  url: /uploads/portfolio/ai-commercial-hair-care-.mp4
   - AI video generation
   - Professional video editing
 deliverables:
