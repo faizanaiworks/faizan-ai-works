@@ -1,3 +1,4 @@
+
 ---
 title: AI Fashion Campaigns
 shortTitle: Fashion Campaigns
@@ -7,16 +8,19 @@ description: AI fashion campaign imagery and video for clothing and accessory br
 keyword: AI fashion campaigns
 tagline: Lookbooks, campaign stills and vertical fashion films with consistent art direction.
 variant: 4
-format: 9:16
+format: 16:9
+
 forWho:
   - Clothing and accessory brands launching a collection
   - Boutiques that need campaign content without a studio shoot
   - Designers testing concepts before a physical shoot
+
 deliverables:
   - Mood board and art direction
   - Campaign stills and lookbook layouts
   - Vertical fashion reels
   - Product and garment detail visuals
+
 process:
   - title: Direction
     text: Mood, palette, setting and attitude agreed on a board.
@@ -26,6 +30,15 @@ process:
     text: We create options and refine the strongest looks.
   - title: Finishing
     text: Retouch, colour, layout and reel edit.
+
+gallery:
+  - title: AI Fashion Campaigns Showreel
+    caption: A premium fashion showcase featuring Pakistani, Arabic and international-inspired styling.
+    video: /uploads/services/ai-fashion-campaigns-showreel-faizan-ai-works.mp4
+    poster: /uploads/services/poster-ai-fashion-campaigns-showreel-faizan-ai-works.jpg
+    alt: AI fashion campaigns showreel by Faizan AI Works
+    ratio: 16:9
+
 faqs:
   - q: Will the garments look accurate?
     a: Accuracy depends on the reference photos you provide. We review garment details with you and correct what we can. Some fine details, such as intricate embroidery, may need extra passes.
@@ -33,10 +46,12 @@ faqs:
     a: AI-generated models are not real people. If you need real models and real photography, we will say so and focus on the edit and layout instead.
   - q: Can this replace a physical photoshoot?
     a: For many social and concept uses, yes. For items where exact fit, texture or fabric movement matters, a real shoot is often still the right choice.
+
 related:
   - product-photography
   - ugc-video-ads
 ---
+
 Fashion is visual first, and a campaign needs a consistent point of view: the same light, palette and attitude across every image. AI makes it possible to explore that direction quickly, then produce stills and reels for the launch.
 
 ## Art direction comes first
