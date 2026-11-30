@@ -2,7 +2,7 @@
 title: Automobile Video Production
 shortTitle: Auto Video Production
 order: 11
-status: draft
+status: published
 seoTitle: Automobile Video Production | Faizan AI Works
 description: Professional automobile commercials, cinematic car videos and promotional content for automotive brands.
 keyword: Automobile Video Production
