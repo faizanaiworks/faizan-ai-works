@@ -1,3 +1,4 @@
+
 ---
 title: Digital QR Menus
 shortTitle: Digital QR Menus
@@ -7,7 +8,7 @@ description: Digital QR menus for restaurants and cafés in Lahore and Pakistan.
 keyword: digital QR menu
 tagline: A mobile-first menu guests open by scanning a code, which you can update any time.
 variant: 4
-format: 9:16
+format: 16:9
 forWho:
   - Restaurants and cafés replacing printed menus
   - Food courts and takeaways with frequent menu changes
@@ -26,6 +27,13 @@ process:
     text: Checked on common Android and iPhone screens.
   - title: Launch
     text: QR code delivered with placement tips and update steps.
+gallery:
+  - title: Digital QR Menu Showreel
+    caption: Mobile-first digital menus designed for restaurants and cafés.
+    video: "/uploads/services/digital-qr-menu-showreel-faizan-ai-works.mp4"
+    poster: "/uploads/services/poster-digital-qr-menu-showreel-faizan-ai-works.png"
+    alt: "Digital QR menu experience for restaurants and cafés by Faizan AI Works"
+    ratio: "16:9"
 faqs:
   - q: Do guests need to install an app?
     a: No. The menu opens in the phone browser after scanning the QR code with the camera.
