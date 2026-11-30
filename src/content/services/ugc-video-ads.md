@@ -1,3 +1,4 @@
+
 ---
 title: UGC-Style Video Ads
 shortTitle: UGC Video Ads
@@ -7,16 +8,19 @@ description: UGC-style video ads for TikTok, Reels and Shorts. Scripted, vertica
 keyword: UGC video ads
 tagline: Vertical, creator-style ads built for TikTok, Instagram Reels and YouTube Shorts.
 variant: 3
-format: 9:16
+format: 16:9
+
 forWho:
   - E-commerce and D2C brands testing many creatives
   - Apps and services that need a human-feeling explainer
   - Brands without access to a creator network
+
 deliverables:
   - Hook-led script variations
   - Vertical 9:16 videos with captions
   - Voice-over and music
   - Alternate hooks for testing
+
 process:
   - title: Angle research
     text: We list the pain points and benefits worth talking about.
@@ -26,6 +30,15 @@ process:
     text: Visuals, voice and captions made in the style of native social video.
   - title: Delivery
     text: Files named by hook so you can test and compare cleanly.
+
+gallery:
+  - title: UGC-Style Video Ads Showreel
+    caption: Creator-style AI video advertising designed for modern social media campaigns.
+    video: /uploads/services/ugc-style-video-ads-faizan-ai-works.mp4
+    poster: /uploads/services/poster-ugc-style-video-ads-faizan-ai-works.jpg
+    alt: UGC-style video advertising showreel by Faizan AI Works
+    ratio: 16:9
+
 faqs:
   - q: Is this real user-generated content?
     a: No. UGC-style means the format and tone of creator videos, produced by us with AI. It is not made by real customers, and we do not present it as customer testimonials.
@@ -33,10 +46,12 @@ faqs:
     a: Platform and local rules on AI disclosure change. Check the current policy of each platform you advertise on, and tell us if you need specific labels.
   - q: Can the video show a person using my product?
     a: We can create scenes of product use. Rules around realistic people and claims apply, so we keep claims accurate and avoid fake reviews.
+
 related:
   - ai-commercial-ads
   - product-photography
 ---
+
 UGC-style ads work because they feel native to the feed: vertical, fast, captioned and direct. We produce that format with AI so you can test several angles without recruiting and shipping product to creators.
 
 ## What makes these ads work
