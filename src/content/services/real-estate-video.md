@@ -1,3 +1,4 @@
+
 ---
 title: Real Estate Video and Content
 shortTitle: Real Estate Video
@@ -30,6 +31,13 @@ process:
     text: Scenes are generated or filmed, then assembled with voice-over and music.
   - title: Edit and delivery
     text: Cut, colour, captions and exports for YouTube, Instagram, Facebook and WhatsApp.
+gallery:
+  - title: Real Estate Video Showreel
+    caption: Property promotions, building visuals and real estate marketing videos by Faizan AI Works.
+    video: "/uploads/services/real-estate-showreel-faizan-ai-works.mp4"
+    poster: "/uploads/services/poster-real-estate-showreel-faizan-ai-works.jpg"
+    alt: "Real estate video production and property marketing showreel by Faizan AI Works"
+    ratio: "16:9"
 faqs:
   - q: What is the difference between AI and real-camera production?
     a: AI production creates scenes digitally and suits projects that are not built yet, concept visuals and fast turnaround. A real-camera shoot films the actual property and suits finished buildings, show homes and walkthroughs.
