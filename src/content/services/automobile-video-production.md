@@ -23,7 +23,16 @@ deliverables:
 process: []
 faqs: []
 related: []
-gallery: []
+gallery:
+  - title: Automobile Video Production Showreel
+    caption: Cinematic automobile visuals showcasing vehicle design, details and performance.
+    image: /uploads/57606.webp
+    alt: Professional automobile video production showreel by Faizan AI Works Video
+    video: /uploads/automobile-video-production-showreel-faizan-ai-works.mp4
+    embedUrl: ''
+    poster: ''
+    captions: ''
+    ratio: 16:9
 ---
 
 We create professional automobile videos that showcase vehicle design, features and performance through cinematic visuals, engaging storytelling and premium editing.
