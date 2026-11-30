@@ -1,3 +1,4 @@
+
 ---
 title: Website Design
 shortTitle: Website Design
@@ -27,6 +28,13 @@ process:
     text: Fast, accessible pages tested on phones first.
   - title: Launch
     text: Domain, analytics, search setup and handover.
+gallery:
+  - title: Website Design Showreel
+    caption: Modern, responsive website design and digital experiences by Faizan AI Works.
+    video: "/uploads/services/website-design-showreel-faizan-ai-works.mp4"
+    poster: "/uploads/services/poster-website-design-showreel-faizan-ai-works.jpg"
+    alt: "Website design and responsive web development showreel by Faizan AI Works"
+    ratio: "16:9"
 faqs:
   - q: Will my site rank on Google?
     a: We build the technical and on-page foundations properly, but no one can guarantee rankings. Results depend on your content, competition and time.
