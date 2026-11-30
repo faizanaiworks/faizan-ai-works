@@ -1,3 +1,4 @@
+
 ---
 title: How to Brief an AI Video Project (and Get Better Results)
 description: "A short checklist for briefing an AI video or ad project: goal, audience, platform, references and assets that save time and reduce revisions."
@@ -12,7 +13,13 @@ tags:
   - Briefing
   - Production
 imageAlt: Storyboard frames laid out on a timeline
+video:
+  url: /uploads/insights/ai-video-brief-wrong-vs-right-faizan-ai-works.mp4
+  poster: /uploads/insights/poster-ai-video-brief-wrong-vs-right.jpg
+  posterAlt: How to Brief an AI Video Project video poster
+  format: '16:9'
 ---
+
 A clear brief is the cheapest way to improve any video. With AI production it matters even more, because the tools will happily generate something that looks impressive but misses your goal.
 
 ## 1. State the goal in one sentence
