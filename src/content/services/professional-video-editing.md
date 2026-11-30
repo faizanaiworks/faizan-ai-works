@@ -1,3 +1,4 @@
+
 ---
 title: Professional Video Editing
 shortTitle: Video Editing
@@ -30,6 +31,13 @@ process:
     text: Colour, sound mix, captions and graphics are added once the cut is approved.
   - title: Delivery
     text: Final files in each ratio you need, named clearly and ready to upload.
+gallery:
+  - title: Professional Video Editing Showreel
+    caption: Commercials, social videos, promotional edits and polished post-production by Faizan AI Works.
+    video: "/uploads/services/video-editing-faizan-ai.mp4"
+    poster: "/uploads/services/poster-video-editing-faizan-ai.jpg"
+    alt: "Professional video editing showreel by Faizan AI Works"
+    ratio: "16:9"
 faqs:
   - q: What types of video do you edit?
     a: Commercial advertisements, social media videos, reels and Shorts, promotional videos, business and corporate videos, brand content and other professional projects. Both AI-generated and camera footage can be edited.
