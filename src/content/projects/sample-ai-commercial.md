@@ -16,9 +16,11 @@ poster: /uploads/portfolio/poster-ai-commercial-hair-care-ad.jpg
 posterAlt: AI Hair Care Commercial video poster
 video:
   url: /uploads/portfolio/ai-commercial-hair-care-.mp4
+tools:
   - AI video generation
   - Professional video editing
 deliverables:
   - 16:9 YouTube-style commercial video
 ---
+
 A professional hair care commercial produced by Faizan AI Works, showcasing the product through cinematic AI visuals and polished editing.
