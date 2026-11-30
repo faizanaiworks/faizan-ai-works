@@ -1,3 +1,4 @@
+
 ---
 title: Digital QR Menu Checklist for Restaurants in Pakistan
 description: "A practical checklist for launching a digital QR menu: content, design, QR placement, testing and updates for restaurants and cafés."
@@ -12,6 +13,11 @@ tags:
   - Restaurants
   - Websites
 imageAlt: Restaurant table with a QR code stand
+video:
+  url: /uploads/insights/qr-digital-restaurant-menu-commercial-faizan-ai-works.mp4
+  poster: /uploads/insights/poster-qr-digital-restaurant-menu.jpg
+  posterAlt: QR Digital Restaurant Menu Commercial video poster
+  format: '16:9'
 ---
 A digital QR menu is simple to launch, but small mistakes make it frustrating for guests. Use this checklist before you print a single QR code.
 
