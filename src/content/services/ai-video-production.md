@@ -1,3 +1,4 @@
+
 ---
 title: AI Video Production
 shortTitle: AI Video Production
@@ -8,16 +9,19 @@ keyword: AI video production
 tagline: Brand films, explainers and social video, built from script to final cut with AI tools and a real edit.
 variant: 1
 format: 16:9
+
 forWho:
   - Brands that need video but have no film crew or studio budget
   - Founders explaining a product or service
   - Agencies that need extra production capacity
+
 deliverables:
   - Approved script and storyboard
   - Final video in 16:9, 9:16 or both
   - Voice-over, music and sound mix
   - Burned-in or separate caption files
   - Thumbnail or cover frame
+
 process:
   - title: Brief
     text: We agree the goal, audience, platform and length.
@@ -27,6 +31,15 @@ process:
     text: Key frames fix the look before full generation starts.
   - title: Edit
     text: Cut, grade, sound and captions, then delivery in your formats.
+
+gallery:
+  - title: AI Video Production Master Showreel
+    caption: A cinematic showcase of AI-powered video production by Faizan AI Works.
+    video: /uploads/services/ai-video-production-showreel-faizan-ai-works-WEB-under-25MB.mp4
+    poster: /uploads/services/poster-ai-video-production-master-showreel.jpg
+    alt: AI Video Production Master Showreel by Faizan AI Works
+    ratio: 16:9
+
 faqs:
   - q: How long does an AI video take?
     a: It depends on length, number of scenes and revision rounds. We give a timeline in the quote once we have read your brief.
@@ -36,10 +49,12 @@ faqs:
     a: Yes, we work in English, Urdu and Roman Urdu. Tell us the language and tone in your brief.
   - q: Do I own the final video?
     a: Usage rights are written into the quote. We confirm them with you before work begins.
+
 related:
   - ai-commercial-ads
   - ugc-video-ads
 ---
+
 AI video production lets a small team make the kind of footage that used to need locations, actors and a crew. At Faizan AI Works we combine AI image and video generation with a traditional edit, so the result has structure, pacing and sound instead of a string of impressive clips.
 
 ## What AI video does well
