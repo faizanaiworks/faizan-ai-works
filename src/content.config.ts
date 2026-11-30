@@ -1,3 +1,4 @@
+
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
@@ -19,6 +20,14 @@ const blog = defineCollection({
     featuredImage: z.string().optional(),
     imageAlt: z.string().optional(),
     ogImage: z.string().optional(),
+
+    // Optional video and poster for Insights articles
+    video: z.object({
+      url: z.string().optional(),
+      poster: z.string().optional(),
+      posterAlt: z.string().optional(),
+      format: z.enum(['16:9', '9:16', '1:1']).default('16:9'),
+    }).optional(),
   }),
 });
 
