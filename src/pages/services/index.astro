@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Cta from '../../components/Cta.astro';
 import Frame from '../../components/Frame.astro';
+import MediaScript from '../../components/MediaScript.astro';
 import { getServices, u, abs } from '../../lib/site';
 
 const services = await getServices();
@@ -51,4 +52,5 @@ const ld = [{
     </div>
   </div></section>
   <Cta />
+  <MediaScript />
 </Base>
