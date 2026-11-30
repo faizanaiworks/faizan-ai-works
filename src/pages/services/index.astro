@@ -1,23 +1,53 @@
+
 ---
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Cta from '../../components/Cta.astro';
 import Frame from '../../components/Frame.astro';
 import { getServices, u, abs } from '../../lib/site';
+
 const services = await getServices();
-const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: services.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/services/${s.id}/`), name: s.data.title })) }];
+
+const ld = [{
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: services.map((s, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: abs(`/services/${s.id}/`),
+    name: s.data.title
+  }))
+}];
 ---
+
 <Base title="Video Production, Editing and AI Ad Services | Faizan AI Works" description="AI and camera video production, professional video editing, real estate and doctor videos, commercial ads, product photography, websites and QR menus from Lahore." path="/services/" jsonLd={ld}>
   <Breadcrumbs items={[{ name: 'Services' }]} />
   <section style="padding-top:2rem"><div class="wrap">
     <h1 style="font-size:clamp(2.1rem,6vw,3.8rem)">Services</h1>
     <p class="lead">{services.length} ways we help brands and professionals make better content, from a single product shot to a full AI or real-camera production. These services are open to every industry, including real estate, healthcare, retail, restaurants and more.</p>
+
     <div class="grid g2" style="margin-top:2rem">
-      {services.map((s) => (
-        <a class="card" href={u(`/services/${s.id}/`)} style="display:grid;gap:1rem">
-          <Frame ratio="16:9" variant={s.data.variant} label={s.data.format} />
-          <div><h2 style="font-size:1.35rem;margin-bottom:.4rem">{s.data.title}</h2><p>{s.data.tagline}</p><span class="go">See details</span></div>
-        </a>))}
+      {services.map((s) => {
+        const media = s.data.gallery?.[0];
+
+        return (
+          <a class="card" href={u(`/services/${s.id}/`)} style="display:grid;gap:1rem">
+            <Frame
+              ratio="16:9"
+              variant={s.data.variant}
+              label={s.data.format}
+              src={media?.poster}
+              alt={media?.alt || s.data.title}
+              video={media?.video ? { mp4: media.video } : null}
+            />
+            <div>
+              <h2 style="font-size:1.35rem;margin-bottom:.4rem">{s.data.title}</h2>
+              <p>{s.data.tagline}</p>
+              <span class="go">See details</span>
+            </div>
+          </a>
+        );
+      })}
     </div>
   </div></section>
   <Cta />
