@@ -7,7 +7,18 @@ const d = p.data;
 ---
 <article class="pcard card" data-search={`${d.title} ${d.description} ${d.tags.join(' ')} ${d.category}`.toLowerCase()} style="padding:0;overflow:hidden">
   <a href={u(`/blog/${p.id}/`)} style="color:inherit;text-decoration:none;display:block">
-    <Frame ratio="16:9" variant={(d.title.length % 6) + 1} src={d.video?.poster || d.featuredImage} alt={d.video?.posterAlt || d.imageAlt || ''} label={d.category} time={fmtDate(d.publishDate)} />
-    <div style="padding:1.1rem 1.3rem 1.3rem"><h3>{d.title}</h3><p>{d.description}</p></div>
+    <Frame
+      ratio="16:9"
+      variant={(d.title.length % 6) + 1}
+      src={d.video?.poster || d.featuredImage}
+      alt={d.video?.posterAlt || d.imageAlt || ''}
+      label={d.category}
+      time={fmtDate(d.publishDate)}
+      video={d.video?.url ? { mp4: d.video.url } : null}
+    />
+    <div style="padding:1.1rem 1.3rem 1.3rem">
+      <h3>{d.title}</h3>
+      <p>{d.description}</p>
+    </div>
   </a>
 </article>
