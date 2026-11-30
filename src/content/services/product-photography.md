@@ -1,3 +1,4 @@
+
 ---
 title: Product Photography
 shortTitle: Product Photography
@@ -7,7 +8,7 @@ description: Product photography and ad visuals for e-commerce and social. Clean
 keyword: product photography
 tagline: Clean listing images and styled scenes made from your own product photos.
 variant: 5
-format: 1:1
+format: 16:9
 forWho:
   - Online stores and marketplace sellers
   - Food, cosmetics, accessories and home brands
@@ -26,6 +27,13 @@ process:
     text: We build the scenes and correct shape, label and colour.
   - title: Delivery
     text: Web-ready files sized for each platform.
+gallery:
+  - title: Product Photography Showreel
+    caption: Product visuals, clean listing images and styled scenes created for brands and e-commerce.
+    video: "/uploads/services/product-photography-showreel-faizan-ai-works.mp4"
+    poster: "/uploads/services/poster-product-photography-showreel-faizan-ai-works.jpg"
+    alt: "Product photography and AI-generated product advertising showreel by Faizan AI Works"
+    ratio: "16:9"
 faqs:
   - q: Do I need professional photos to start?
     a: No, but sharp, evenly lit photos from several angles give much better results. We guide you on how to take them with a phone.
