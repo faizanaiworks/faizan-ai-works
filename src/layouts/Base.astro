@@ -1,3 +1,4 @@
+
 ---
 import '../styles/global.css';
 import Header from '../components/Header.astro';
@@ -149,7 +150,9 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
     </form>
   </div>
 
-  <script is:inline src={u('/faw-chat-helpers.js') + '?v=2'}></script>
+  <!-- Updated helper cache version: v3 -->
+  <script is:inline src={u('/faw-chat-helpers.js') + '?v=3'}></script>
+
   <script is:inline define:vars={{ endpoint: settings.chatbotEndpoint }}>
     (function(){
       var F=window.FAW;
@@ -201,7 +204,7 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
         fab.setAttribute('aria-expanded',o);
         if(o) inp.focus();
         else {
-          if(rec) rec.abort();   /* closing the chat must never send a half-heard sentence */
+          if(rec) rec.abort();
           F.stop();
         }
       }
@@ -236,7 +239,7 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
         add(text,'sys');
       }
 
-      /* ---- voice output: the voice follows the language of the REPLY, not the dropdown ---- */
+      /* ---- voice output ---- */
 
       function showVoiceControls(on){
         pauseBtn.hidden=!on;
@@ -285,7 +288,7 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
 
       stopBtn.onclick=function(){ F.stop(); };
 
-      /* ---- voice input: only a FINAL transcript is ever sent ---- */
+      /* ---- voice input ---- */
 
       if(!F.supports.stt){
         mic.style.display='none';
@@ -306,7 +309,7 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
         }
 
         if(listening){
-          if(rec) rec.stop();   /* ends the recording; the final transcript (if any) is then sent once */
+          if(rec) rec.stop();
           return;
         }
 
@@ -351,14 +354,14 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
         }
       };
 
-      /* ---- chatbot request: endpoint and payload unchanged ---- */
+      /* ---- chatbot request ---- */
 
       function send(t,viaVoice){
         t=(t||'').trim().slice(0,1500);
         if(!t||busy) return;
 
         var now=Date.now();
-        if(t===lastText&&now-lastAt<1500) return;   /* double tap / double event */
+        if(t===lastText&&now-lastAt<1500) return;
         lastText=t;
         lastAt=now;
 
@@ -382,7 +385,7 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
             if(speakThis) say(x.reply,x.lang);
           })
           .catch(function(err){
-            hist.pop();   /* a failed question is not kept, so a retry is not duplicated */
+            hist.pop();
             var m=err&&err.fromApi&&err.message.indexOf(' / ')>-1
               ? err.message
               : 'Sorry, the assistant could not answer right now. Please use WhatsApp or the contact form. / معذرت، اسسٹنٹ ابھی جواب نہیں دے سکا۔ براہِ کرم واٹس ایپ یا رابطہ فارم استعمال کریں۔';
@@ -403,41 +406,32 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
   </script>
 
   <style>
-    /* =========================================
-       AI CHATBOT — COMPACT TRANSPARENT PNG
-       ========================================= */
+    /* AI CHATBOT — COMPACT TRANSPARENT PNG */
 
     .chat-fab {
       position: fixed;
       right: 16px;
       bottom: 130px;
       z-index: 110;
-
       display: block;
       width: 108px;
       height: 108px;
-
       min-width: 0;
       min-height: 0;
       margin: 0;
       padding: 0;
-
       border: 0;
       border-radius: 0;
       outline: 0;
-
       background: transparent !important;
       background-color: transparent !important;
       box-shadow: none !important;
-
       appearance: none;
       -webkit-appearance: none;
-
       line-height: 0;
       font-size: 0;
       cursor: pointer;
       overflow: visible;
-
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -451,19 +445,14 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
       display: block;
       width: 100%;
       height: 100%;
-
       max-width: 100%;
       max-height: 100%;
-
       margin: 0;
       padding: 0;
-
       border: 0;
       border-radius: 0;
-
       background: transparent !important;
       box-shadow: none !important;
-
       object-fit: contain;
       object-position: center;
       pointer-events: none;
@@ -487,40 +476,29 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
       box-shadow: none !important;
     }
 
-    /* =========================================
-       WHATSAPP — COMPACT FLOATING BUTTON
-       ========================================= */
+    /* WHATSAPP — COMPACT FLOATING BUTTON */
 
     .whatsapp-fab {
       position: fixed;
       right: 14px;
       bottom: 66px;
       z-index: 109;
-
       display: inline-flex;
       align-items: center;
       justify-content: center;
-
       gap: 7px;
-
       min-height: 48px;
       width: auto;
       max-width: calc(100vw - 28px);
-
       padding: 0 14px;
-
       border: 0;
       border-radius: 999px;
-
       background: #25D366;
       color: #fff;
-
       font: 700 .86rem/1 var(--body);
       text-decoration: none;
       white-space: nowrap;
-
       box-shadow: 0 8px 20px -7px #128C4A99;
-
       transition: transform .2s ease, box-shadow .2s ease;
     }
 
@@ -541,9 +519,7 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
       outline-offset: 4px;
     }
 
-    /* =========================================
-       MOBILE RESPONSIVE
-       ========================================= */
+    /* MOBILE RESPONSIVE */
 
     @media (max-width: 480px) {
       .chat-fab {
@@ -556,13 +532,10 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
       .whatsapp-fab {
         right: 10px;
         bottom: 58px;
-
         min-height: 44px;
         max-width: calc(100vw - 20px);
-
         padding: 0 12px;
         gap: 6px;
-
         font-size: .80rem;
       }
 
