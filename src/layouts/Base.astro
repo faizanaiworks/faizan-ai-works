@@ -1,10 +1,11 @@
+
 ---
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import BrandTop from '../components/BrandTop.astro';
 import BrandEnd from '../components/BrandEnd.astro';
-import { settings, u, abs, asset } from '../lib/site';
+import { settings, u, abs, asset, waLink } from '../lib/site';
 
 interface Props {
   title: string;
@@ -80,6 +81,20 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
   <Footer />
   <BrandEnd />
 
+  <!-- Floating WhatsApp Contact Button -->
+  <a
+    class="whatsapp-fab"
+    href={waLink('Assalam o Alaikum! I would like to know more about your services.')}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with Faizan AI Works on WhatsApp"
+  >
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M16.04 3C8.87 3 3.04 8.82 3.04 15.98c0 2.29.6 4.52 1.75 6.48L3 29l6.72-1.76a13.1 13.1 0 0 0 6.31 1.61h.01c7.16 0 13-5.82 13-12.98A12.9 12.9 0 0 0 25.23 6.7 12.9 12.9 0 0 0 16.04 3Zm0 23.65h-.01a10.8 10.8 0 0 1-5.5-1.5l-.4-.24-3.99 1.05 1.06-3.88-.26-.4a10.7 10.7 0 0 1-1.65-5.7c0-5.93 4.83-10.75 10.77-10.75 2.88 0 5.58 1.12 7.62 3.16a10.68 10.68 0 0 1 3.15 7.61c0 5.93-4.83 10.75-10.79 10.75Zm5.9-8.05c-.32-.16-1.88-.93-2.17-1.03-.29-.1-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.88-1.76-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.55.08-.84.4-.29.32-1.1 1.08-1.1 2.64 0 1.56 1.13 3.06 1.29 3.27.16.21 2.22 3.39 5.38 4.75.75.32 1.33.52 1.78.66.75.24 1.43.21 1.97.13.6-.09 1.88-.77 2.15-1.51.26-.74.26-1.37.18-1.51-.08-.13-.29-.21-.61-.37Z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
   <button class="chat-fab" id="chatFab" aria-label="Open chat assistant" aria-expanded="false" aria-controls="chat">💬</button>
   <div class="chat" id="chat" role="dialog" aria-label="Faizan AI Works assistant">
     <header><span>Ask Faizan AI Works</span>
@@ -142,5 +157,55 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
       };
     })();
   </script>
+
+  <style>
+    .whatsapp-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 88px;
+      z-index: 109;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 54px;
+      padding: 0 17px;
+      border: 0;
+      border-radius: 999px;
+      background: #25D366;
+      color: #fff;
+      font: 700 .92rem/1 var(--body);
+      text-decoration: none;
+      box-shadow: 0 10px 26px -8px #128C4A99;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .whatsapp-fab:hover {
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -8px #128C4Acc;
+    }
+    .whatsapp-fab svg {
+      width: 25px;
+      height: 25px;
+      flex: none;
+    }
+    .whatsapp-fab:focus-visible {
+      outline: 3px solid #128C4A;
+      outline-offset: 4px;
+    }
+    @media (max-width: 480px) {
+      .whatsapp-fab {
+        right: 14px;
+        bottom: 86px;
+        min-height: 52px;
+        padding: 0 15px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .whatsapp-fab {
+        transition: none;
+      }
+    }
+  </style>
 </body>
 </html>
