@@ -1,4 +1,3 @@
-
 ---
 import '../styles/global.css';
 import Header from '../components/Header.astro';
@@ -132,6 +131,8 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
           <option value="en-US">English</option>
           <option value="ur-PK">اردو</option>
         </select>
+        <button type="button" id="chatPause" hidden aria-label="Pause voice" title="Pause voice">⏸</button>
+        <button type="button" id="chatStop" hidden aria-label="Stop voice" title="Stop voice">⏹</button>
         <button type="button" id="chatSpeak" aria-pressed="false" aria-label="Speak replies aloud" title="Voice replies">🔊</button>
         <button type="button" id="chatClose" aria-label="Close chat">×</button>
       </span>
@@ -148,8 +149,32 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
     </form>
   </div>
 
+  <script is:inline src={u('/faw-chat-helpers.js') + '?v=2'}></script>
   <script is:inline define:vars={{ endpoint: settings.chatbotEndpoint }}>
     (function(){
+      var F=window.FAW;
+
+      /* If the helper file failed to load, the chat still works as a plain text chat. */
+      if(!F){
+        F={
+          supports:{tts:false,stt:false},
+          injectStyles:function(){},
+          render:function(el,t){el.textContent=t;return el},
+          speak:function(){return Promise.resolve(false)},
+          stop:function(){},pause:function(){},resume:function(){},unlock:function(){},
+          isSpeaking:function(){return false},isPaused:function(){return false},
+          listen:function(){return null},
+          ask:function(ep,h){
+            return fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:h.slice(-10)})})
+              .then(function(r){return r.json().catch(function(){return{}}).then(function(d){
+                if(!r.ok||!d.reply){var e=new Error(d&&d.error||'Error');e.fromApi=!!(d&&d.error);throw e}
+                return{reply:d.reply,lang:d.lang||'en'};
+              })});
+          }
+        };
+      }
+      F.injectStyles();
+
       var fab=document.getElementById('chatFab'),
           box=document.getElementById('chat'),
           log=document.getElementById('chatLog'),
@@ -157,29 +182,31 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
           inp=document.getElementById('chatInput'),
           mic=document.getElementById('chatMic'),
           spk=document.getElementById('chatSpeak'),
+          pauseBtn=document.getElementById('chatPause'),
+          stopBtn=document.getElementById('chatStop'),
           lang=document.getElementById('chatLang'),
+          sendBtn=form.querySelector('button[type=submit]'),
+          DEFAULT_PH=inp.placeholder,
           hist=[],
           busy=false,
           speakOn=false,
+          listening=false,
           rec=null,
-          viaVoice=false;
-
-      var SR=window.SpeechRecognition||window.webkitSpeechRecognition,
-          TTS=('speechSynthesis' in window);
+          lastText='',
+          lastAt=0,
+          warned={};
 
       function toggle(o){
         box.classList.toggle('open',o);
         fab.setAttribute('aria-expanded',o);
         if(o) inp.focus();
         else {
-          stop();
-          cancelSpeech();
+          if(rec) rec.abort();   /* closing the chat must never send a half-heard sentence */
+          F.stop();
         }
       }
 
-      fab.onclick=function(){
-        toggle(!box.classList.contains('open'));
-      };
+      fab.onclick=function(){ toggle(!box.classList.contains('open')); };
 
       document.getElementById('chatClose').onclick=function(){
         toggle(false);
@@ -196,183 +223,181 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
       function add(t,c){
         var d=document.createElement('div');
         d.className='m '+c;
+        d.setAttribute('dir','auto');
         d.textContent=t;
         log.appendChild(d);
         log.scrollTop=log.scrollHeight;
         return d;
       }
 
-      /* ---- voice output ---- */
-
-      function cancelSpeech(){
-        if(TTS) speechSynthesis.cancel();
+      function noteOnce(key,text){
+        if(warned[key]) return;
+        warned[key]=1;
+        add(text,'sys');
       }
 
-      function say(text){
-        if(!TTS) return;
-        cancelSpeech();
+      /* ---- voice output: the voice follows the language of the REPLY, not the dropdown ---- */
 
-        var clean=text
-          .replace(/[*_`#>~]/g,'')
-          .replace(/https?:\/\/\S+/g,'')
-          .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,'');
-
-        var u=new SpeechSynthesisUtterance(clean);
-        var l=lang.value;
-        u.lang=l;
-
-        var vs=speechSynthesis.getVoices(),
-            pre=l.slice(0,2),
-            v=vs.filter(function(x){
-              return x.lang&&x.lang.toLowerCase().indexOf(pre)===0;
-            })[0];
-
-        if(v) u.voice=v;
-        else if(pre==='ur'&&vs.length) {
-          add('No Urdu voice is installed on this device, so the reply is read with the default voice. The text is shown above.','sys');
-        }
-
-        u.rate=1;
-        speechSynthesis.speak(u);
+      function showVoiceControls(on){
+        pauseBtn.hidden=!on;
+        stopBtn.hidden=!on;
+        pauseBtn.textContent='⏸';
+        pauseBtn.setAttribute('aria-label','Pause voice');
       }
 
-      if(!TTS){
+      function say(text,replyLang){
+        if(!F.supports.tts) return;
+        F.speak(text,replyLang,{
+          onStart:function(){ showVoiceControls(true); },
+          onEnd:function(){ showVoiceControls(false); },
+          onError:function(){ showVoiceControls(false); },
+          onNoVoice:function(l){
+            showVoiceControls(false);
+            noteOnce('novoice-'+l, l==='ur'
+              ? 'No Urdu voice is installed on this device or browser, so Urdu replies cannot be read aloud here. The text is shown above. You can add an Urdu voice in your device text-to-speech settings, or try Chrome on Android.'
+              : 'No English voice is available on this device, so this reply cannot be read aloud.');
+          }
+        });
+      }
+
+      if(!F.supports.tts){
         spk.style.display='none';
       }
 
       spk.onclick=function(){
         speakOn=!speakOn;
         spk.setAttribute('aria-pressed',speakOn);
-        if(!speakOn) cancelSpeech();
-        else if(TTS) speechSynthesis.getVoices();
+        F.unlock();
+        if(!speakOn) F.stop();
       };
 
-      /* ---- voice input ---- */
-
-      function stop(){
-        if(rec){
-          try{rec.stop()}catch(e){}
+      pauseBtn.onclick=function(){
+        if(F.isPaused()){
+          F.resume();
+          pauseBtn.textContent='⏸';
+          pauseBtn.setAttribute('aria-label','Pause voice');
+        } else {
+          F.pause();
+          pauseBtn.textContent='▶';
+          pauseBtn.setAttribute('aria-label','Resume voice');
         }
-        mic.classList.remove('rec');
+      };
+
+      stopBtn.onclick=function(){ F.stop(); };
+
+      /* ---- voice input: only a FINAL transcript is ever sent ---- */
+
+      if(!F.supports.stt){
+        mic.style.display='none';
       }
 
-      if(!SR){
-        mic.style.display='none';
-        mic.title='';
+      function micEnded(){
+        listening=false;
+        rec=null;
+        mic.classList.remove('rec');
+        inp.placeholder=DEFAULT_PH;
+        inp.readOnly=false;
       }
 
       mic.onclick=function(){
-        if(!SR){
-          add('Voice input is not supported in this browser. Please type your question, or open the site in Chrome on Android.','sys');
+        if(!F.supports.stt){
+          add('Voice input is not supported in this browser. Please type your question, or open the site in Chrome on Android or desktop.','sys');
           return;
         }
 
-        if(mic.classList.contains('rec')){
-          stop();
+        if(listening){
+          if(rec) rec.stop();   /* ends the recording; the final transcript (if any) is then sent once */
           return;
         }
 
-        cancelSpeech();
+        F.stop();
+        F.unlock();
+        inp.value='';
 
-        rec=new SR();
-        rec.lang=lang.value;
-        rec.interimResults=true;
-        rec.maxAlternatives=1;
-        rec.continuous=false;
+        rec=F.listen(lang.value,{
+          onInterim:function(t){ inp.value=t; },
+          onFinal:function(t){ inp.value=t; send(t,true); },
+          onPartial:function(t){
+            inp.value=t;
+            add('The speech ended before it was fully recognised, so nothing was sent. Check the text and press Send, or try again.','sys');
+          },
+          onError:function(code){
+            if(code==='aborted') return;
+            inp.value='';
+            var m=code==='not-allowed'||code==='service-not-allowed'
+              ? 'Microphone permission was blocked. Allow the microphone for this site in your browser settings, or type your question.'
+              : code==='no-speech'
+                ? 'I did not hear anything. Tap the mic and try again.'
+                : code==='audio-capture'
+                  ? 'No microphone was found. Please check your device, or type your question.'
+                  : code==='network'
+                    ? 'Voice recognition needs an internet connection. Please try again, or type your question.'
+                    : code==='language-not-supported'
+                      ? 'This browser cannot recognise speech in the selected language. Switch the language, or type your question.'
+                      : 'Voice input could not start. Please type your question.';
+            add(m,'sys');
+          },
+          onUnsupported:function(){
+            add('Voice input is not supported in this browser. Please type your question.','sys');
+          },
+          onEnd:micEnded
+        });
 
-        var final='';
-
-        rec.onstart=function(){
+        if(rec){
+          listening=true;
           mic.classList.add('rec');
           inp.placeholder='Listening…';
-        };
-
-        rec.onresult=function(ev){
-          var t='';
-          for(var i=0;i<ev.results.length;i++){
-            t+=ev.results[i][0].transcript;
-          }
-          inp.value=t;
-          if(ev.results[ev.results.length-1].isFinal) final=t;
-        };
-
-        rec.onerror=function(ev){
-          mic.classList.remove('rec');
-          inp.placeholder='Type or tap the mic';
-
-          var m=ev.error==='not-allowed'||ev.error==='service-not-allowed'
-            ? 'Microphone permission was blocked. Allow the microphone for this site, or type instead.'
-            : ev.error==='no-speech'
-              ? 'I did not hear anything. Tap the mic and try again.'
-              : 'Voice input could not start. Please type your question.';
-
-          add(m,'sys');
-        };
-
-        rec.onend=function(){
-          mic.classList.remove('rec');
-          inp.placeholder='Type or tap the mic';
-
-          if(final.trim()){
-            viaVoice=true;
-            form.requestSubmit
-              ? form.requestSubmit()
-              : form.dispatchEvent(new Event('submit',{cancelable:true}));
-          }
-        };
-
-        try{
-          rec.start();
-        }catch(e){
-          add('Voice input could not start. Please type your question.','sys');
+          inp.readOnly=true;
         }
       };
 
       /* ---- chatbot request: endpoint and payload unchanged ---- */
 
-      form.onsubmit=function(e){
-        e.preventDefault();
-
-        var t=inp.value.trim();
+      function send(t,viaVoice){
+        t=(t||'').trim().slice(0,1500);
         if(!t||busy) return;
 
+        var now=Date.now();
+        if(t===lastText&&now-lastAt<1500) return;   /* double tap / double event */
+        lastText=t;
+        lastAt=now;
+
+        F.unlock();
         var speakThis=speakOn||viaVoice;
-        viaVoice=false;
 
         add(t,'u');
         inp.value='';
 
         hist.push({role:'user',content:t});
         busy=true;
+        sendBtn.disabled=true;
 
         var w=add('…','b');
 
-        fetch(endpoint,{
-          method:'POST',
-          headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({messages:hist.slice(-10)})
-        })
-          .then(function(r){
-            return r.json().then(function(d){
-              return{ok:r.ok,d:d};
-            });
-          })
+        F.ask(endpoint,hist)
           .then(function(x){
-            if(!x.ok||!x.d.reply){
-              throw new Error(x.d&&x.d.error||'Error');
-            }
-
-            w.textContent=x.d.reply;
-            hist.push({role:'assistant',content:x.d.reply});
-
-            if(speakThis) say(x.d.reply);
+            F.render(w,x.reply,x.lang);
+            hist.push({role:'assistant',content:x.reply});
+            log.scrollTop=log.scrollHeight;
+            if(speakThis) say(x.reply,x.lang);
           })
           .catch(function(err){
-            w.textContent='Sorry, the assistant could not answer right now. Please use WhatsApp or the contact form.';
+            hist.pop();   /* a failed question is not kept, so a retry is not duplicated */
+            var m=err&&err.fromApi&&err.message.indexOf(' / ')>-1
+              ? err.message
+              : 'Sorry, the assistant could not answer right now. Please use WhatsApp or the contact form. / معذرت، اسسٹنٹ ابھی جواب نہیں دے سکا۔ براہِ کرم واٹس ایپ یا رابطہ فارم استعمال کریں۔';
+            w.setAttribute('dir','auto');
+            w.textContent=m;
           })
           .finally(function(){
             busy=false;
+            sendBtn.disabled=false;
           });
+      }
+
+      form.onsubmit=function(e){
+        e.preventDefault();
+        send(inp.value,false);
       };
     })();
   </script>
