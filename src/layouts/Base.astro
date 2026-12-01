@@ -95,7 +95,14 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
     <span>WhatsApp</span>
   </a>
 
-  <button class="chat-fab" id="chatFab" aria-label="Open chat assistant" aria-expanded="false" aria-controls="chat">💬</button>
+  <button class="chat-fab" id="chatFab" aria-label="Open chat assistant" aria-expanded="false" aria-controls="chat">
+    <img
+      src={u('/uploads/chatbot-icon/chatbot-icon-faizan-ai-works.png')}
+      alt=""
+      aria-hidden="true"
+    />
+  </button>
+
   <div class="chat" id="chat" role="dialog" aria-label="Faizan AI Works assistant">
     <header><span>Ask Faizan AI Works</span>
       <span class="hb">
@@ -159,6 +166,14 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
   </script>
 
   <style>
+    .chat-fab img {
+      display: block;
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
     .whatsapp-fab {
       position: fixed;
       right: 16px;
