@@ -19,6 +19,7 @@ const wall = projects.slice(0, 6);
 const fmt: Record<string, string> = { 'ai-video-production': '16:9', 'ai-commercial-ads': '16:9', 'ugc-video-ads': '9:16', 'fashion-campaigns': '9:16', 'product-photography': '1:1' };
 const lanes = services.filter((s) => s.id !== 'digital-qr-menus');
 const s = settings.social;
+
 /* Hero showcase media (managed in the CMS under "Home hero videos"); empty = the original animated frames */
 const hf: any[] = hero.frames;
 const hv = (f: any) => (f.video || f.videoWebm ? { mp4: f.video, webm: f.videoWebm, mobile: f.videoMobile } : null);
@@ -38,6 +39,7 @@ const items = menuData.items.map((i: any) => ({ ...i, image: u(i.image) }));
 const cats = ['All', ...new Set(items.map((i: any) => i.category))] as string[];
 const menu = Object.fromEntries(cats.map((k) => [k, k === 'All' ? items : items.filter((i: any) => i.category === k)]));
 const fmt2: Record<string, string> = { ...fmt, 'professional-video-editing': 'Edit', 'real-estate-video': '16:9', 'doctor-healthcare-video': '9:16' };
+
 /* Industry cards: who we work for. The service lanes below are the production services. */
 const industry = [
   { title: 'Real Estate & Property', text: services.find((x) => x.id === 'real-estate-video')?.data.tagline, href: '/services/real-estate-video/', go: 'Explore real estate video' },
@@ -45,7 +47,13 @@ const industry = [
   { title: 'Businesses & Other Industries', text: 'Restaurants, retail, fashion, education, travel and more: commercials, UGC-style ads, product visuals, websites and QR menus, made with AI or shot on camera.', href: '/services/', go: 'See all services' },
 ];
 ---
-<Base title="AI Video Production & Video Editing Agency in Lahore | Faizan AI Works" description="Professional AI creative and video production agency in Lahore: AI and camera video, video editing, real estate and doctor videos, ads, websites and QR menus." path="/" jsonLd={ld}>
+
+<Base
+  title="AI Video Production Agency in Lahore | Faizan AI Works"
+  description="Faizan AI Works creates AI and real-camera videos, commercials, reels, real estate and healthcare videos, product visuals, websites and QR menus in Lahore."
+  path="/"
+  jsonLd={ld}
+>
 
 <section class="hero" id="home" style="padding-bottom:0">
   <div class="wrap hero-grid">
