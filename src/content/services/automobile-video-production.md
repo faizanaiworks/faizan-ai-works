@@ -1,38 +1,39 @@
+
 ---
-title: Automobile Video Production
-shortTitle: Auto Video Production
+title: Automotive & Industrial AI Advertising
+shortTitle: Auto & Industrial Ads
 order: 11
 status: published
-seoTitle: Automobile Video Production | Faizan AI Works
-description: Professional automobile commercials, cinematic car videos and promotional content for automotive brands.
-keyword: Automobile Video Production
-tagline: Cinematic automotive visuals that make every vehicle stand out.
+seoTitle: Automotive & Industrial AI Advertising | Faizan AI Works
+description: AI-powered automotive and industrial advertising, cinematic vehicle and machinery showcases, and promotional videos for brands.
+keyword: Automotive and Industrial AI Advertising
+tagline: AI-powered visuals that make vehicles, machinery and industry stand out.
 variant: 2
 format: 16:9
 forWho:
-  - Car dealerships
-  - Automotive brands
-  - Vehicle showrooms
-  - Car detailing businesses
-  - Automobile launches
+  - Car dealerships and automotive brands
+  - Vehicle showrooms and car launches
+  - Industrial manufacturers and factories
+  - Heavy machinery and equipment brands
+  - Industrial suppliers and engineering companies
 deliverables:
-  - Cinematic car showcase videos
-  - Automotive promotional commercials
-  - Vehicle feature highlights
-  - Social media video edits
+  - Cinematic automotive showcase videos
+  - AI-powered industrial product commercials
+  - Machinery and equipment feature highlights
+  - Industrial process and facility films
+  - Social media advertising edits
 process: []
 faqs: []
 related: []
 gallery:
-  - title: Automobile Video Production Showreel
-    caption: Cinematic automobile visuals showcasing vehicle design, details and performance.
-    image: /uploads/57606.webp
-    alt: Professional automobile video production showreel by Faizan AI Works Video
-    video: /uploads/automobile-video-production-showreel-faizan-ai-works.mp4
+  - title: Automotive & Industrial AI Advertising Showreel
+    caption: AI-powered promotional visuals for automotive products, industrial machinery and equipment.
+    alt: Automotive and industrial AI advertising showreel by Faizan AI Works
+    video: /uploads/services/automobile-video-production-showreel-faizan-ai-works.mp4
+    poster: /uploads/services/poster-automobile-video-production-faizan-ai-works.jpg
     embedUrl: ''
-    poster: ''
     captions: ''
     ratio: 16:9
 ---
 
-We create professional automobile videos that showcase vehicle design, features and performance through cinematic visuals, engaging storytelling and premium editing.
+We create AI-powered automotive and industrial advertising that turns vehicles, machinery, equipment and industrial products into compelling brand stories. From cinematic car showcases to promotional films for factories and heavy equipment, we combine creative direction, realistic AI visuals and professional editing to produce high-impact content for websites, campaigns and social media.
