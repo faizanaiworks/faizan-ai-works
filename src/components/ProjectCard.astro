@@ -1,10 +1,33 @@
+
 ---
 import Frame from './Frame.astro';
 import { u } from '../lib/site';
+
 const { p } = Astro.props;
 const d = p.data;
 ---
-<a class="pcard" href={u(`/portfolio/${p.id}/`)} data-service={d.service} data-industry={d.industry} data-format={d.format}>
-  <Frame ratio={d.format} variant={d.variant} src={d.poster} alt={d.posterAlt || d.title} label={d.format} placeholder={d.placeholder} />
-  <div class="meta"><h3>{d.title}</h3><div class="sub">{d.industry} · {d.format}{d.year ? ` · ${d.year}` : ''}</div></div>
+
+<a
+  class="pcard"
+  href={u(`/portfolio/${p.id}/`)}
+  data-category={d.category || 'video-projects'}
+  data-service={d.service}
+  data-industry={d.industry}
+  data-format={d.format}
+>
+  <Frame
+    ratio={d.format}
+    variant={d.variant}
+    src={d.poster}
+    alt={d.posterAlt || d.title}
+    label={d.format}
+    placeholder={d.placeholder}
+  />
+
+  <div class="meta">
+    <h3>{d.title}</h3>
+    <div class="sub">
+      {d.industry} · {d.format}{d.year ? ` · ${d.year}` : ''}
+    </div>
+  </div>
 </a>
