@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import Cta from '../../components/Cta.astro';
+import MediaScript from '../../components/MediaScript.astro';
 import { getProjects, getServices } from '../../lib/site';
 
 const projects = await getProjects();
@@ -157,6 +158,8 @@ const allPlaceholders =
   </section>
 
   <Cta title="Want work like this for your brand?" />
+
+  <MediaScript />
 
   <style is:global>
     /* Portfolio page only */
