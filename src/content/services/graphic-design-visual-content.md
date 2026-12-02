@@ -57,6 +57,15 @@ gallery:
     poster: ''
     captions: ''
     ratio: 1:1
+  - title: Product Mockups & Visuals
+    caption: Professional product mockups and branded product presentation visuals created to showcase products with a polished and premium appearance.
+    image: /uploads/58283.webp
+    alt: Professional product mockup and presentation design by Faizan AI Works.
+    video: ''
+    embedUrl: ''
+    poster: ''
+    captions: ''
+    ratio: 1:1
 ---
 
 # Graphic Design & Visual Content
