@@ -6,7 +6,7 @@ featured: false
 caseStudy: false
 service: graphic-design-visual-content
 industry: Graphic Design & Social Media
-format: 9:16
+format: 1:1
 year: 2026
 summary: A professional collection of custom social media post designs, promotional graphics, and branded visual content created to help businesses communicate their message with clarity and visual impact.
 seoTitle: Social Media Post Design Portfolio | Faizan AI Works
