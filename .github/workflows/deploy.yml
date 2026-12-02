@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - final-website-media-integration
-      - faizan-original-backup-upload-1203
   workflow_dispatch:
 
 permissions:

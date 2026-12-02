@@ -69,7 +69,16 @@ collections:
       - { label: Placeholder sample, name: placeholder, widget: boolean, default: false, hint: "Turn OFF for real projects. Placeholders are hidden from Google." }
       - { label: Featured on home page, name: featured, widget: boolean, default: false }
       - { label: Has a case study page, name: caseStudy, widget: boolean, default: false }
-      - { label: Service, name: service, widget: select, options: [ai-video-production, ai-commercial-ads, ugc-video-ads, fashion-campaigns, product-photography, website-design, digital-qr-menus, professional-video-editing, real-estate-video, doctor-healthcare-video] }
+      - { label: Service, name: service, widget: select, options: [ai-video-production, ai-commercial-ads, ugc-video-ads, fashion-campaigns, product-photography, website-design, digital-qr-menus, professional-video-editing, real-estate-video, doctor-healthcare-video, graphic-design-visual-content] }
+      # Portfolio category: separates Social Posts, Product Mockups and existing Video Projects.
+      - label: Portfolio Category
+        name: category
+        widget: select
+        options:
+          - { label: Video Projects, value: video-projects }
+          - { label: Social Media Posts, value: social-media-posts }
+          - { label: Product Mockups, value: product-mockups }
+        default: video-projects
       - { label: Industry, name: industry, widget: string, default: General }
       - { label: Format, name: format, widget: select, options: ["16:9", "9:16", "1:1"], default: "16:9" }
       - { label: Year, name: year, widget: number, required: false, value_type: int }

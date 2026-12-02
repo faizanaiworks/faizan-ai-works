@@ -11,6 +11,12 @@ const industries = uniq(projects.map((p) => p.data.industry));
 const formats = uniq(projects.map((p) => p.data.format));
 const svcName = (id: string) => services.find((s) => s.id === id)?.data.shortTitle || id;
 const svcIds = uniq(projects.map((p) => p.data.service));
+const categories = [
+  { value: 'video-projects', label: 'Video Projects' },
+  { value: 'social-media-posts', label: 'Social Media Posts' },
+  { value: 'product-mockups', label: 'Product Mockups' },
+];
+const categoryIds = uniq(projects.map((p) => p.data.category || 'video-projects'));
 const allPlaceholders = projects.length > 0 && projects.every((p) => p.data.placeholder);
 ---
 <Base title="AI Video & Ad Portfolio | Faizan AI Works" description="Browse Faizan AI Works projects by service, industry and format: AI commercials, UGC-style ads, fashion campaigns, product visuals and more." path="/portfolio/" noindex={allPlaceholders}>
@@ -19,6 +25,9 @@ const allPlaceholders = projects.length > 0 && projects.every((p) => p.data.plac
     <h1 style="font-size:clamp(2.1rem,6vw,3.8rem)">Portfolio</h1>
     <p class="lead">Filter by service, industry or format. Cards marked “DEMO” are layout samples, not real projects, until real projects are added in the CMS.</p>
     <form class="filters" id="filters" style="margin-top:1.6rem" aria-label="Portfolio filters">
+      <fieldset><legend>Portfolio Category</legend>
+        <label class="chip"><input type="radio" name="category" value="" checked /><span>All</span></label>
+        {categories.filter((item) => categoryIds.includes(item.value)).map((item) => <label class="chip"><input type="radio" name="category" value={item.value} /><span>{item.label}</span></label>)}</fieldset>
       <fieldset><legend>Service</legend>
         <label class="chip"><input type="radio" name="service" value="" checked /><span>All</span></label>
         {svcIds.map((s) => <label class="chip"><input type="radio" name="service" value={s} /><span>{svcName(s)}</span></label>)}</fieldset>
@@ -66,8 +75,8 @@ const allPlaceholders = projects.length > 0 && projects.every((p) => p.data.plac
   <script is:inline>
     (function(){
       var f=document.getElementById('filters'),cards=[].slice.call(document.querySelectorAll('#wall .pcard')),none=document.getElementById('none'),cnt=document.getElementById('count'),rst=document.getElementById('reset');
-      function run(){var v={};['service','industry','format'].forEach(function(k){var r=f.querySelector('input[name='+k+']:checked');v[k]=r?r.value:''});
-        var n=0;cards.forEach(function(c){var ok=(!v.service||c.dataset.service===v.service)&&(!v.industry||c.dataset.industry===v.industry)&&(!v.format||c.dataset.format===v.format);c.hidden=!ok;if(ok)n++});none.hidden=n>0;if(cnt)cnt.textContent='Showing '+n+' of '+cards.length+' project'+(cards.length===1?'':'s');if(rst)rst.hidden=!(v.service||v.industry||v.format)}
+      function run(){var v={};['category','service','industry','format'].forEach(function(k){var r=f.querySelector('input[name='+k+']:checked');v[k]=r?r.value:''});
+        var n=0;cards.forEach(function(c){var ok=(!v.category||(c.dataset.category||'video-projects')===v.category)&&(!v.service||c.dataset.service===v.service)&&(!v.industry||c.dataset.industry===v.industry)&&(!v.format||c.dataset.format===v.format);c.hidden=!ok;if(ok)n++});none.hidden=n>0;if(cnt)cnt.textContent='Showing '+n+' of '+cards.length+' project'+(cards.length===1?'':'s');if(rst)rst.hidden=!(v.category||v.service||v.industry||v.format)}
       f.addEventListener('change',run);
       if(rst)rst.addEventListener('click',function(){f.reset();run()});
     })();
