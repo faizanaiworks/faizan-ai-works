@@ -74,11 +74,11 @@ const industry = [
       <div class="stage" id="stage">
         <span class="orb a" aria-hidden="true"></span><span class="orb b" aria-hidden="true"></span>
         <div class="suite" id="suite" aria-label="Studio preview: 16:9 frame and 9:16 reel strip">
-          <div class="monitor"><Frame ratio="16:9" variant={1} label="Master · 16:9" time="00:00:00:00" rec={true} priority={true} src={hf[0].poster || undefined} alt={hf[0].alt} video={hv(hf[0])} /></div>
+          <div class="monitor"><Frame ratio="16:9" variant={1} label="Master · 16:9" time="00:00:00:00" rec={true} priority={true} src={hf[0].poster || undefined} alt={hf[0].alt} video={hv(hf[0])} autoplayHero={true} /></div>
           <div class="strip">
-            <Frame ratio="9:16" variant={2} label="Reel · 9:16" time="00:00:07" src={hf[1].poster || undefined} alt={hf[1].alt} video={hv(hf[1])} />
-            <Frame ratio="9:16" variant={5} label="Reel · 9:16" time="00:00:15" src={hf[2].poster || undefined} alt={hf[2].alt} video={hv(hf[2])} />
-            <Frame ratio="9:16" variant={3} label="Reel · 9:16" time="00:00:22" src={hf[3].poster || undefined} alt={hf[3].alt} video={hv(hf[3])} />
+            <Frame ratio="9:16" variant={2} label="Reel · 9:16" time="00:00:07" src={hf[1].poster || undefined} alt={hf[1].alt} video={hv(hf[1])} autoplayHero={true} />
+            <Frame ratio="9:16" variant={5} label="Reel · 9:16" time="00:00:15" src={hf[2].poster || undefined} alt={hf[2].alt} video={hv(hf[2])} autoplayHero={true} />
+            <Frame ratio="9:16" variant={3} label="Reel · 9:16" time="00:00:22" src={hf[3].poster || undefined} alt={hf[3].alt} video={hv(hf[3])} autoplayHero={true} />
           </div>
         </div>
       </div>
