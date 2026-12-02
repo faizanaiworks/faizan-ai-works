@@ -21,36 +21,150 @@ const ld = [{
 }];
 ---
 
-<Base title="Video Production, Editing and AI Ad Services | Faizan AI Works" description="AI and camera video production, professional video editing, real estate and doctor videos, commercial ads, product photography, websites and QR menus from Lahore." path="/services/" jsonLd={ld}>
+<Base
+  title="Video Production, Editing and AI Ad Services | Faizan AI Works"
+  description="AI and camera video production, professional video editing, real estate and doctor videos, commercial ads, product photography, websites and QR menus from Lahore."
+  path="/services/"
+  jsonLd={ld}
+>
   <Breadcrumbs items={[{ name: 'Services' }]} />
-  <section style="padding-top:2rem"><div class="wrap">
-    <h1 style="font-size:clamp(2.1rem,6vw,3.8rem)">Services</h1>
-    <p class="lead">{services.length} ways we help brands and professionals make better content, from a single product shot to a full AI or real-camera production. These services are open to every industry, including real estate, healthcare, retail, restaurants and more.</p>
 
-    <div class="grid g2" style="margin-top:2rem">
-      {services.map((s) => {
-        const media = s.data.gallery?.[0];
+  <section class="services-page" style="padding-top:2rem">
+    <div class="wrap">
 
-        return (
-          <a class="card" href={u(`/services/${s.id}/`)} style="display:grid;gap:1rem">
-            <Frame
-              ratio="16:9"
-              variant={s.data.variant}
-              label={s.data.format}
-              src={media?.poster}
-              alt={media?.alt || s.data.title}
-              video={media?.video ? { mp4: media.video } : null}
-            />
-            <div>
-              <h2 style="font-size:1.35rem;margin-bottom:.4rem">{s.data.title}</h2>
-              <p>{s.data.tagline}</p>
-              <span class="go">See details</span>
-            </div>
-          </a>
-        );
-      })}
+      <h1 style="font-size:clamp(2.1rem,6vw,3.8rem)">Services</h1>
+
+      <p class="lead">
+        {services.length} ways we help brands and professionals make better content, from a single product shot to a full AI or real-camera production. These services are open to every industry, including real estate, healthcare, retail, restaurants and more.
+      </p>
+
+      <div class="service-grid" style="margin-top:2rem">
+        {services.map((s) => {
+          const media = s.data.gallery?.[0];
+
+          return (
+            <a
+              class="card service-card"
+              href={u(`/services/${s.id}/`)}
+            >
+              <Frame
+                ratio="16:9"
+                variant={s.data.variant}
+                label={s.data.format}
+                src={media?.poster}
+                alt={media?.alt || s.data.title}
+                video={media?.video ? { mp4: media.video } : null}
+              />
+
+              <div class="service-card-content">
+                <h2>{s.data.title}</h2>
+                <p>{s.data.tagline}</p>
+                <span class="go">See details</span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+
     </div>
-  </div></section>
+  </section>
+
   <Cta />
   <MediaScript />
+
+  <style>
+    .services-page .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .services-page .service-card {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: .65rem;
+      min-width: 0;
+      padding: .65rem;
+      height: 100%;
+      border-radius: 14px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .services-page .service-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .services-page .service-card .frame {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .services-page .service-card-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: .35rem;
+      min-width: 0;
+    }
+
+    .services-page .service-card-content h2 {
+      font-size: 1.05rem;
+      line-height: 1.3;
+      margin: 0 0 .15rem;
+    }
+
+    .services-page .service-card-content p {
+      font-size: .84rem;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .services-page .service-card-content .go {
+      margin-top: .3rem;
+      font-size: .82rem;
+    }
+
+    @media (min-width: 701px) and (max-width: 1050px) {
+      .services-page .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      .services-page .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .65rem;
+      }
+
+      .services-page .service-card {
+        padding: .45rem;
+        gap: .5rem;
+      }
+
+      .services-page .service-card-content h2 {
+        font-size: .9rem;
+        line-height: 1.3;
+      }
+
+      .services-page .service-card-content p {
+        font-size: .75rem;
+        line-height: 1.45;
+      }
+
+      .services-page .service-card-content .go {
+        font-size: .74rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .services-page .service-card {
+        transition: none;
+      }
+
+      .services-page .service-card:hover {
+        transform: none;
+      }
+    }
+  </style>
 </Base>
