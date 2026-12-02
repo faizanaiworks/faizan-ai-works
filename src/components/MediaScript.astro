@@ -32,6 +32,7 @@
       v.preload = 'metadata';
       v.setAttribute('aria-label', button.dataset.title || 'Video');
       if (button.dataset.poster) v.poster = button.dataset.poster;
+      if (button.dataset.frameVideo === 'true') v.className = 'frame-click-video';
       var source = document.createElement('source');
       source.src = src;
       if (button.dataset.type) source.type = button.dataset.type;
@@ -53,6 +54,8 @@
     document.addEventListener('click', function (e) {
       var target = e.target;
       if (!(target instanceof Element)) return;
+      var inlineFrameVideo = target.closest('video.frame-click-video');
+      if (inlineFrameVideo) { e.preventDefault(); e.stopPropagation(); return; }
       var embedButton = target.closest('button[data-embed]');
       if (embedButton) {
         var f = document.createElement('iframe');
