@@ -58,6 +58,7 @@ const projects = defineCollection({
         uploadDate: z.coerce.date().optional(),
         captions: z.string().optional(),
       })
+      .nullable()
       .optional(),
     gallery: z.array(z.object({ image: z.string(), alt: z.string() })).default([]),
     tools: z.array(z.string()).default([]),
