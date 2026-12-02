@@ -30,7 +30,7 @@ if (d.video?.url && d.video.uploadDate && !d.placeholder) {
   <section style="padding-top:2rem"><div class="wrap grid g2" style="gap:2.5rem;align-items:start">
     <div style={d.format === '9:16' ? 'max-width:360px' : ''}>
       {d.video?.url
-        ? <div class="frame r169" style={d.format === '9:16' ? 'aspect-ratio:9/16' : ''}><video controls preload="none" playsinline poster={asset(d.poster)}><source src={asset(d.video.url)} />{d.video.captions && <track kind="captions" src={asset(d.video.captions)} srclang="en" label="English" default />}</video></div>
+        ? <div class="frame r169" style={d.format === '9:16' ? 'aspect-ratio:9/16' : ''}><img src={asset(d.poster)} alt={d.posterAlt || d.title} loading="eager" decoding="async" /><button type="button" class="frame-play" data-play-src={asset(d.video.url)} data-type="video/mp4" data-title={d.title} data-poster={asset(d.poster) || ''} data-captions={d.video.captions ? asset(d.video.captions) : ''} aria-label={`Play video: ${d.title}`}></button></div>
         : d.video?.embedUrl
           ? <><MediaItem item={{ embedUrl: d.video.embedUrl, poster: d.poster, title: d.title, ratio: d.format }} lazy={false} /><MediaScript /></>
           : <Frame ratio={d.format} variant={d.variant} src={d.poster} alt={d.posterAlt || d.title} label={d.format} placeholder={d.placeholder} priority={true} />}
@@ -55,4 +55,5 @@ if (d.video?.url && d.video.uploadDate && !d.placeholder) {
   {d.gallery.length > 0 && <section style="padding-top:0"><div class="wrap"><h2>Gallery</h2><div class="grid g3">{d.gallery.map((g) => <img src={asset(g.image)} alt={g.alt} loading="lazy" decoding="async" width="800" height="600" style="border-radius:12px;width:100%;height:auto" />)}</div></div></section>}
   <section style="padding-top:0"><div class="wrap"><div class="prose"><Content /></div></div></section>
   <Cta />
+  {d.video?.url && <MediaScript />}
 </Base>
