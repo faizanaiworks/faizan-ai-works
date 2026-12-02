@@ -1,6 +1,8 @@
+
 ---
 title: Social Media Post Design Collection
 status: published
+category: social-media-posts
 placeholder: false
 featured: false
 caseStudy: false
