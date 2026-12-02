@@ -54,7 +54,7 @@ gallery:
     alt: Professional social media post design portfolio by Faizan AI Works
     video: ''
     embedUrl: ''
-    poster: ''
+    poster: /uploads/58247.webp
     captions: ''
     ratio: 1:1
   - title: Product Mockups & Visuals
