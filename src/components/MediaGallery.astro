@@ -1,0 +1,10 @@
+---
+import MediaItem from './MediaItem.astro';
+import MediaScript from './MediaScript.astro';
+const { items = [], title = 'Video and visual gallery' } = Astro.props;
+---
+{items.length > 0 && <section style="padding-top:1rem"><div class="wrap">
+  <h2>{title}</h2>
+  <div class="mg">{items.map((it: any) => <figure class="mg-item"><MediaItem item={it} />{(it.title || it.caption) && <figcaption>{it.title && <b>{it.title}</b>}{it.caption && <span>{it.caption}</span>}</figcaption>}</figure>)}</div>
+</div></section>}
+{items.length > 0 && <MediaScript />}

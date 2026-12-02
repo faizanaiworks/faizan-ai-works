@@ -1,0 +1,36 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Frame from '../../components/Frame.astro';
+import Cta from '../../components/Cta.astro';
+import { getProjects, u, abs, fmtDate } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const p = (await getProjects()).filter((x) => x.data.caseStudy);
+  return p.map((x) => ({ params: { slug: x.id }, props: { p: x } }));
+}
+const { p } = Astro.props;
+const d = p.data;
+const { Content } = await render(p);
+const path = `/case-studies/${p.id}/`;
+const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: `${d.title}: case study`, description: d.description,
+  mainEntityOfPage: abs(path), author: { '@type': 'Person', name: 'Faizan Ali' }, publisher: { '@id': abs('/') + '#organization' },
+  datePublished: d.publishDate.toISOString() }];
+---
+<Base title={`${d.title}: Case Study | Faizan AI Works`} description={d.description} path={path} image={d.poster} noindex={d.placeholder} jsonLd={d.placeholder ? [] : ld}>
+  <Breadcrumbs items={[{ name: 'Case studies', href: '/case-studies/' }, { name: d.title }]} />
+  <section style="padding-top:2rem"><div class="wrap" style="max-width:900px">
+    <h1 style="font-size:clamp(2rem,5.5vw,3.6rem)">{d.title}</h1>
+    <p class="lead">{d.summary}</p>
+    <Frame ratio="16:9" variant={d.variant} src={d.poster} alt={d.posterAlt || d.title} placeholder={d.placeholder} label="Case study" priority={true} />
+    <div class="grid g3" style="margin:2rem 0">
+      <div class="card"><h2 style="font-size:1.1rem">The challenge</h2><p>{d.challenge}</p></div>
+      <div class="card"><h2 style="font-size:1.1rem">The approach</h2><p>{d.approach}</p></div>
+      <div class="card"><h2 style="font-size:1.1rem">The result</h2><p>{d.result}</p></div>
+    </div>
+    <div class="prose"><Content /></div>
+    <div class="btn-row"><a class="btn btn-ghost" href={u(`/portfolio/${p.id}/`)}>View the project</a></div>
+  </div></section>
+  <Cta />
+</Base>

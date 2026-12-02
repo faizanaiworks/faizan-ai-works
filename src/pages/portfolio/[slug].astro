@@ -1,0 +1,58 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Frame from '../../components/Frame.astro';
+import Cta from '../../components/Cta.astro';
+import MediaItem from '../../components/MediaItem.astro';
+import MediaScript from '../../components/MediaScript.astro';
+import { getProjects, getServices, u, abs, asset, settings } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const p = await getProjects();
+  return p.map((x) => ({ params: { slug: x.id }, props: { p: x } }));
+}
+const { p } = Astro.props;
+const d = p.data;
+const { Content } = await render(p);
+const services = await getServices();
+const svc = services.find((s) => s.id === d.service);
+const path = `/portfolio/${p.id}/`;
+const ld: object[] = [];
+if (d.video?.url && d.video.uploadDate && !d.placeholder) {
+  ld.push({ '@context': 'https://schema.org', '@type': 'VideoObject', name: d.title, description: d.summary,
+    thumbnailUrl: d.poster ? new URL(asset(d.poster)!, Astro.site).toString() : undefined,
+    uploadDate: d.video.uploadDate.toISOString(), duration: d.video.durationISO, contentUrl: asset(d.video.url), embedUrl: d.video.embedUrl });
+}
+---
+<Base title={d.seoTitle || `${d.title} | Faizan AI Works Portfolio`} description={d.description} path={path} image={d.poster} noindex={d.placeholder} jsonLd={ld}>
+  <Breadcrumbs items={[{ name: 'Portfolio', href: '/portfolio/' }, { name: d.title }]} />
+  <section style="padding-top:2rem"><div class="wrap grid g2" style="gap:2.5rem;align-items:start">
+    <div style={d.format === '9:16' ? 'max-width:360px' : ''}>
+      {d.video?.url
+        ? <div class="frame r169" style={d.format === '9:16' ? 'aspect-ratio:9/16' : ''}><video controls preload="none" playsinline poster={asset(d.poster)}><source src={asset(d.video.url)} />{d.video.captions && <track kind="captions" src={asset(d.video.captions)} srclang="en" label="English" default />}</video></div>
+        : d.video?.embedUrl
+          ? <><MediaItem item={{ embedUrl: d.video.embedUrl, poster: d.poster, title: d.title, ratio: d.format }} lazy={false} /><MediaScript /></>
+          : <Frame ratio={d.format} variant={d.variant} src={d.poster} alt={d.posterAlt || d.title} label={d.format} placeholder={d.placeholder} priority={true} />}
+    </div>
+    <div>
+      <h1 style="font-size:clamp(2rem,5vw,3.2rem)">{d.title}</h1>
+      <p class="lead">{d.summary}</p>
+      <dl class="facts">
+        <div><dt>Service</dt><dd>{svc ? <a href={u(`/services/${svc.id}/`)}>{svc.data.shortTitle}</a> : d.service}</dd></div>
+        <div><dt>Industry</dt><dd>{d.industry}</dd></div>
+        <div><dt>Format</dt><dd>{d.format}</dd></div>
+        {d.year && <div><dt>Year</dt><dd>{d.year}</dd></div>}
+      </dl>
+      {d.tools.length > 0 && <p class="muted">Tools: {d.tools.join(', ')}</p>}
+      {d.deliverables.length > 0 && <><h2 style="font-size:1.3rem">Deliverables</h2><ul>{d.deliverables.map((x) => <li>{x}</li>)}</ul></>}
+      <div class="btn-row">
+        {d.caseStudy && <a class="btn btn-ghost" href={u(`/case-studies/${p.id}/`)}>Read the case study</a>}
+        <a class="btn btn-primary" href={u('/contact/#start')}>Start a similar project</a>
+      </div>
+    </div>
+  </div></section>
+  {d.gallery.length > 0 && <section style="padding-top:0"><div class="wrap"><h2>Gallery</h2><div class="grid g3">{d.gallery.map((g) => <img src={asset(g.image)} alt={g.alt} loading="lazy" decoding="async" width="800" height="600" style="border-radius:12px;width:100%;height:auto" />)}</div></div></section>}
+  <section style="padding-top:0"><div class="wrap"><div class="prose"><Content /></div></div></section>
+  <Cta />
+</Base>

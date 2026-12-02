@@ -1,0 +1,582 @@
+
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import BrandTop from '../components/BrandTop.astro';
+import BrandEnd from '../components/BrandEnd.astro';
+import { settings, u, abs, asset, waLink } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  image?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+  jsonLd?: object[];
+  published?: Date;
+  modified?: Date;
+  alternates?: { hreflang: string; href: string }[];
+}
+
+const { title, description, path, image, noindex = false, type = 'website', jsonLd = [], published, modified, alternates = [] } = Astro.props;
+
+const canonical = abs(path);
+const ogImage = image ? (asset(image)!.startsWith('http') ? asset(image)! : new URL(asset(image)!, Astro.site).toString()) : abs(settings.defaultOgImage);
+const sameAs = Object.values(settings.social);
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': abs('/') + '#organization',
+  name: settings.siteName,
+  url: abs('/'),
+  logo: abs('/brand/logo-banner.webp'),
+  founder: { '@type': 'Person', name: settings.founder },
+  email: settings.email,
+  telephone: '+' + settings.whatsapp,
+  slogan: settings.tagline,
+  address: { '@type': 'PostalAddress', addressLocality: settings.city, addressCountry: settings.countryCode },
+  sameAs,
+};
+
+const graph = [org, ...jsonLd];
+const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+
+  {settings.googleSiteVerification && <meta name="google-site-verification" content={settings.googleSiteVerification} />}
+
+  {alternates.length > 0 && <link rel="alternate" hreflang="en" href={canonical} />}
+  {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+
+  <meta property="og:site_name" content={settings.siteName} />
+  <meta property="og:type" content={type} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:locale" content="en_PK" />
+
+  {published && <meta property="article:published_time" content={published.toISOString()} />}
+  {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+
+  <meta name="theme-color" content="#0A5CFF" />
+  <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+  <link rel="sitemap" href={u('/sitemap-index.xml')} />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500&family=Noto+Nastaliq+Urdu:wght@400&display=swap" rel="stylesheet" />
+
+  {graph.map((o) => <script type="application/ld+json" set:html={ld(o)} />)}
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <BrandTop />
+  <Header path={path} />
+
+  <main id="main"><slot /></main>
+
+  <Footer />
+  <BrandEnd />
+
+  <!-- Floating WhatsApp Contact Button -->
+  <a
+    class="whatsapp-fab"
+    href={waLink('Assalam o Alaikum! I would like to know more about your services.')}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with Faizan AI Works on WhatsApp"
+  >
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M16.04 3C8.87 3 3.04 8.82 3.04 15.98c0 2.29.6 4.52 1.75 6.48L3 29l6.72-1.76a13.1 13.1 0 0 0 6.31 1.61h.01c7.16 0 13-5.82 13-12.98A12.9 12.9 0 0 0 25.23 6.7 12.9 12.9 0 0 0 16.04 3Zm0 23.65h-.01a10.8 10.8 0 0 1-5.5-1.5l-.4-.24-3.99 1.05 1.06-3.88-.26-.4a10.7 10.7 0 0 1-1.65-5.7c0-5.93 4.83-10.75 10.77-10.75 2.88 0 5.58 1.12 7.62 3.16a10.68 10.68 0 0 1 3.15 7.61c0 5.93-4.83 10.75-10.79 10.75Zm5.9-8.05c-.32-.16-1.88-.93-2.17-1.03-.29-.1-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.88-1.76-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.55.08-.84.4-.29.32-1.1 1.08-1.1 2.64 0 1.56 1.13 3.06 1.29 3.27.16.21 2.22 3.39 5.38 4.75.75.32 1.33.52 1.78.66.75.24 1.43.21 1.97.13.6-.09 1.88-.77 2.15-1.51.26-.74.26-1.37.18-1.51-.08-.13-.29-.21-.61-.37Z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- Floating AI Chatbot Launcher: transparent PNG only -->
+  <button class="chat-fab" id="chatFab" type="button" aria-label="Open chat assistant" aria-expanded="false" aria-controls="chat">
+    <img
+      src={u('/uploads/chatbot-icon/chatbot-icon-faizan-ai-works.png')}
+      alt=""
+      aria-hidden="true"
+      width="144"
+      height="144"
+    />
+  </button>
+
+  <div class="chat" id="chat" role="dialog" aria-label="Faizan AI Works assistant">
+    <header>
+      <span>Ask Faizan AI Works</span>
+      <span class="hb">
+        <select class="vsel" id="chatLang" aria-label="Voice language">
+          <option value="en-US">English</option>
+          <option value="ur-PK">اردو</option>
+        </select>
+        <button type="button" id="chatPause" hidden aria-label="Pause voice" title="Pause voice">⏸</button>
+        <button type="button" id="chatStop" hidden aria-label="Stop voice" title="Stop voice">⏹</button>
+        <button type="button" id="chatSpeak" aria-pressed="false" aria-label="Speak replies aloud" title="Voice replies">🔊</button>
+        <button type="button" id="chatClose" aria-label="Close chat">×</button>
+      </span>
+    </header>
+
+    <div class="log" id="chatLog" aria-live="polite">
+      <div class="m b">Assalam o Alaikum! Ask me about our AI video, video editing, real estate and doctor videos, ads, websites or QR menus. Type your question, or tap the mic to speak. English, Urdu or Roman Urdu all work.</div>
+    </div>
+
+    <form id="chatForm">
+      <input id="chatInput" type="text" maxlength="1500" placeholder="Type or tap the mic" aria-label="Your message" autocomplete="off" required />
+      <button type="button" class="mic" id="chatMic" aria-label="Speak your question" title="Speak your question">🎤</button>
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <!-- Updated helper cache version: v3 -->
+  <script is:inline src={u('/faw-chat-helpers.js') + '?v=3'}></script>
+
+  <script is:inline define:vars={{ endpoint: settings.chatbotEndpoint }}>
+    (function(){
+      var F=window.FAW;
+
+      /* If the helper file failed to load, the chat still works as a plain text chat. */
+      if(!F){
+        F={
+          supports:{tts:false,stt:false},
+          injectStyles:function(){},
+          render:function(el,t){el.textContent=t;return el},
+          speak:function(){return Promise.resolve(false)},
+          stop:function(){},pause:function(){},resume:function(){},unlock:function(){},
+          isSpeaking:function(){return false},isPaused:function(){return false},
+          listen:function(){return null},
+          ask:function(ep,h){
+            return fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:h.slice(-10)})})
+              .then(function(r){return r.json().catch(function(){return{}}).then(function(d){
+                if(!r.ok||!d.reply){var e=new Error(d&&d.error||'Error');e.fromApi=!!(d&&d.error);throw e}
+                return{reply:d.reply,lang:d.lang||'en'};
+              })});
+          }
+        };
+      }
+      F.injectStyles();
+
+      var fab=document.getElementById('chatFab'),
+          box=document.getElementById('chat'),
+          log=document.getElementById('chatLog'),
+          form=document.getElementById('chatForm'),
+          inp=document.getElementById('chatInput'),
+          mic=document.getElementById('chatMic'),
+          spk=document.getElementById('chatSpeak'),
+          pauseBtn=document.getElementById('chatPause'),
+          stopBtn=document.getElementById('chatStop'),
+          lang=document.getElementById('chatLang'),
+          sendBtn=form.querySelector('button[type=submit]'),
+          DEFAULT_PH=inp.placeholder,
+          hist=[],
+          busy=false,
+          speakOn=false,
+          listening=false,
+          rec=null,
+          lastText='',
+          lastAt=0,
+          warned={};
+
+      function toggle(o){
+        box.classList.toggle('open',o);
+        fab.setAttribute('aria-expanded',o);
+        if(o) inp.focus();
+        else {
+          if(rec) rec.abort();
+          F.stop();
+        }
+      }
+
+      fab.onclick=function(){ toggle(!box.classList.contains('open')); };
+
+      document.getElementById('chatClose').onclick=function(){
+        toggle(false);
+        fab.focus();
+      };
+
+      document.addEventListener('keydown',function(e){
+        if(e.key==='Escape'&&box.classList.contains('open')){
+          toggle(false);
+          fab.focus();
+        }
+      });
+
+      function add(t,c){
+        var d=document.createElement('div');
+        d.className='m '+c;
+        d.setAttribute('dir','auto');
+        d.textContent=t;
+        log.appendChild(d);
+        log.scrollTop=log.scrollHeight;
+        return d;
+      }
+
+      function noteOnce(key,text){
+        if(warned[key]) return;
+        warned[key]=1;
+        add(text,'sys');
+      }
+
+      /* ---- voice output ---- */
+
+      function showVoiceControls(on){
+        pauseBtn.hidden=!on;
+        stopBtn.hidden=!on;
+        pauseBtn.textContent='⏸';
+        pauseBtn.setAttribute('aria-label','Pause voice');
+      }
+
+      function say(text,replyLang){
+        if(!F.supports.tts) return;
+        F.speak(text,replyLang,{
+          onStart:function(){ showVoiceControls(true); },
+          onEnd:function(){ showVoiceControls(false); },
+          onError:function(){ showVoiceControls(false); },
+          onNoVoice:function(l){
+            showVoiceControls(false);
+            noteOnce('novoice-'+l, l==='ur'
+              ? 'No Urdu voice is installed on this device or browser, so Urdu replies cannot be read aloud here. The text is shown above. You can add an Urdu voice in your device text-to-speech settings, or try Chrome on Android.'
+              : 'No English voice is available on this device, so this reply cannot be read aloud.');
+          }
+        });
+      }
+
+      if(!F.supports.tts){
+        spk.style.display='none';
+      }
+
+      spk.onclick=function(){
+        speakOn=!speakOn;
+        spk.setAttribute('aria-pressed',speakOn);
+        F.unlock();
+        if(!speakOn) F.stop();
+      };
+
+      pauseBtn.onclick=function(){
+        if(F.isPaused()){
+          F.resume();
+          pauseBtn.textContent='⏸';
+          pauseBtn.setAttribute('aria-label','Pause voice');
+        } else {
+          F.pause();
+          pauseBtn.textContent='▶';
+          pauseBtn.setAttribute('aria-label','Resume voice');
+        }
+      };
+
+      stopBtn.onclick=function(){ F.stop(); };
+
+      /* ---- voice input ---- */
+
+      if(!F.supports.stt){
+        mic.style.display='none';
+      }
+
+      function micEnded(){
+        listening=false;
+        rec=null;
+        mic.classList.remove('rec');
+        inp.placeholder=DEFAULT_PH;
+        inp.readOnly=false;
+      }
+
+      mic.onclick=function(){
+        if(!F.supports.stt){
+          add('Voice input is not supported in this browser. Please type your question, or open the site in Chrome on Android or desktop.','sys');
+          return;
+        }
+
+        if(listening){
+          if(rec) rec.stop();
+          return;
+        }
+
+        F.stop();
+        F.unlock();
+        inp.value='';
+
+        rec=F.listen(lang.value,{
+          onInterim:function(t){ inp.value=t; },
+          onFinal:function(t){ inp.value=t; send(t,true); },
+          onPartial:function(t){
+            inp.value=t;
+            add('The speech ended before it was fully recognised, so nothing was sent. Check the text and press Send, or try again.','sys');
+          },
+          onError:function(code){
+            if(code==='aborted') return;
+            inp.value='';
+            var m=code==='not-allowed'||code==='service-not-allowed'
+              ? 'Microphone permission was blocked. Allow the microphone for this site in your browser settings, or type your question.'
+              : code==='no-speech'
+                ? 'I did not hear anything. Tap the mic and try again.'
+                : code==='audio-capture'
+                  ? 'No microphone was found. Please check your device, or type your question.'
+                  : code==='network'
+                    ? 'Voice recognition needs an internet connection. Please try again, or type your question.'
+                    : code==='language-not-supported'
+                      ? 'This browser cannot recognise speech in the selected language. Switch the language, or type your question.'
+                      : 'Voice input could not start. Please type your question.';
+            add(m,'sys');
+          },
+          onUnsupported:function(){
+            add('Voice input is not supported in this browser. Please type your question.','sys');
+          },
+          onEnd:micEnded
+        });
+
+        if(rec){
+          listening=true;
+          mic.classList.add('rec');
+          inp.placeholder='Listening…';
+          inp.readOnly=true;
+        }
+      };
+
+      /* ---- chatbot request ---- */
+
+      function send(t,viaVoice){
+        t=(t||'').trim().slice(0,1500);
+        if(!t||busy) return;
+
+        var now=Date.now();
+        if(t===lastText&&now-lastAt<1500) return;
+        lastText=t;
+        lastAt=now;
+
+        F.unlock();
+        var speakThis=speakOn||viaVoice;
+
+        add(t,'u');
+        inp.value='';
+
+        hist.push({role:'user',content:t});
+        busy=true;
+        sendBtn.disabled=true;
+
+        var w=add('…','b');
+
+        F.ask(endpoint,hist)
+          .then(function(x){
+            F.render(w,x.reply,x.lang);
+            hist.push({role:'assistant',content:x.reply});
+            log.scrollTop=log.scrollHeight;
+            if(speakThis) say(x.reply,x.lang);
+          })
+          .catch(function(err){
+            hist.pop();
+            var m=err&&err.fromApi&&err.message.indexOf(' / ')>-1
+              ? err.message
+              : 'Sorry, the assistant could not answer right now. Please use WhatsApp or the contact form. / معذرت، اسسٹنٹ ابھی جواب نہیں دے سکا۔ براہِ کرم واٹس ایپ یا رابطہ فارم استعمال کریں۔';
+            w.setAttribute('dir','auto');
+            w.textContent=m;
+          })
+          .finally(function(){
+            busy=false;
+            sendBtn.disabled=false;
+          });
+      }
+
+      form.onsubmit=function(e){
+        e.preventDefault();
+        send(inp.value,false);
+      };
+    })();
+  </script>
+
+  <style>
+    /* AI CHATBOT — COMPACT TRANSPARENT PNG */
+
+    .chat-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 130px;
+      z-index: 110;
+      display: block;
+      width: 108px;
+      height: 108px;
+      min-width: 0;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      outline: 0;
+      background: transparent !important;
+      background-color: transparent !important;
+      box-shadow: none !important;
+      appearance: none;
+      -webkit-appearance: none;
+      line-height: 0;
+      font-size: 0;
+      cursor: pointer;
+      overflow: visible;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .chat-fab::before,
+    .chat-fab::after {
+      content: none !important;
+      display: none !important;
+    }
+
+    .chat-fab img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent !important;
+      box-shadow: none !important;
+      object-fit: contain;
+      object-position: center;
+      pointer-events: none;
+    }
+
+    .chat-fab:focus-visible {
+      outline: 2px solid #0A5CFF;
+      outline-offset: 3px;
+      border-radius: 12px;
+    }
+
+    .chat-fab:hover {
+      transform: scale(1.02);
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    .chat-fab:active {
+      transform: scale(.98);
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    /* WHATSAPP — COMPACT FLOATING BUTTON */
+
+    .whatsapp-fab {
+      position: fixed;
+      right: 14px;
+      bottom: 66px;
+      z-index: 109;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 48px;
+      width: auto;
+      max-width: calc(100vw - 28px);
+      padding: 0 14px;
+      border: 0;
+      border-radius: 999px;
+      background: #25D366;
+      color: #fff;
+      font: 700 .86rem/1 var(--body);
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px -7px #128C4A99;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .whatsapp-fab:hover {
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px #128C4Acc;
+    }
+
+    .whatsapp-fab svg {
+      width: 22px;
+      height: 22px;
+      flex: none;
+    }
+
+    .whatsapp-fab:focus-visible {
+      outline: 3px solid #128C4A;
+      outline-offset: 4px;
+    }
+
+    /* MOBILE RESPONSIVE */
+
+    @media (max-width: 480px) {
+      .chat-fab {
+        width: 84px;
+        height: 84px;
+        right: 10px;
+        bottom: 116px;
+      }
+
+      .whatsapp-fab {
+        right: 10px;
+        bottom: 58px;
+        min-height: 44px;
+        max-width: calc(100vw - 20px);
+        padding: 0 12px;
+        gap: 6px;
+        font-size: .80rem;
+      }
+
+      .whatsapp-fab svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    /* EXTRA SMALL MOBILE SCREENS */
+
+    @media (max-width: 360px) {
+      .chat-fab {
+        width: 76px;
+        height: 76px;
+      }
+
+      .whatsapp-fab {
+        min-height: 42px;
+        padding: 0 10px;
+        font-size: .76rem;
+      }
+
+      .whatsapp-fab svg {
+        width: 19px;
+        height: 19px;
+      }
+    }
+
+    /* REDUCED MOTION ACCESSIBILITY */
+
+    @media (prefers-reduced-motion: reduce) {
+      .whatsapp-fab {
+        transition: none;
+      }
+
+      .chat-fab:hover,
+      .chat-fab:active {
+        transform: none;
+      }
+    }
+  </style>
+</body>
+</html>

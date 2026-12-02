@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/site';
+---
+<Base title="Page not found | Faizan AI Works" description="This page could not be found." path="/404/" noindex={true}>
+  <section><div class="wrap" style="max-width:640px">
+    <h1>Page not found</h1>
+    <p class="lead">The page you opened does not exist or has moved. Try one of these instead.</p>
+    <div class="btn-row"><a class="btn btn-primary" href={u('/')}>Home</a><a class="btn btn-ghost" href={u('/services/')}>Services</a><a class="btn btn-ghost" href={u('/portfolio/')}>Portfolio</a><a class="btn btn-ghost" href={u('/contact/')}>Contact</a></div>
+  </div></section>
+</Base>

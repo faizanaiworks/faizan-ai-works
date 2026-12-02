@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Cta from '../../components/Cta.astro';
+import { getProjects, getServices } from '../../lib/site';
+const projects = await getProjects();
+const services = await getServices();
+const uniq = (a: string[]) => [...new Set(a)].sort();
+const industries = uniq(projects.map((p) => p.data.industry));
+const formats = uniq(projects.map((p) => p.data.format));
+const svcName = (id: string) => services.find((s) => s.id === id)?.data.shortTitle || id;
+const svcIds = uniq(projects.map((p) => p.data.service));
+const allPlaceholders = projects.length > 0 && projects.every((p) => p.data.placeholder);
+---
+<Base title="AI Video & Ad Portfolio | Faizan AI Works" description="Browse Faizan AI Works projects by service, industry and format: AI commercials, UGC-style ads, fashion campaigns, product visuals and more." path="/portfolio/" noindex={allPlaceholders}>
+  <Breadcrumbs items={[{ name: 'Portfolio' }]} />
+  <section class="portfolio-page" style="padding-top:2rem"><div class="wrap">
+    <h1 style="font-size:clamp(2.1rem,6vw,3.8rem)">Portfolio</h1>
+    <p class="lead">Filter by service, industry or format. Cards marked “DEMO” are layout samples, not real projects, until real projects are added in the CMS.</p>
+    <form class="filters" id="filters" style="margin-top:1.6rem" aria-label="Portfolio filters">
+      <fieldset><legend>Service</legend>
+        <label class="chip"><input type="radio" name="service" value="" checked /><span>All</span></label>
+        {svcIds.map((s) => <label class="chip"><input type="radio" name="service" value={s} /><span>{svcName(s)}</span></label>)}</fieldset>
+      <fieldset><legend>Industry</legend>
+        <label class="chip"><input type="radio" name="industry" value="" checked /><span>All</span></label>
+        {industries.map((s) => <label class="chip"><input type="radio" name="industry" value={s} /><span>{s}</span></label>)}</fieldset>
+      <fieldset><legend>Format</legend>
+        <label class="chip"><input type="radio" name="format" value="" checked /><span>All</span></label>
+        {formats.map((s) => <label class="chip"><input type="radio" name="format" value={s} /><span>{s}</span></label>)}</fieldset>
+    </form>
+    <div class="pf-bar"><p class="pf-count" id="count" role="status" aria-live="polite">Showing {projects.length} of {projects.length} projects</p><button type="button" class="pf-reset" id="reset" hidden>Reset filters</button></div>
+    <div class="wall" id="wall">{projects.map((p) => <ProjectCard p={p} />)}</div>
+    <p class="empty" id="none" hidden>No projects match these filters. Try “All”.</p>
+  </div></section>
+  <Cta title="Want work like this for your brand?" />
+  <style is:global>
+    /* Portfolio page only: every rule is scoped under .portfolio-page */
+    .portfolio-page .filters{display:block;padding:1.1rem 1.2rem .5rem;margin-bottom:1rem;background:#ffffffd9;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 14px 34px -28px #0a2a6b66}
+    .portfolio-page .filters fieldset{margin:0 0 .5rem;min-width:0}
+    .portfolio-page .filters legend{text-transform:uppercase;letter-spacing:.08em}
+    .portfolio-page .chip span{transition:background .2s,border-color .2s,color .2s,transform .2s}
+    .portfolio-page .chip:hover span{border-color:var(--blue);transform:translateY(-1px)}
+    .portfolio-page .pf-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1.1rem;min-height:38px}
+    .portfolio-page .pf-count{margin:0;color:var(--muted);font:500 .8rem var(--mono)}
+    .portfolio-page .pf-reset{background:#fff;border:1px solid var(--blue);color:var(--blue);border-radius:999px;padding:.4rem .95rem;font:600 .82rem var(--body);cursor:pointer;min-height:38px}
+    .portfolio-page .pf-reset:hover{background:var(--blue);color:#fff}
+    .portfolio-page .pf-reset:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+    .portfolio-page .wall{align-items:start;gap:1.4rem}
+    .portfolio-page .pcard{background:#ffffffe6;border:1px solid var(--line);border-radius:var(--r);padding:.6rem;box-shadow:0 14px 34px -26px #0a2a6b66;transition:transform .25s,box-shadow .25s,border-color .2s}
+    .portfolio-page .pcard:hover{transform:translateY(-4px);border-color:var(--blue);box-shadow:0 24px 44px -24px #0a5cff77}
+    .portfolio-page .pcard:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+    .portfolio-page .pcard .frame img{transition:transform .5s}
+    .portfolio-page .pcard:hover .frame img{transform:scale(1.04)}
+    .portfolio-page .pcard .meta{padding:.85rem .45rem .45rem}
+    .portfolio-page .pcard .sub{font-family:var(--mono);font-size:.78rem}
+    .portfolio-page .empty{text-align:center;border:1px dashed #bcd0f5;border-radius:var(--r);background:#ffffffb3}
+    @media(max-width:700px){
+      .portfolio-page .filters{padding:.9rem .9rem .4rem}
+      .portfolio-page .filters fieldset>:not(legend){white-space:nowrap}
+      .portfolio-page .chip{margin-right:.3rem}
+      .portfolio-page .wall{grid-template-columns:1fr}
+    }
+    @media(prefers-reduced-motion:reduce){.portfolio-page .pcard,.portfolio-page .pcard .frame img,.portfolio-page .chip span{transition:none}.portfolio-page .pcard:hover,.portfolio-page .pcard:hover .frame img{transform:none}}
+  </style>
+  <script is:inline>
+    (function(){
+      var f=document.getElementById('filters'),cards=[].slice.call(document.querySelectorAll('#wall .pcard')),none=document.getElementById('none'),cnt=document.getElementById('count'),rst=document.getElementById('reset');
+      function run(){var v={};['service','industry','format'].forEach(function(k){var r=f.querySelector('input[name='+k+']:checked');v[k]=r?r.value:''});
+        var n=0;cards.forEach(function(c){var ok=(!v.service||c.dataset.service===v.service)&&(!v.industry||c.dataset.industry===v.industry)&&(!v.format||c.dataset.format===v.format);c.hidden=!ok;if(ok)n++});none.hidden=n>0;if(cnt)cnt.textContent='Showing '+n+' of '+cards.length+' project'+(cards.length===1?'':'s');if(rst)rst.hidden=!(v.service||v.industry||v.format)}
+      f.addEventListener('change',run);
+      if(rst)rst.addEventListener('click',function(){f.reset();run()});
+    })();
+  </script>
+</Base>

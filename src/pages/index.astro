@@ -1,0 +1,240 @@
+---
+import Base from '../layouts/Base.astro';
+import Frame from '../components/Frame.astro';
+import MediaScript from '../components/MediaScript.astro';
+import hero from '../data/hero.json';
+import ProjectCard from '../components/ProjectCard.astro';
+import PostCard from '../components/PostCard.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Social from '../components/Social.astro';
+import menuData from '../data/menu.json';
+import { settings, u, abs, getServices, getProjects, getPosts, getTestimonials, waLink } from '../lib/site';
+
+const services = await getServices();
+const projects = await getProjects();
+const posts = (await getPosts()).slice(0, 3);
+const testimonials = await getTestimonials();
+const feature = projects.find((p) => p.data.caseStudy && p.data.featured) || projects.find((p) => p.data.caseStudy);
+const wall = projects.slice(0, 6);
+const fmt: Record<string, string> = { 'ai-video-production': '16:9', 'ai-commercial-ads': '16:9', 'ugc-video-ads': '9:16', 'fashion-campaigns': '9:16', 'product-photography': '1:1' };
+const lanes = services.filter((s) => s.id !== 'digital-qr-menus');
+const s = settings.social;
+/* Hero showcase media (managed in the CMS under "Home hero videos"); empty = the original animated frames */
+const hf: any[] = hero.frames;
+const hv = (f: any) => (f.video || f.videoWebm ? { mp4: f.video, webm: f.videoWebm, mobile: f.videoMobile } : null);
+
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'ProfessionalService',
+  '@id': abs('/') + '#service', name: settings.siteName, url: abs('/'), description: settings.description,
+  email: settings.email, telephone: '+' + settings.whatsapp,
+  address: { '@type': 'PostalAddress', addressLocality: settings.city, addressCountry: settings.countryCode },
+  areaServed: [{ '@type': 'City', name: settings.city }, { '@type': 'Country', name: settings.country }, 'Worldwide (remote)'],
+  parentOrganization: { '@id': abs('/') + '#organization' },
+  makesOffer: services.map((x) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: x.data.title, url: abs(`/services/${x.id}/`) } })),
+  sameAs: Object.values(s),
+}, { '@context': 'https://schema.org', '@type': 'WebSite', url: abs('/'), name: settings.siteName }];
+
+const items = menuData.items.map((i: any) => ({ ...i, image: u(i.image) }));
+const cats = ['All', ...new Set(items.map((i: any) => i.category))] as string[];
+const menu = Object.fromEntries(cats.map((k) => [k, k === 'All' ? items : items.filter((i: any) => i.category === k)]));
+const fmt2: Record<string, string> = { ...fmt, 'professional-video-editing': 'Edit', 'real-estate-video': '16:9', 'doctor-healthcare-video': '9:16' };
+/* Industry cards: who we work for. The service lanes below are the production services. */
+const industry = [
+  { title: 'Real Estate & Property', text: services.find((x) => x.id === 'real-estate-video')?.data.tagline, href: '/services/real-estate-video/', go: 'Explore real estate video' },
+  { title: 'Doctors & Healthcare', text: services.find((x) => x.id === 'doctor-healthcare-video')?.data.tagline, href: '/services/doctor-healthcare-video/', go: 'Explore doctor videos' },
+  { title: 'Businesses & Other Industries', text: 'Restaurants, retail, fashion, education, travel and more: commercials, UGC-style ads, product visuals, websites and QR menus, made with AI or shot on camera.', href: '/services/', go: 'See all services' },
+];
+---
+<Base title="AI Video Production & Video Editing Agency in Lahore | Faizan AI Works" description="Professional AI creative and video production agency in Lahore: AI and camera video, video editing, real estate and doctor videos, ads, websites and QR menus." path="/" jsonLd={ld}>
+
+<section class="hero" id="home" style="padding-bottom:0">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="rec">REC · Faizan AI Works · {settings.city}</p>
+      <h1>AI and camera video, edited like film.</h1>
+      <p class="lead">Faizan AI Works is a professional AI creative and video production agency in {settings.city}, {settings.country}. We make commercials, reels, real estate and doctor videos, UGC-style ads, product visuals, websites and QR menus, using AI generation, real-camera shoots and professional editing.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={u('/contact/#start')}>Start a project</a>
+        <a class="btn btn-ghost" href={u('/portfolio/')}>See the work</a>
+      </div>
+      <div class="proof" aria-label="Official channels">
+        <a href={s.youtube} target="_blank" rel="me noopener">YouTube</a><a href={s.instagram} target="_blank" rel="me noopener">Instagram</a><a href={s.tiktok} target="_blank" rel="me noopener">TikTok</a><a href={s.x} target="_blank" rel="me noopener">X</a><a href={s.threads} target="_blank" rel="me noopener">Threads</a><a href={s.facebook} target="_blank" rel="me noopener">Facebook</a><a href={u('/#social')}>All channels</a>
+      </div>
+    </div>
+    <div class="editor" id="editor">
+      <div class="stage" id="stage">
+        <span class="orb a" aria-hidden="true"></span><span class="orb b" aria-hidden="true"></span>
+        <div class="suite" id="suite" aria-label="Studio preview: 16:9 frame and 9:16 reel strip">
+          <div class="monitor"><Frame ratio="16:9" variant={1} label="Master · 16:9" time="00:00:00:00" rec={true} priority={true} src={hf[0].poster || undefined} alt={hf[0].alt} video={hv(hf[0])} /></div>
+          <div class="strip">
+            <Frame ratio="9:16" variant={2} label="Reel · 9:16" time="00:00:07" src={hf[1].poster || undefined} alt={hf[1].alt} video={hv(hf[1])} />
+            <Frame ratio="9:16" variant={5} label="Reel · 9:16" time="00:00:15" src={hf[2].poster || undefined} alt={hf[2].alt} video={hv(hf[2])} />
+            <Frame ratio="9:16" variant={3} label="Reel · 9:16" time="00:00:22" src={hf[3].poster || undefined} alt={hf[3].alt} video={hv(hf[3])} />
+          </div>
+        </div>
+      </div>
+      <div class="timeline" aria-hidden="false">
+        <div class="ruler" aria-hidden="true"></div>
+        <div class="clips" aria-hidden="true"><i style="--w:3"></i><i style="--w:2"></i><i style="--w:4"></i><i style="--w:2"></i><i style="--w:3"></i></div>
+        <div class="bar"><span>V1 · A1 · A2</span><button class="ctl" id="motionToggle" type="button" aria-pressed="false">Pause animation</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="work-h">The reel wall</h2>
+      <p class="lead">Vertical reels, widescreen films and stills, sorted by the format they were made for.{wall.some((p) => p.data.placeholder) && ' Items marked DEMO are layout samples, not real client projects, until real work is added in the CMS.'}</p></div>
+    <div class="wall">{wall.map((p) => <ProjectCard p={p} />)}</div>
+    <div class="btn-row"><a class="btn btn-ghost" href={u('/portfolio/')}>Open the full portfolio</a></div>
+  </div>
+</section>
+
+<section aria-labelledby="pipe-h" class="mist">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="pipe-h">From idea to final cut</h2>
+      <p class="lead">Every project follows the same four stages, so you see progress early and can change direction before the expensive part.</p></div>
+    <ol class="pipeline" style="padding:0;margin:0">
+      <li><h3>Idea</h3><p>We agree the goal, audience, platform and format in a short brief.</p></li>
+      <li><h3>Script</h3><p>Story, hook and voice-over written and approved before any frame is made.</p></li>
+      <li><h3>Frame</h3><p>Key frames and test shots show the look, so you approve style early.</p></li>
+      <li><h3>Final</h3><p>Edit, sound, captions and delivery in every format you need.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="industries" aria-labelledby="ind-h" class="mist">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="ind-h">Video for real estate, doctors and every other business</h2>
+      <p class="lead">Faizan AI Works is a professional AI creative and video production agency. For each industry we offer two separate production routes, AI-generated or real-camera, and finish every project with professional editing.</p></div>
+    <div class="grid g3">
+      {industry.map((x) => (
+        <a class="card" href={u(x.href)}>
+          <h3>{x.title}</h3><p>{x.text}</p>
+          <div class="chips-wrap"><span>AI production</span><span>Real-camera production</span></div>
+          <span class="go">{x.go}</span>
+        </a>))}
+    </div>
+    <p class="lead" style="margin-top:1.6rem">The same services are open to other industries and businesses:</p>
+    <div class="chips-wrap">{['Restaurants and cafés','Retail and e-commerce','Fashion and beauty','Education and coaching','Travel and tourism','Automotive','Technology and apps','Manufacturing and trade','Events and weddings','Non-profits'].map((t) => <span>{t}</span>)}</div>
+  </div>
+</section>
+
+<section id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="svc-h">{lanes.length} service lanes</h2>
+      <p class="lead">Pick a lane or combine them. Each has its own page with deliverables, process and answers to common questions.</p></div>
+    <div class="grid g3">
+      {lanes.map((x) => (
+        <a class="card lane" href={u(`/services/${x.id}/`)}>
+          <span class="fmt">{x.id === 'website-design' ? 'Web' : fmt2[x.id] || '16:9'}</span>
+          <div><h3>{x.id === 'website-design' ? 'Website design and QR menus' : x.data.shortTitle}</h3><p>{x.data.tagline}</p><span class="go">Explore {x.data.shortTitle.toLowerCase()}</span></div>
+        </a>))}
+    </div>
+  </div>
+</section>
+
+{feature && (
+<section aria-labelledby="case-h">
+  <div class="wrap grid g2" style="align-items:center;gap:2.5rem">
+    <Frame ratio={feature.data.format} variant={feature.data.variant} src={feature.data.poster} alt={feature.data.posterAlt || feature.data.title} label="Featured case study" placeholder={feature.data.placeholder} />
+    <div>
+      <h2 id="case-h">Featured case study</h2>
+      {feature.data.placeholder && <p class="note-box" style="margin-bottom:1rem">Demo sample: this layout shows how a case study will look. It is not a real client project.</p>}
+      <h3>{feature.data.title}</h3>
+      <p class="lead">{feature.data.summary}</p>
+      <div class="btn-row"><a class="btn btn-primary" href={u(`/case-studies/${feature.id}/`)}>Read the case study</a></div>
+    </div>
+  </div>
+</section>)}
+
+<section id="custom-solutions" aria-labelledby="qr-h">
+  <div class="wrap qr-grid">
+    <div>
+      <h2 id="qr-h">A QR menu you can try right now</h2>
+      <p class="lead">Guests scan a code on the table and see a fast, mobile-first menu you can update yourself. All seven demo items have their own picture, name, price and description. This is a sample menu, not a real restaurant.</p>
+      <div class="btn-row"><a class="btn btn-primary" href={u('/services/digital-qr-menus/')}>How QR menus work</a>
+        <a class="btn btn-ghost" href={waLink('Hello Faizan AI Works, I need a Digital Restaurant QR Menu. Please discuss the requirements.')} rel="noopener">Ask about a menu</a></div>
+    </div>
+    <div class="phone" id="qrDemo">
+      <h3>{menuData.cafeName}</h3><div class="mono muted">{menuData.tableLabel}</div>
+      <p class="note-box" style="margin:.5rem 0 0;padding:.4rem .7rem;font-size:.78rem"><b>DEMO MENU.</b> Sample items, sample prices and illustrated pictures. Not a real restaurant.</p>
+      <div class="tabs" role="tablist" aria-label="Menu sections">
+        {cats.map((k, i) => <button role="tab" type="button" aria-selected={i === 0} data-tab={k}>{k}</button>)}
+      </div>
+      <ul id="qrList" role="tabpanel" aria-live="polite">{menu[cats[0]].map((i: any) => <li class="item"><img src={i.image} alt={i.alt} width="72" height="72" loading="lazy" decoding="async" /><div><b>{i.name}</b><span class="d">{i.description}</span></div><span class="price">{menuData.currency} {i.price}</span></li>)}</ul>
+      <div class="note">{menuData.note}</div>
+    </div>
+  </div>
+</section>
+
+<section id="about" aria-labelledby="about-h" class="mist">
+  <div class="wrap grid g2" style="gap:2.5rem">
+    <div>
+      <h2 id="about-h">A small studio with a film-editor’s habits</h2>
+      <p class="lead">Faizan AI Works is led by {settings.founder} in {settings.city}. We use AI tools for speed and range, and traditional editing discipline for pacing, sound and finish.</p>
+      <div class="btn-row"><a class="btn btn-ghost" href={u('/about/')}>About the studio</a></div>
+    </div>
+    <div class="panel">
+      <h3>How we work and price</h3>
+      <p>Every project is scoped on its own. Length, number of cuts, formats and revisions change the effort a lot, so we do not publish fixed package prices.</p>
+      <p>Send a brief with a budget range. We reply with what fits, the timeline and exactly what is included. Revisions are agreed in writing before work starts.</p>
+    </div>
+  </div>
+</section>
+
+{testimonials.length > 0 && (
+<section aria-labelledby="t-h"><div class="wrap">
+  <h2 id="t-h">What clients say</h2>
+  <div class="grid g3">{testimonials.map((t) => <figure class="card" style="margin:0"><blockquote style="margin:0 0 .8rem">{t.data.quote}</blockquote><figcaption class="muted">{t.data.name}{t.data.company ? `, ${t.data.company}` : ''}</figcaption></figure>)}</div>
+</div></section>)}
+
+{posts.length > 0 && (
+<section aria-labelledby="blog-h"><div class="wrap">
+  <div class="sec-head"><h2 id="blog-h">Latest insights</h2></div>
+  <div class="grid g3">{posts.map((p) => <PostCard p={p} />)}</div>
+  <div class="btn-row"><a class="btn btn-ghost" href={u('/blog/')}>All articles</a></div>
+</div></section>)}
+
+<Social />
+
+<section id="contact" aria-labelledby="contact-h">
+  <div class="wrap grid g2" style="gap:2.5rem;align-items:start">
+    <div>
+      <h2 id="contact-h">Tell us what you want to make</h2>
+      <p class="lead">A few details are enough to start. We reply by email or WhatsApp.</p>
+      <p><a href={waLink('Hello Faizan AI Works, I have a project inquiry.')} rel="noopener">WhatsApp {settings.phoneDisplay}</a><br /><a href={`mailto:${settings.email}`}>{settings.email}</a></p>
+    </div>
+    <div class="panel" id="start"><ContactForm id="homeInq" /></div>
+  </div>
+</section>
+
+<MediaScript />
+<script type="application/json" id="menuData" set:html={JSON.stringify({ menu, currency: menuData.currency })} />
+<script is:inline>
+(function(){
+  var st=document.getElementById('suite'),tc=st.querySelector('.monitor [data-tc]'),btn=document.getElementById('motionToggle'),stage=document.getElementById('stage'),ed=document.getElementById('editor'),
+      reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,paused=reduce,t=0,raf=0;
+  function fmt(n){return String(n).padStart(2,'0')}
+  function tick(){if(!paused){t++;tc.textContent='00:00:'+fmt(Math.floor(t/24)%60)+':'+fmt(t%24)}}
+  setInterval(tick,1000/24);
+  function apply(){document.body.classList.toggle('paused',paused);btn.setAttribute('aria-pressed',paused);btn.textContent=paused?'Play animation':'Pause animation'}
+  btn.onclick=function(){paused=!paused;apply()};apply();
+  /* 3D tilt follows the pointer on devices that have one; touch devices keep the gentle drift */
+  if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+    ed.addEventListener('pointermove',function(e){if(paused||raf)return;raf=requestAnimationFrame(function(){raf=0;var r=ed.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      stage.style.setProperty('--ry',(-8+x*14).toFixed(2)+'deg');stage.style.setProperty('--rx',(4-y*10).toFixed(2)+'deg')})});
+    ed.addEventListener('pointerleave',function(){stage.style.removeProperty('--ry');stage.style.removeProperty('--rx')});
+  }
+  var tabs=document.querySelectorAll('#qrDemo [role=tab]'),list=document.getElementById('qrList');
+  var data=JSON.parse(document.getElementById('menuData').textContent),cur=data.currency;
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  tabs.forEach(function(b){b.onclick=function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===b)});
+    list.innerHTML='';data.menu[b.dataset.tab].forEach(function(i){
+      var li=el('li','item'),im=el('img');im.src=i.image;im.alt=i.alt;im.width=72;im.height=72;im.loading='lazy';
+      var d=el('div'),n=el('b',null,i.name),ds=el('span','d',i.description);d.appendChild(n);d.appendChild(ds);
+      li.appendChild(im);li.appendChild(d);li.appendChild(el('span','price',cur+' '+i.price));list.appendChild(li)})}});
+})();
+</script>
+</Base>

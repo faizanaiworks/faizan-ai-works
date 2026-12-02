@@ -1,0 +1,15 @@
+---
+import { asset } from '../lib/site';
+const { ratio = '16:9', variant = 1, src, alt = '', label = '', time = '00:00:00:00', placeholder = false, rec = false, priority = false, video = null } = Astro.props;
+const cls = ratio === '9:16' ? 'r916' : ratio === '1:1' ? 'r11' : 'r169';
+const dims = ratio === '9:16' ? [720, 1280] : ratio === '1:1' ? [1000, 1000] : [1280, 720];
+const img = asset(src);
+const vid = video && (video.mp4 || video.webm) ? { mp4: asset(video.mp4), webm: asset(video.webm), mobile: asset(video.mobile) } : null;
+---
+<div class={`frame ${cls} v${variant}`}>
+  {img ? <img src={img} alt={alt} width={dims[0]} height={dims[1]} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} decoding="async" /> : <div class="art" aria-hidden="true"></div>}
+  {vid && <video class="hv" data-lazy-video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src={vid.mp4 || vid.webm} data-webm={vid.mp4 ? vid.webm : undefined} data-mobile={vid.mobile}></video>}
+  {placeholder && <span class="badge">DEMO · sample, not a real project</span>}
+  {rec && <span class="rec recdot" aria-hidden="true">REC</span>}
+  <div class="tag" aria-hidden="true"><span>{label || ratio}</span><span data-tc>{time}</span></div>
+</div>

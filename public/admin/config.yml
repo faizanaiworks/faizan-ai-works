@@ -1,0 +1,254 @@
+# Sveltia CMS configuration for Faizan AI Works
+# Docs: https://github.com/sveltia/sveltia-cms
+backend:
+  name: github
+  repo: faizanaiworks/faizan-ai-works
+  branch: final-website-media-integration   # CMS reads and commits to this branch only; change deliberately when you decide to publish from another branch
+  # For phone-friendly GitHub login, deploy the free sveltia-cms-auth Worker and add its URL:
+  # base_url: https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev
+  # (Alternative for a sole owner: sign in with a GitHub Personal Access Token. See README.)
+
+site_url: https://faizanaiworks.github.io/faizan-ai-works/
+display_url: https://faizanaiworks.github.io/faizan-ai-works/
+logo_url: /faizan-ai-works/favicon.svg
+locale: en
+
+media_folder: public/uploads
+public_folder: /uploads
+media_libraries:
+  default:
+    config:
+      max_file_size: 26214400        # 25 MB. GitHub rejects files over 100 MB; host large videos elsewhere and paste the URL.
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2048
+
+collections:
+  - name: blog
+    label: Blog articles
+    label_singular: Article
+    folder: src/content/blog
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    preview_path: "blog/{{slug}}/"
+    summary: "{{title}} · {{status}} · {{publishDate}}"
+    sortable_fields: [publishDate, title, status]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Status, name: status, widget: select, options: [{label: Draft (hidden), value: draft}, {label: Scheduled (goes live on the publish date), value: scheduled}, {label: Published, value: published}], default: draft, hint: "Draft never appears. Scheduled and Published go live once the publish date has passed and the site has rebuilt." }
+      - { label: Publish date, name: publishDate, widget: datetime, date_format: "YYYY-MM-DD", time_format: "HH:mm", picker_utc: true }
+      - { label: Last updated, name: updatedDate, widget: datetime, required: false, date_format: "YYYY-MM-DD", time_format: false }
+      - { label: Author, name: author, widget: string, default: Faizan Ali }
+      - { label: Category, name: category, widget: string, default: Guides }
+      - { label: Tags, name: tags, widget: list, required: false, default: [] }
+      - { label: Featured image, name: featuredImage, widget: image, required: false }
+      - { label: Image alt text, name: imageAlt, widget: string, required: false, hint: "Describe the image for people using screen readers." }
+      - { label: Open Graph image, name: ogImage, widget: image, required: false, hint: "Used when shared on social. Defaults to the featured image." }
+      - { label: SEO title, name: seoTitle, widget: string, required: false, hint: "Under 60 characters. Leave empty to use the article title." }
+      - { label: SEO description, name: description, widget: text, hint: "120 to 160 characters. Shown in Google results." }
+      - { label: Focus keyword, name: focusKeyword, widget: string, required: false }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: projects
+    label: Portfolio projects
+    label_singular: Project
+    folder: src/content/projects
+    extension: md
+    create: true
+    slug: "{{slug}}"
+    preview_path: "portfolio/{{slug}}/"
+    summary: "{{title}} · {{format}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Status, name: status, widget: select, options: [{label: Draft, value: draft}, {label: Published, value: published}], default: draft }
+      - { label: Placeholder sample, name: placeholder, widget: boolean, default: false, hint: "Turn OFF for real projects. Placeholders are hidden from Google." }
+      - { label: Featured on home page, name: featured, widget: boolean, default: false }
+      - { label: Has a case study page, name: caseStudy, widget: boolean, default: false }
+      - { label: Service, name: service, widget: select, options: [ai-video-production, ai-commercial-ads, ugc-video-ads, fashion-campaigns, product-photography, website-design, digital-qr-menus, professional-video-editing, real-estate-video, doctor-healthcare-video] }
+      - { label: Industry, name: industry, widget: string, default: General }
+      - { label: Format, name: format, widget: select, options: ["16:9", "9:16", "1:1"], default: "16:9" }
+      - { label: Year, name: year, widget: number, required: false, value_type: int }
+      - { label: Summary, name: summary, widget: text }
+      - { label: SEO title, name: seoTitle, widget: string, required: false }
+      - { label: SEO description, name: description, widget: text, hint: "120 to 160 characters." }
+      - { label: Poster image, name: poster, widget: image, required: false }
+      - { label: Poster alt text, name: posterAlt, widget: string, required: false }
+      - label: Video
+        name: video
+        widget: object
+        required: false
+        fields:
+          - { label: Video file or URL, name: url, widget: file, required: false, hint: "Small files can be uploaded. For large videos, host on YouTube, Cloudflare R2 or Stream and paste the link." }
+          - { label: Embed URL (YouTube/Vimeo), name: embedUrl, widget: string, required: false }
+          - { label: Duration (ISO 8601, e.g. PT30S), name: durationISO, widget: string, required: false }
+          - { label: Upload date, name: uploadDate, widget: datetime, required: false, time_format: false }
+          - { label: Captions file (.vtt), name: captions, widget: file, required: false }
+      - label: Gallery
+        name: gallery
+        widget: list
+        required: false
+        fields:
+          - { label: Image, name: image, widget: image }
+          - { label: Alt text, name: alt, widget: string }
+      - { label: Tools used, name: tools, widget: list, required: false, default: [] }
+      - { label: Deliverables, name: deliverables, widget: list, required: false, default: [] }
+      - { label: "Case study - challenge", name: challenge, widget: text, required: false }
+      - { label: "Case study - approach", name: approach, widget: text, required: false }
+      - { label: "Case study - result", name: result, widget: text, required: false, hint: "Only facts you can verify." }
+      - { label: Card style (1-6), name: variant, widget: number, default: 1, min: 1, max: 6, value_type: int }
+      - { label: Body (process and details), name: body, widget: markdown, required: false }
+
+  - name: services
+    label: Services
+    label_singular: Service
+    folder: src/content/services
+    extension: md
+    create: true
+    slug: "{{slug}}"
+    preview_path: "services/{{slug}}/"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Short title, name: shortTitle, widget: string }
+      - { label: Order, name: order, widget: number, value_type: int }
+      - { label: Status, name: status, widget: select, options: [draft, published], default: published }
+      - { label: SEO title, name: seoTitle, widget: string }
+      - { label: SEO description, name: description, widget: text }
+      - { label: Primary keyword, name: keyword, widget: string }
+      - { label: Tagline, name: tagline, widget: text }
+      - { label: Card style (1-6), name: variant, widget: number, default: 1, min: 1, max: 6, value_type: int }
+      - { label: Main format, name: format, widget: select, options: ["16:9", "9:16", "1:1"], default: "16:9" }
+      - { label: Good fit for, name: forWho, widget: list, required: false, default: [] }
+      - { label: Deliverables, name: deliverables, widget: list, required: false, default: [] }
+      - { label: Process steps, name: process, widget: list, required: false, fields: [{label: Title, name: title, widget: string}, {label: Text, name: text, widget: text}] }
+      - { label: FAQs, name: faqs, widget: list, required: false, fields: [{label: Question, name: q, widget: string}, {label: Answer, name: a, widget: text}] }
+      - { label: Related service slugs, name: related, widget: list, required: false, default: [] }
+      - label: "Video and visual gallery"
+        name: gallery
+        widget: list
+        required: false
+        summary: "{{fields.title}}"
+        hint: "Shown on this service page only. Each item can be an image, an uploaded video, or a YouTube/Vimeo link."
+        fields:
+          - { label: Title, name: title, widget: string, required: false }
+          - { label: Caption, name: caption, widget: string, required: false }
+          - { label: "Image or thumbnail", name: image, widget: image, required: false }
+          - { label: Image description (alt text), name: alt, widget: string, required: false }
+          - { label: "Video file (MP4/WebM) or https link", name: video, widget: file, required: false, hint: "Upload under 25 MB, or paste a link to a hosted file." }
+          - { label: "Embed URL (YouTube, Vimeo or Cloudflare Stream)", name: embedUrl, widget: string, required: false, hint: "Paste the normal share link. Other sites are ignored for safety." }
+          - { label: "Video poster (if different from image)", name: poster, widget: image, required: false }
+          - { label: "Captions file (.vtt)", name: captions, widget: file, required: false }
+          - { label: Shape, name: ratio, widget: select, options: ["16:9", "9:16", "1:1", "4:3"], default: "16:9", required: false }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: testimonials
+    label: Testimonials
+    label_singular: Testimonial
+    folder: src/content/testimonials
+    extension: md
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Name, name: name, widget: string }
+      - { label: Role, name: role, widget: string, required: false }
+      - { label: Company, name: company, widget: string, required: false }
+      - { label: Quote, name: quote, widget: text }
+      - { label: Verified by Faizan AI Works, name: verified, widget: boolean, default: false, hint: "Only turn on for real quotes you have permission to publish." }
+      - { label: Status, name: status, widget: select, options: [draft, published], default: draft }
+
+  - name: hero
+    label: Home hero videos
+    files:
+      - label: Hero showcase (4 frames)
+        name: hero
+        file: src/data/hero.json
+        fields:
+          - label: Frames
+            name: frames
+            widget: list
+            allow_add: false
+            allow_remove: false
+            hint: "Exactly four frames. Leave Video empty to keep the original animated frame. Videos play muted, loop, and load only when visible."
+            summary: "{{fields.label}}"
+            fields:
+              - { label: Frame, name: label, widget: string, hint: "Position name. Do not change." }
+              - { label: Slot, name: slot, widget: hidden }
+              - { label: "Video (MP4) - upload under 25 MB, or paste an https link to a .mp4", name: video, widget: file, required: false, hint: "Recommended: H.264 MP4, no audio needed, under 6 MB, 10 to 15 seconds. 16:9 for the Master frame, 9:16 for Reels." }
+              - { label: "Video (WebM, optional smaller copy)", name: videoWebm, widget: file, required: false }
+              - { label: "Mobile video (optional, smaller)", name: videoMobile, widget: file, required: false, hint: "Lower-resolution copy used on phones. Under 3 MB is ideal." }
+              - { label: Poster image (shown while loading), name: poster, widget: image, required: false }
+              - { label: Poster description (alt text), name: alt, widget: string, required: false }
+
+  - name: menu
+    label: QR menu
+    files:
+      - label: QR menu items
+        name: menu
+        file: src/data/menu.json
+        fields:
+          - { label: Cafe or restaurant name, name: cafeName, widget: string }
+          - { label: Table label, name: tableLabel, widget: string }
+          - { label: Currency, name: currency, widget: string }
+          - { label: Note under menu, name: note, widget: string }
+          - label: Menu items
+            name: items
+            widget: list
+            summary: "{{fields.name}} · {{fields.price}}"
+            fields:
+              - { label: Category, name: category, widget: string }
+              - { label: Item name, name: name, widget: string }
+              - { label: Description, name: description, widget: text }
+              - { label: Price (number), name: price, widget: number, value_type: int }
+              - { label: Picture, name: image, widget: image, hint: "Every item needs its own picture." }
+              - { label: Picture description (alt text), name: alt, widget: string }
+
+  - name: settings
+    label: Website settings
+    files:
+      - label: Site settings
+        name: site
+        file: src/data/settings.json
+        fields:
+          - { label: Site name, name: siteName, widget: string }
+          - { label: Tagline, name: tagline, widget: string }
+          - { label: Default description, name: description, widget: text }
+          - { label: Founder, name: founder, widget: string }
+          - { label: City, name: city, widget: string }
+          - { label: Country, name: country, widget: string }
+          - { label: Country code, name: countryCode, widget: string }
+          - { label: WhatsApp (digits only, with country code), name: whatsapp, widget: string }
+          - { label: Phone shown on site, name: phoneDisplay, widget: string }
+          - { label: Business email, name: email, widget: string, hint: "Used everywhere on the site: header, footer, contact page, forms and search-engine data." }
+          - { label: Phone link (tel), name: tel, widget: string, hint: "Example: +923446678815" }
+          - { label: Chatbot endpoint, name: chatbotEndpoint, widget: string }
+          - { label: Inquiry form endpoint, name: inquiryEndpoint, widget: string, required: false, hint: "URL of the inquiries Worker. Leave empty until it is deployed." }
+          - { label: Turnstile site key, name: turnstileSiteKey, widget: string, required: false }
+          - { label: Google Search Console verification code, name: googleSiteVerification, widget: string, required: false }
+          - { label: Default share image, name: defaultOgImage, widget: string }
+          - label: Social links
+            name: social
+            widget: object
+            fields:
+              - { label: Instagram, name: instagram, widget: string }
+              - { label: YouTube, name: youtube, widget: string }
+              - { label: TikTok, name: tiktok, widget: string }
+              - { label: Threads, name: threads, widget: string }
+              - { label: X, name: x, widget: string }
+              - { label: Facebook, name: facebook, widget: string }
+          - label: "Social channels (Social Media section)"
+            name: socialChannels
+            widget: list
+            required: false
+            summary: "{{fields.name}} · {{fields.platform}}"
+            fields:
+              - { label: Group, name: group, widget: select, options: ["Faizan AI Works (main brand)", "Other channels"] }
+              - { label: Platform, name: platform, widget: select, options: [Facebook, Instagram, TikTok, Threads, X, YouTube] }
+              - { label: Channel name, name: name, widget: string }
+              - { label: Handle, name: handle, widget: string, required: false }
+              - { label: Link, name: url, widget: string }
+              - { label: Verified channel link, name: verified, widget: boolean, default: false }
+              - { label: Main brand channel, name: main, widget: boolean, default: false }

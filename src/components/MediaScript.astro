@@ -1,0 +1,68 @@
+---
+/* Client behaviour for CMS videos: lazy, muted hero playback and click-to-load embeds. Included once per page that needs it. */
+---
+<style is:global>
+  .frame video.hv{opacity:0;transition:opacity .5s}
+  .frame video.hv.on{opacity:1}
+  .mg{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+  .mg-item{margin:0;background:#ffffffe6;border:1px solid var(--line);border-radius:var(--r);padding:.6rem;box-shadow:0 14px 34px -26px #0a2a6b66}
+  .mg-media{position:relative;overflow:hidden;border-radius:12px;background:#0b1530;aspect-ratio:16/9}
+  .mg-media.r916{aspect-ratio:9/16}.mg-media.r11{aspect-ratio:1/1}.mg-media.r43{aspect-ratio:4/3}
+  .mg-media img,.mg-media video,.mg-media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;display:block}
+  .mg-media video{object-fit:contain;background:#000}
+  .mg-play{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:transparent;cursor:pointer;color:#fff}
+  .mg-play::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#0a5cffe6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/60% no-repeat;box-shadow:0 8px 24px #0006;transition:transform .2s}
+  .mg-play:hover::after{transform:scale(1.08)}
+  .mg-play:focus-visible{outline:3px solid var(--cyan);outline-offset:-3px}
+  .mg-item figcaption{padding:.7rem .4rem .3rem}
+  .mg-item figcaption b{display:block;font-size:1rem}
+  .mg-item figcaption span{display:block;color:var(--muted);font-size:.88rem;margin-top:.15rem}
+</style>
+<script>
+  (function () {
+    /* Embeds: the third-party player loads only after a click */
+    document.addEventListener('click', function (e) {
+      var b = (e.target as HTMLElement).closest('button[data-embed]') as HTMLElement | null;
+      if (!b) return;
+      var f = document.createElement('iframe');
+      f.src = b.dataset.embed || '';
+      f.title = b.dataset.title || 'Video';
+      f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      b.replaceWith(f);
+    });
+
+    /* Hero videos: muted loop, load only when visible, respect Pause button / reduced motion / data saver */
+    var vids = [].slice.call(document.querySelectorAll('video[data-lazy-video]')) as HTMLVideoElement[];
+    if (!vids.length) return;
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var c: any = (navigator as any).connection || {};
+    var save = c.saveData === true || /(^|-)2g$/.test(c.effectiveType || '');
+    var seen = new Set<HTMLVideoElement>();
+    function pick(v: HTMLVideoElement) {
+      if (matchMedia('(max-width:700px)').matches && v.dataset.mobile) return v.dataset.mobile;
+      if (v.dataset.webm && v.canPlayType('video/webm; codecs="vp9"')) return v.dataset.webm;
+      return v.dataset.src || '';
+    }
+    function play(v: HTMLVideoElement) {
+      if (reduce || save || document.hidden || document.body.classList.contains('paused')) return;
+      if (!v.dataset.loaded) { v.dataset.loaded = '1'; v.muted = true; v.src = pick(v); v.load(); }
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    }
+    vids.forEach(function (v) {
+      v.addEventListener('playing', function () { v.classList.add('on'); });
+      v.addEventListener('error', function () { v.classList.remove('on'); });
+    });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        var v = en.target as HTMLVideoElement;
+        if (en.isIntersecting) { seen.add(v); play(v); } else { seen.delete(v); v.pause(); }
+      });
+    }, { threshold: 0.25 });
+    vids.forEach(function (v) { io.observe(v); });
+    function sync() { vids.forEach(function (v) { if (document.body.classList.contains('paused') || document.hidden) v.pause(); else if (seen.has(v)) play(v); }); }
+    new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    document.addEventListener('visibilitychange', sync);
+  })();
+</script>

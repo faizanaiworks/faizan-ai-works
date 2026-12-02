@@ -1,0 +1,40 @@
+{
+  "frames": [
+    {
+      "label": "Master 16:9 (large frame)",
+      "slot": "master",
+      "video": "/uploads/before-after-1920x1080.mp4",
+      "videoWebm": "",
+      "videoMobile": "",
+      "poster": "/uploads/poster-before-after.jpg",
+      "alt": "Before and after professional video editing comparison"
+    },
+    {
+      "label": "Reel 1 (left, 9:16)",
+      "slot": "reel1",
+      "video": "/uploads/reel1-real-estate-540x960.mp4",
+      "videoWebm": "",
+      "videoMobile": "",
+      "poster": "/uploads/poster-reel1-real-estate.jpg",
+      "alt": "Real estate promotional video"
+    },
+    {
+      "label": "Reel 2 (middle, 9:16)",
+      "slot": "reel2",
+      "video": "/uploads/reel2-dental-540x960.mp4",
+      "videoWebm": "",
+      "videoMobile": "",
+      "poster": "/uploads/poster-reel2-dental.jpg",
+      "alt": "Dental promotional video"
+    },
+    {
+      "label": "Reel 3 (right, 9:16)",
+      "slot": "reel3",
+      "video": "/uploads/reel3-product-540x960.mp4",
+      "videoWebm": "",
+      "videoMobile": "",
+      "poster": "/uploads/poster-reel3-product.jpg",
+      "alt": "Product promotional video"
+    }
+  ]
+}
