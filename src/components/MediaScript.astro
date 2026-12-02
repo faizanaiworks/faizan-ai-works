@@ -64,8 +64,19 @@
         embedButton.replaceWith(f);
         return;
       }
-      var playButton = target.closest('button[data-play-src]');
-      if (playButton) makeVideo(playButton);
+      var playButton = target.closest('[data-play-src]');
+      if (playButton) { e.preventDefault(); e.stopPropagation(); makeVideo(playButton); }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      var target = e.target;
+      if (!(target instanceof Element)) return;
+      var playButton = target.closest('[data-play-src][role=button]');
+      if (playButton && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        e.stopPropagation();
+        makeVideo(playButton);
+      }
     });
 
     /* Only the four explicitly marked homepage hero videos enter this autoplay controller. */
