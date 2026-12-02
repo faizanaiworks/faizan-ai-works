@@ -44,6 +44,15 @@ const projects = defineCollection({
     featured: z.boolean().default(false),
     caseStudy: z.boolean().default(false),
     service: z.string(),
+
+    // Portfolio category
+    // Separates Social Media Posts, Product Mockups and Video Projects.
+    category: z.enum([
+      'social-media-posts',
+      'product-mockups',
+      'video-projects',
+    ]).default('video-projects'),
+
     industry: z.string().default('General'),
     format: z.enum(['9:16', '16:9', '1:1']).default('16:9'),
     year: z.number().optional(),
