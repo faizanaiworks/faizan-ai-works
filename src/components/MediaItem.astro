@@ -12,6 +12,6 @@ const label = item.title || item.alt || 'Video';
   {embed
     ? <button type="button" class="mg-play" data-embed={embed.src} data-title={label} aria-label={`Play video: ${label}`}>{thumb && <img src={thumb} alt="" loading={lazy ? 'lazy' : 'eager'} decoding="async" />}</button>
     : item.video
-      ? <video controls preload="none" playsinline poster={poster} aria-label={label}><source src={asset(item.video)} type={videoType(item.video)} />{item.captions && <track kind="captions" src={asset(item.captions)} srclang="en" label="English" default />}</video>
+      ? <button type="button" class="mg-play" data-play-src={asset(item.video)} data-type={videoType(item.video)} data-title={label} data-poster={poster || ''} data-captions={item.captions ? asset(item.captions) : ''} aria-label={`Play video: ${label}`}>{thumb && <img src={thumb} alt="" loading={lazy ? 'lazy' : 'eager'} decoding="async" />}</button>
       : item.image && <img src={asset(item.image)} alt={item.alt || item.title || ''} loading={lazy ? 'lazy' : 'eager'} decoding="async" />}
 </div>
