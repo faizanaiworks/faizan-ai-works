@@ -1,0 +1,34 @@
+name: Test performance-fix branch
+
+on:
+  push:
+    branches:
+      - perf-fix-test
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: perf-fix-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout test branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Build Astro site
+        run: npm run build
+      - name: Run SEO audit
+        run: npm run check:seo
+      - name: Verify built assets and local references
+        run: npm run verify:dist
