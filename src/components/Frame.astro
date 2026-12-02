@@ -8,7 +8,7 @@ const vid = video && (video.mp4 || video.webm) ? { mp4: asset(video.mp4), webm: 
 ---
 <div class={`frame ${cls} v${variant}`}>
   {img ? <img src={img} alt={alt} width={dims[0]} height={dims[1]} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} decoding="async" /> : <div class="art" aria-hidden="true"></div>}
-  {vid && (autoplayHero ? <video class="hv" data-autoplay-hero muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src={vid.mp4 || vid.webm} data-webm={vid.mp4 ? vid.webm : undefined} data-mobile={vid.mobile}></video> : <button class="frame-play" type="button" data-play-src={vid.mp4 || vid.webm} data-title={alt || label || 'Video'} aria-label={`Play video: ${alt || label || 'Video'}`}></button>)}
+  {vid && (autoplayHero ? <video class="hv" data-autoplay-hero muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src={vid.mp4 || vid.webm} data-webm={vid.mp4 ? vid.webm : undefined} data-mobile={vid.mobile}></video> : <span class="frame-play" role="button" tabindex="0" data-play-src={vid.mp4 || vid.webm} data-title={alt || label || 'Video'} aria-label={`Play video: ${alt || label || 'Video'}`}></span>)}
   {placeholder && <span class="badge">DEMO · sample, not a real project</span>}
   {rec && <span class="rec recdot" aria-hidden="true">REC</span>}
   <div class="tag" aria-hidden="true"><span>{label || ratio}</span><span data-tc>{time}</span></div>
