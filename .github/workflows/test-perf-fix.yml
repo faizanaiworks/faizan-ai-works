@@ -28,6 +28,8 @@ jobs:
         run: npm ci
       - name: Build Astro site
         run: npm run build
+      - name: Test chatbot Worker request and response contract
+        run: npm run test:chatbot-worker
       - name: Run SEO audit
         run: npm run check:seo
       - name: Verify built assets and local references
