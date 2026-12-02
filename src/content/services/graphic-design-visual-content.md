@@ -1,4 +1,3 @@
-
 ---
 title: Graphic Design & Visual Content
 shortTitle: Graphic Design
@@ -9,7 +8,7 @@ description: Professional social media post designs, promotional graphics and pr
 keyword: graphic design and visual content
 tagline: Professional visual designs and product mockups that help your brand stand out.
 variant: 5
-format: "16:9"
+format: 16:9
 forWho:
   - Businesses that need professional social media post designs
   - Brands looking for consistent promotional graphics
@@ -48,6 +47,16 @@ related:
   - product-photography
   - ai-commercial-ads
   - professional-video-editing
+gallery:
+  - title: Social Media Post Designs
+    caption: Professional social media post designs created for brands, businesses and promotional content, with creative layouts and consistent visual identity.
+    image: /uploads/58254.webp
+    alt: Professional social media post design portfolio by Faizan AI Works
+    video: ''
+    embedUrl: ''
+    poster: ''
+    captions: ''
+    ratio: 1:1
 ---
 
 # Graphic Design & Visual Content
