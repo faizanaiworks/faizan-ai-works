@@ -1,3 +1,4 @@
+
 ---
 import Base from '../layouts/Base.astro';
 import Frame from '../components/Frame.astro';
@@ -116,7 +117,7 @@ const industry = [
   <div class="wrap">
     <div class="sec-head"><h2 id="ind-h">Video for real estate, doctors and every other business</h2>
       <p class="lead">Faizan AI Works is a professional AI creative and video production agency. For each industry we offer two separate production routes, AI-generated or real-camera, and finish every project with professional editing.</p></div>
-    <div class="grid g3">
+    <div class="grid g3 industry-cards">
       {industry.map((x) => (
         <a class="card" href={u(x.href)}>
           <h3>{x.title}</h3><p>{x.text}</p>
@@ -245,4 +246,39 @@ const industry = [
       li.appendChild(im);li.appendChild(d);li.appendChild(el('span','price',cur+' '+i.price));list.appendChild(li)})}});
 })();
 </script>
+
+<style is:global>
+  /* Compact styling for the three industry cards only */
+  #industries .industry-cards {
+    gap: .8rem;
+    align-items: stretch;
+  }
+
+  #industries .industry-cards > .card {
+    padding: .85rem;
+    gap: .55rem;
+    min-height: 0;
+  }
+
+  #industries .industry-cards > .card h3 {
+    font-size: 1.05rem;
+    line-height: 1.3;
+    margin-bottom: .25rem;
+  }
+
+  #industries .industry-cards > .card p {
+    font-size: .88rem;
+    line-height: 1.45;
+    margin-bottom: .35rem;
+  }
+
+  #industries .industry-cards > .card .chips-wrap {
+    gap: .35rem;
+  }
+
+  #industries .industry-cards > .card .go {
+    font-size: .82rem;
+  }
+</style>
+
 </Base>
