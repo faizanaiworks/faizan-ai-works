@@ -5,6 +5,10 @@ import { u } from '../lib/site';
 
 const { p } = Astro.props;
 const d = p.data;
+
+const cardVideo = d.video?.url
+  ? { mp4: d.video.url }
+  : null;
 ---
 
 <a
@@ -22,6 +26,7 @@ const d = p.data;
     alt={d.posterAlt || d.title}
     label={d.format}
     placeholder={d.placeholder}
+    video={cardVideo}
   />
 
   <div class="meta">
