@@ -11,7 +11,7 @@ year: 2026
 summary: Premium product mockup designs that showcase products through realistic packaging, professional branding, and high-quality visual presentations for businesses and e-commerce brands.
 seoTitle: Professional Product Mockup Design Services | Faizan AI Works
 description: Explore professional product mockup designs by Faizan AI Works, featuring realistic packaging, branding, and premium product presentations.
-poster: /uploads/57810.webp
+poster: /uploads/58283.webp
 posterAlt: Professional product mockup design portfolio featuring realistic product packaging and branded visual presentations.
 video: null
 gallery: []
