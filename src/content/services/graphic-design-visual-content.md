@@ -68,7 +68,7 @@ gallery:
     ratio: 1:1
 ---
 
-# Graphic Design & Visual Content
+## Graphic Design & Visual Content
 
 Faizan AI Works creates professional graphic designs and visual content for businesses, brands and products. From social media post designs to product mockups, we turn your ideas and brand requirements into polished, ready-to-use visuals.
 
