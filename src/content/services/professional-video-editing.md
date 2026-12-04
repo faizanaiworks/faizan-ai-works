@@ -69,3 +69,17 @@ Each export respects safe zones, aspect ratio and length limits for the platform
 ## Industry-ready
 
 Video editing pairs naturally with our real estate video and doctor and healthcare video services, and with UGC-style ads. We also edit for restaurants, retail, education, fashion, travel and any business that needs regular video content.
+
+## Prepare a clean handoff
+
+Send the original footage or a link to the files, a short note about the intended audience, the publishing platform, your preferred length and examples of pacing or style. Keep related audio, logos, graphics and music permissions together. If you have a preferred line, pronunciation or caption language, include it in the brief. We review the material and confirm whether it can be edited as supplied before quoting the work.
+
+## Picture, sound and captions
+
+The edit can include a tighter sequence, colour correction, dialogue cleanup, music, sound effects, captions and platform-specific exports as agreed. Captions help people who watch without sound, but the client should review names, specialist terms and Urdu or English spelling before approval. We do not add a voice or music track unless the required material and usage rights are clear. If the footage contains private or confidential material, share it only through a method approved for the project.
+
+## Approve the cut and versions
+
+We send a review cut, collect consolidated feedback and apply the revisions listed in the quote. A late change to the message, footage, length or format may need a revised scope. Before final delivery, confirm the export ratio, resolution, caption treatment and file naming you need. No fixed turnaround is promised before the footage, edit length and review steps are known.
+
+Editing can make supplied footage clearer and more coherent, but it cannot replace missing shots or repair every recording problem. If a crucial scene is absent, we will explain the available options, such as a pickup recording, a supporting graphic or a different edit structure.

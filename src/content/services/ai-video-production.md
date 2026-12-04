@@ -73,3 +73,17 @@ AI is strong at scenes that are expensive or impossible to film: stylised worlds
 We write the script first, fix the look with key frames, and only then generate the full sequence. Editing, sound design and captions are done by hand. You review a rough cut before the final polish, which keeps revisions cheap and focused.
 
 If you are in Lahore or anywhere in Pakistan, we work with you remotely over WhatsApp and email. Overseas clients get the same process and the same review steps.
+
+## A clear production brief
+
+Before production, tell us what the viewer should understand or do, who the video is for, and where it will appear. Share your logo, product photographs, brand colours, required wording, reference links and any legal or platform restrictions. If the video explains a technical or regulated subject, provide the approved facts and a reviewer who can check the script. A brief with these details helps us choose between generated scenes, existing footage, a camera recording or a combination.
+
+## Review before the final edit
+
+The look is established with a script and selected frames before a full sequence is built. You can correct a product detail, message, visual direction or pronunciation at that stage. Later review focuses on the cut, captions, sound and final versions. We agree the revision scope and delivery formats in the project quote. No fixed completion date is promised before we know the number of scenes, language versions and approval steps.
+
+## Limits and practical choices
+
+Generative video can change small details between frames, especially on packaging, text, hands and continuous movement. We inspect the output and use editing, compositing or a different visual approach where needed. When exact product geometry or a real person is essential, send accurate reference material and confirm permission to use it. We will explain where an AI-generated shot may not be suitable and discuss a camera-based option if the brief requires it.
+
+The service is a finished production, not a promise of sales, views or search ranking. The media plan, offer, audience, distribution and landing page also shape campaign outcomes. Our scope is the approved concept, production, edit and exports listed in your quote.

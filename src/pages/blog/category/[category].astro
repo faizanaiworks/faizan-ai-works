@@ -10,7 +10,7 @@ export async function getStaticPaths() {
 }
 const { name, posts } = Astro.props;
 ---
-<Base title={`${name} Articles | Faizan AI Works Insights`} description={`Articles about ${name.toLowerCase()} from Faizan AI Works.`} path={`/blog/category/${Astro.params.category}/`}>
+<Base title={`${name} Insights & Guides | Faizan AI Works`} description={`Explore practical ${name.toLowerCase()} guides, production notes and visual content ideas from Faizan AI Works. Read the latest articles and project insights.`} path={`/blog/category/${Astro.params.category}/`}>
   <Breadcrumbs items={[{ name: 'Insights', href: '/blog/' }, { name }]} />
   <section style="padding-top:2rem"><div class="wrap">
     <h1 style="font-size:clamp(2rem,5vw,3.2rem)">{name}</h1>

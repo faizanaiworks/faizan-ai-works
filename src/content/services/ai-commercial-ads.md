@@ -3,7 +3,7 @@
 title: AI Commercial Ads
 shortTitle: AI Commercial Ads
 order: 2
-seoTitle: AI Commercial & Advertising Production | Faizan AI Works
+seoTitle: AI Commercial Ads for Brands in Lahore | Faizan AI Works
 description: AI commercial production for brands in Pakistan and abroad. TV-style spots and paid-social ads with concept, script, AI visuals and a finished edit.
 keyword: AI commercial production
 tagline: Polished 15 to 60 second ads for paid social, YouTube and web, without a location shoot.
@@ -47,6 +47,8 @@ faqs:
     a: Yes. Different hooks, lengths and aspect ratios can be produced from the same core assets. Scope is agreed in the quote.
   - q: Do you guarantee sales or results?
     a: No. Ad performance depends on the offer, targeting, budget and landing page as much as the video. We focus on making the creative as strong as possible.
+  - q: What should I send before you quote?
+    a: Share the product or service, audience, approved offer and claims, platform, preferred length and any brand assets. We will confirm the scope and included versions before work begins.
 
 related:
   - ugc-video-ads
@@ -74,3 +76,17 @@ One strong concept can become several tests: two hooks, a 15-second and a 30-sec
 ## Before you brief us
 
 Have the product name, the offer, the audience and where the ad will run. Photos of the product or logo files help a lot. If you have ads you like, send links in the contact form.
+
+## Build the commercial around one action
+
+An effective brief names the audience, offer and next step before it describes a visual style. Tell us whether the video should introduce a product, explain a feature, announce a launch or support a seasonal offer. Share any claims and product details that must remain exact. We can then shape one central idea and decide whether the ad needs a voice-over, on-screen copy, music, a product demonstration or a simple visual metaphor.
+
+## Versions that stay consistent
+
+After the core direction is approved, the same campaign idea can be adapted for placements such as a vertical feed video, a square post, a widescreen website player or a shorter cut. The exact list of versions is agreed before production so that the edit, captions and calls to action remain consistent. If each version needs a different offer, language or product shot, mention that in the brief because it changes the work involved.
+
+## Review claims and rights
+
+The business owner supplies and approves prices, product claims, disclaimers and terms. We do not invent evidence, reviews, awards or performance results. You also confirm that the supplied music, logo, product images and any real person's likeness may be used in the project. Usage rights for the final deliverables are written into the quote before work begins.
+
+An AI commercial can reduce the need for a location shoot for some concepts, but it is not the right choice for every product or message. If an exact physical demonstration or real customer testimony is essential, use approved real footage or a camera-based production route instead of presenting generated material as documentary proof.

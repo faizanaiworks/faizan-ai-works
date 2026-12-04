@@ -3,7 +3,7 @@
 title: UGC-Style Video Ads
 shortTitle: UGC Video Ads
 order: 3
-seoTitle: UGC-Style Video Ads for Brands | Faizan AI Works
+seoTitle: UGC-Style Video Ads for Brands | Faizan AI Works Lahore
 description: UGC-style video ads for TikTok, Reels and Shorts. Scripted, vertical, creator-style videos produced with AI for brands in Pakistan and worldwide.
 keyword: UGC video ads
 tagline: Vertical, creator-style ads built for TikTok, Instagram Reels and YouTube Shorts.
@@ -46,6 +46,8 @@ faqs:
     a: Platform and local rules on AI disclosure change. Check the current policy of each platform you advertise on, and tell us if you need specific labels.
   - q: Can the video show a person using my product?
     a: We can create scenes of product use. Rules around realistic people and claims apply, so we keep claims accurate and avoid fake reviews.
+  - q: What should I send before production?
+    a: Share the product, intended audience, approved benefit and claim wording, platform, brand assets and references. We confirm the included versions and revision scope in the quote.
 
 related:
   - ai-commercial-ads
@@ -68,4 +70,18 @@ We deliver several hooks over the same core body, named clearly, so your ad acco
 
 ## Good briefs for UGC ads
 
-Send the product, three customer pain points, the main benefit and any claims you are allowed to make. Add competitor or inspiration links in the contact form.
+Send the product, three customer pain points, the main benefit and any claims you are allowed to make. Share inspiration links when you contact us on WhatsApp or email.
+
+## Scripted creative, not a fake review
+
+UGC-style describes a creator-like format; it does not mean a real customer made the video. Our service develops scripted advertising in a native-feeling vertical style. We do not fabricate customer testimonials, ratings, personal experiences or before-and-after results. If you want to include a real customer's words or appearance, supply the approved material and confirm that the person has given permission for the intended advertising use.
+
+## Share the facts and restrictions
+
+Tell us who the product is for, what problem it addresses, what benefit is supported, which claim wording is approved and where the ad will run. Send product references, brand assets, required disclaimers, pronunciation notes and examples of tone. The business owner checks the product information and any regulated claims. If the brief relies on a real person's image or likeness, confirm the rights before production begins.
+
+## Build and review the versions
+
+We shape a hook and short script, agree the visual direction, produce the selected scenes and assemble the edit with captions and sound. You review the message and product details before the final cut. The quote specifies how many hooks, lengths, caption languages, platform formats and revisions are included. A new claim or audience after approval can change the work scope, so include the key requirements in the first brief.
+
+UGC-style creative is one option for a social campaign, not a promise that an ad will perform. Results also depend on the offer, audience selection, budget, platform delivery and landing page. The page describes a production service, not account management or paid media buying.

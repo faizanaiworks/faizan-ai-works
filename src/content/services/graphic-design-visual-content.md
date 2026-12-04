@@ -3,7 +3,7 @@ title: Graphic Design & Visual Content
 shortTitle: Graphic Design
 order: 12
 status: published
-seoTitle: Graphic Design & Visual Content | Faizan AI Works
+seoTitle: Social Media & Product Mockup Design | Faizan AI Works
 description: Professional social media post designs, promotional graphics and product mockups for brands and businesses by Faizan AI Works in Lahore.
 keyword: graphic design and visual content
 tagline: Professional visual designs and product mockups that help your brand stand out.
@@ -111,3 +111,17 @@ You share your requirements and references. We develop the design direction, cre
 Our service covers the creation and delivery of graphic designs and visual assets. Publishing posts, managing social media accounts, scheduling content, running advertising campaigns and handling ongoing digital marketing are not included in this service.
 
 You receive the finished designs and can publish or use them through your own team or marketing partner.
+
+## Plan the content before designing
+
+Share the platform, audience, objective, brand files, required wording, call to action and dimensions for each asset. For a carousel, tell us the order of the information and the one point a reader should remember. We can work from approved copy or discuss copy support as a separate scope. If a post includes a price, product claim or promotion, the business owner supplies and checks those details before the design is approved.
+
+## Posts, carousels and product mockups
+
+A feed post can announce an offer, introduce a product or present a short educational point. A carousel can break a guide or comparison into readable slides. Product mockups show how supplied packaging or artwork might appear in a presentation scene; they are visual presentation assets and are not proof of a manufactured product. We keep the supplied logo and approved visual identity consistent across the requested designs. Product images and mockups are reviewed for label, spelling and product-shape accuracy before final delivery.
+
+## Files and publishing responsibilities
+
+The quote lists the number of designs, export formats, platform sizes and revision rounds. Final files are delivered for your team or marketing partner to publish. This service does not include posting to accounts, community management, scheduling, ad buying or an ongoing content calendar unless those items are separately agreed. Keep copies of the final exports and the approved source text so future adaptations can follow the same direction.
+
+If you need moving content rather than a still graphic, discuss the professional video editing or social-video production options. We can help you choose the page that best fits the asset you need, without implying that a single design guarantees reach or sales.

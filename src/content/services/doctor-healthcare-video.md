@@ -4,7 +4,7 @@ title: Doctor and Healthcare Video Content
 shortTitle: Doctor Videos
 order: 10
 status: published
-seoTitle: Doctor and Healthcare Videos | Faizan AI Works
+seoTitle: Doctor & Healthcare Video Production | Faizan AI Works
 description: Doctor presenter videos, medical education, clinic promos and reels made with AI or recorded on camera, with professional editing for clinics and hospitals.
 keyword: doctor video production
 tagline: Educational and promotional video for doctors, clinics and hospitals, produced with AI or recorded on camera.
@@ -75,3 +75,19 @@ Healthcare content must be accurate and responsible. The doctor approves every s
 ## Related services
 
 See professional video editing and UGC-style ads for related work.
+
+## A review-first workflow
+
+Healthcare content starts with a topic and a source of approved information. The doctor or clinic supplies the facts, clinical wording, required disclaimers and intended audience. We can help turn that material into a clear script, but the qualified healthcare professional checks the script and the final edit before publication. This separation keeps production focused on communication while the provider remains responsible for medical accuracy and professional standards.
+
+## Choose the right recording style
+
+An AI presenter can be useful for a concise explainer when the doctor does not need to appear personally. A real-camera recording can introduce the clinician and support a more direct patient connection. The choice depends on consent, the topic, the available footage, the clinic's brand and the rules of the platform. If a digital presenter is meant to resemble a real person, obtain explicit permission before production. We do not create fake doctor endorsements or present generated footage as a real patient's experience.
+
+## Respect patient privacy
+
+Do not send patient names, faces, records or other identifiable health information unless the project has a lawful basis and the appropriate permission and safeguards. Use fictional or properly anonymised examples for educational content. Avoid making an individual's result look typical unless it is supported and approved. The clinic should review local advertising and professional rules for every market where it publishes.
+
+## Plan deliverables around the channel
+
+The brief should state whether the video is for a clinic website, a waiting-room screen, a social feed or a short vertical post. It should also specify caption language and any accessibility requirements. We agree export sizes, revision scope and the route for final medical approval before work begins. The page does not promise patient acquisition, treatment outcomes or a fixed production schedule.
