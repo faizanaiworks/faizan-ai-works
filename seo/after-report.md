@@ -17,7 +17,7 @@ Review branch: `seo/intent-led-refresh-2026-12-05`
 ## Verification
 
 - `npm ci`: **Passed** (283 packages installed). npm displayed a deprecation warning for `tsconfck@3.1.6` and install-script approval notices for esbuild/sharp packages.
-- `npm run build`: **Passed**, Astro generated 30 pages. Draft service pages are intentionally excluded.
+- `npm run build`: **Passed with warnings**, Astro generated 30 pages. Draft service pages are intentionally excluded. Astro emitted duplicate collection-ID warnings for each of the five new draft service IDs; these pages were excluded from generated routes, but the warning should be investigated before publishing any drafts.
 - `npm run verify:dist`: **Passed**, 32 HTML pages and 336 local asset/URL references checked under `/faizan-ai-works`.
 - `npm run check:seo`: **Passed**, 32 pages checked, one noindex placeholder, no findings from the current script.
 - Lighthouse: **Unverified**; the local Lighthouse CLI/package is not available. No score is claimed.
