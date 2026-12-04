@@ -3,7 +3,7 @@ name: Deploy Astro site to GitHub Pages
 on:
   push:
     branches:
-      - final-website-media-integration
+      - website-updated-2026-12-03
   workflow_dispatch:
 
 permissions:
