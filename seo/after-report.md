@@ -21,7 +21,7 @@ Review branch: `seo/intent-led-refresh-2026-12-05`
 - `npm run verify:dist`: **Passed**, 32 HTML pages and 336 local asset/URL references checked under `/faizan-ai-works`.
 - `npm run check:seo`: **Passed**, 32 pages checked, one noindex placeholder, no findings from the current script.
 - Lighthouse: **Unverified**; the local Lighthouse CLI/package is not available. No score is claimed.
-- Search Console sitemap fetch: **Unverified/pending**. The index and child sitemap URLs load as XML, but GSC's last observed status remained “Couldn't fetch” with no Last read date after resubmission. Google must process and read it before fetch success can be confirmed.
+- Search Console sitemap fetch: **Failing / unresolved**. Checked in the personal Faizan AI Works 01 account on 5 Dec 2026: the index sitemap was last read on 5 Dec, but its detail says “Sitemap could not be read”; the child and older sitemap submissions still show “Couldn't fetch.” The index and child URLs open publicly as XML, but this alone does not prove Google can fetch/parse them. Exact Google-side cause is not proven; no Search Console changes or production sitemap changes were made.
 - Browser QA of the four hero videos, live chatbot and interactive service cards: **Not performed in this code-only verification**. The changed pages are content/metadata; no media or chatbot implementation was changed.
 
 ## Items needing owner action
