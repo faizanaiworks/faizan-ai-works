@@ -21,7 +21,9 @@ const fileFor = (url) => {
   return false;
 };
 for (const f of htmls) {
-  const h = fs.readFileSync(f, 'utf8'); const rel = f.slice(dist.length);
+  const h = fs.readFileSync(f, 'utf8'); const rel = `/${path.relative(dist, f).replace(/\\/g, '/')}`;
+  if (rel.startsWith('/admin/')) continue; // CMS shell is published separately from the Astro design.
+  if (/^\/google[^/]*\.html$/i.test(rel)) continue; // Search Console verification token, not a styled page
   let sheets = 0;
   for (const m of h.matchAll(/<(link|script|img|source|video|audio)\b[^>]*>/gi)) {
     const tag = m[0];

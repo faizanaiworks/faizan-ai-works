@@ -14,11 +14,12 @@ const { p } = Astro.props;
 const d = p.data;
 const { Content } = await render(p);
 const path = `/case-studies/${p.id}/`;
-const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: `${d.title}: case study`, description: d.description,
+const caseDescription = `${d.title} case study: review the creative brief, production approach and final deliverables from Faizan AI Works.`;
+const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: `${d.title}: case study`, description: caseDescription,
   mainEntityOfPage: abs(path), author: { '@type': 'Person', name: 'Faizan Ali' }, publisher: { '@id': abs('/') + '#organization' },
   datePublished: d.publishDate.toISOString() }];
 ---
-<Base title={`${d.title}: Case Study | Faizan AI Works`} description={d.description} path={path} image={d.poster} noindex={d.placeholder} jsonLd={d.placeholder ? [] : ld}>
+<Base title={`${d.title}: Case Study | Faizan AI Works`} description={caseDescription} path={path} image={d.poster} noindex={d.placeholder} jsonLd={d.placeholder ? [] : ld}>
   <Breadcrumbs items={[{ name: 'Case studies', href: '/case-studies/' }, { name: d.title }]} />
   <section style="padding-top:2rem"><div class="wrap" style="max-width:900px">
     <h1 style="font-size:clamp(2rem,5.5vw,3.6rem)">{d.title}</h1>

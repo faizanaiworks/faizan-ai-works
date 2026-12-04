@@ -15,8 +15,9 @@ const exists = (href) => {
   return fs.existsSync(t) && (fs.statSync(t).isFile() || fs.existsSync(path.join(t, 'index.html'))) || fs.existsSync(t + '.html');
 };
 for (const f of files) {
-  const h = fs.readFileSync(f, 'utf8'); const rel = f.replace(dist, '');
+  const h = fs.readFileSync(f, 'utf8'); const rel = `/${path.relative(dist, f).replace(/\\/g, '/')}`;
   if (rel.startsWith('/admin/')) continue; // CMS shell, noindex
+  if (/^\/google[^/]*\.html$/i.test(rel)) continue; // Search Console verification token, not a content page
   if (/http-equiv="refresh"/.test(h)) continue; // redirect stubs
   const title = (h.match(/<title>(.*?)<\/title>/s) || [])[1];
   const desc = (h.match(/<meta name="description" content="(.*?)"/s) || [])[1];

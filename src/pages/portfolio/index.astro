@@ -19,7 +19,7 @@ const categories = [
 const categoryIds = uniq(projects.map((p) => p.data.category || 'video-projects'));
 const allPlaceholders = projects.length > 0 && projects.every((p) => p.data.placeholder);
 ---
-<Base title="AI Video & Ad Portfolio | Faizan AI Works" description="Browse Faizan AI Works projects by service, industry and format: AI commercials, UGC-style ads, fashion campaigns, product visuals and more." path="/portfolio/" noindex={allPlaceholders}>
+<Base title="AI Video, Social Design & Mockup Portfolio | Faizan AI Works" description="Explore AI video projects, social media post designs and product mockups by Faizan AI Works. Filter creative samples by service, industry and format." path="/portfolio/" noindex={allPlaceholders}>
   <Breadcrumbs items={[{ name: 'Portfolio' }]} />
   <section class="portfolio-page" style="padding-top:2rem"><div class="wrap">
     <h1 style="font-size:clamp(2.1rem,6vw,3.8rem)">Portfolio</h1>

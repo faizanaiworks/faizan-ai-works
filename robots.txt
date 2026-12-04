@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://faizan-ai-works.pages.dev/sitemap-index.xml
+Sitemap: https://faizanaiworks.github.io/faizan-ai-works/sitemap-index.xml

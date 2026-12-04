@@ -32,7 +32,7 @@ const ld = [{
   parentOrganization: { '@id': abs('/') + '#organization' },
   makesOffer: services.map((x) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: x.data.title, url: abs(`/services/${x.id}/`) } })),
   sameAs: Object.values(s),
-}, { '@context': 'https://schema.org', '@type': 'WebSite', url: abs('/'), name: settings.siteName }];
+}];
 
 const items = menuData.items.map((i: any) => ({ ...i, image: u(i.image) }));
 const cats = ['All', ...new Set(items.map((i: any) => i.category))] as string[];
@@ -45,7 +45,7 @@ const industry = [
   { title: 'Businesses & Other Industries', text: 'Restaurants, retail, fashion, education, travel and more: commercials, UGC-style ads, product visuals, websites and QR menus, made with AI or shot on camera.', href: '/services/', go: 'See all services' },
 ];
 ---
-<Base title="AI Video Production & Video Editing Agency in Lahore | Faizan AI Works" description="Professional AI creative and video production agency in Lahore: AI and camera video, video editing, real estate and doctor videos, ads, websites and QR menus." path="/" jsonLd={ld}>
+<Base title="AI Video Production & Editing in Lahore | Faizan AI Works" description="AI video production and professional editing in Lahore, Pakistan. Create commercials, social videos, product visuals and business content with Faizan AI Works." path="/" jsonLd={ld}>
 
 <section class="hero" id="home" style="padding-bottom:0">
   <div class="wrap hero-grid">
