@@ -9,7 +9,7 @@ ALLOWED_ORIGINS = "https://faizanaiworks.github.io"
 [[d1_databases]]
 binding = "DB"
 database_name = "faizan-ai-inquiries"
-database_id = "REPLACE_WITH_ID_FROM_wrangler_d1_create"
+database_id = "7ec8f301-e3c9-48f7-99e5-5f50764e4218"
 
 # Secrets (never commit them). Set with:  npx wrangler secret put ADMIN_TOKEN
 #   ADMIN_TOKEN          long random string used to view inquiries
