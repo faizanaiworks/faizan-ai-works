@@ -35,6 +35,13 @@ These are representative live web-search observations, not a full rank-tracking 
 - Product-visual searches surface product-image and ecommerce photography pages; they commonly clarify reference-photo inputs, product fidelity, final formats, and usage. Examples: [BAYLAB](https://baylab.agency/about.html) and [Brandlynd](https://brandlynd.pk/services/product-photography/).
 - Search snippets for chatbot development were noisy and often mixed software development, agencies, and tutorials. A focused service page should define actual integrations, supported languages, data/privacy boundaries, handoff behavior, and support before publication; these details need owner confirmation.
 
+## Research and overlap work added on 2026-12-05
+
+- Expanded the keyword map to 72 entries. Every row has country, city/market, intent, target URL, SERP/competitor source and research date. Search volume, CPC and Google Ads competition are marked “Not retrieved”: no Keyword Planner or Ads export/account data was supplied. Paid-advertiser competition is not organic SEO difficulty.
+- Researched direct and adjacent provider pages across Lahore/Pakistan AI video, editing/Reels, social design, product visuals, QR menus and chatbots, plus six export-market AI-video examples. See seo/competitor-research.md; this is a qualitative SERP sample, not a ranking/share report.
+- Added an on-page cannibalization map. Five draft services overlap published pages in four clusters: AI filmmaking/AI video, AI image generation/product photography, social posts/graphic design, and Reels/Shorts/editing/UGC. Recommendations preserve one primary live URL per intent; no redirects or canonicals changed.
+- Checked the five draft service file-stem IDs for uniqueness. A subsequent clean npm run build completed without duplicate-ID warnings and omitted all five drafts. Earlier duplicate warnings did not recur; no collection schema or routing change was needed.
+
 ## Scope decisions
 
 - Do not create thin location doorway pages. The current site has no verified market-specific client cases, local offices, Arabic service capability, or market-specific delivery details. Keep one truthful service page per service and add a market landing page only after the owner supplies real distinguishing information.

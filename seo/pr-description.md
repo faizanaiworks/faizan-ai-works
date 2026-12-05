@@ -5,6 +5,7 @@
 - Improve useful copy and search metadata on existing published service pages.
 - Improve title/description templates for blog category pages.
 - Add a keyword map, baseline audit, post-change report, editorial plan and off-site checklist.
+- Add a qualitative competitor/SERP review and a keyword cannibalization map. Search volumes, CPC and paid competition remain unreported without a verified Google Ads export.
 - Add five new service-page proposals in draft status so they do not appear in production until owner approval.
 
 ## Safety scope
@@ -20,6 +21,7 @@
 - `npm run verify:dist` — passed; 32 HTML pages and 336 local references.
 - `npm run check:seo` — passed; 32 checked, one noindex placeholder, no findings.
 - Lighthouse and browser interaction QA — unverified/not run.
-- GSC sitemap fetch — still pending; do not treat resubmission as proof of recovery.
+- Latest clean build rerun has no duplicate collection-ID warnings; all five draft service pages remain excluded.
+- GSC sitemap fetch — failing; GSC reports “Sitemap could not be read” after a read attempt on 5 Dec 2026. Do not treat public XML visibility or resubmission as proof of recovery.
 
-See `seo/audit-before.md`, `seo/after-report.md`, `seo/keyword-map.csv`, `seo/content-plan.md`, and `seo/off-site-checklist.md` for detail.
+See `seo/audit-before.md`, `seo/after-report.md`, `seo/keyword-map.csv`, `seo/competitor-research.md`, `seo/cannibalization-review.md`, `seo/content-plan.md`, and `seo/off-site-checklist.md` for detail.

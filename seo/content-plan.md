@@ -1,6 +1,6 @@
 # 20 blog topic proposals
 
-Status: ideas only. The first three are not drafted because the owner prompt requires approval first. No volumes are asserted.
+Status: ideas only. The first three are not drafted because the owner prompt requires approval first. No volumes are asserted. Research date: 2026-12-05. Consult keyword-map.csv and cannibalization-review.md before selecting a topic; topics 17 and 19 must not imply services or capabilities before their draft pages are approved.
 
 | # | Proposed title | Target query | Intent | Outline |
 |---|---|---|---|
@@ -20,7 +20,7 @@ Status: ideas only. The first three are not drafted because the owner prompt req
 | 14 | How Clinics Can Review Medical Video Scripts | doctor video production clinic script review | informational | source of claims; doctor approval; privacy; captions; publishing checklist |
 | 15 | Real Estate Video: Showing a Property Accurately | real estate video production | informational/commercial | verified features; walkthrough plan; AI vs camera; disclaimers; approval |
 | 16 | A Video Editing Handover Checklist for Small Businesses | professional video editing service | informational/transactional | footage organization; audio; brand files; caption language; export needs |
-| 17 | AI Filmmaking for Brands: From Brief to Final Cut | AI filmmaking studio | informational/commercial | concept; storyboard; generation limits; human edit; rights and review |
+| 17 | AI Video Production: Choosing a Concept, Scenes and Review Process | AI video production process | informational/commercial | concept; storyboard; generation limits; human edit; rights and review. Keep mapped to the existing AI video page; do not create a separate AI-filmmaking landing page without an owner-confirmed distinct offer. |
 | 18 | Planning a Fashion Campaign with AI Visuals | AI fashion campaign agency | informational/commercial | reference garments; art direction; consistency; model/likeness approvals; deliverables |
-| 19 | What to Confirm Before Building a Website Chatbot | website chatbot development checklist | informational/commercial | allowed knowledge; fallback; contact handoff; language; privacy and support |
+| 19 | What to Confirm Before Building a Website Chatbot | website chatbot development checklist | informational/commercial | allowed knowledge; fallback; contact handoff; language; privacy and support. Draft idea only; do not market chatbot-development services until the owner confirms scope and capability. |
 | 20 | Remote Creative Production Across Time Zones: A Client Checklist | remote video production agency | informational/commercial | brief handoff; async reviews; version naming; approval windows; delivery checklist |
