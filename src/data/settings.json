@@ -10,7 +10,7 @@
   "phoneDisplay": "+92 344 6678815",
   "email": "faizanaiworks01@gmail.com",
   "chatbotEndpoint": "https://faizan-ai-chatbot.faizanaiworks01.workers.dev",
-  "inquiryEndpoint": "",
+  "inquiryEndpoint": "https://faizan-ai-inquiries.faizanaiworks01.workers.dev",
   "turnstileSiteKey": "",
   "googleSiteVerification": "",
   "defaultOgImage": "/og-default.png",
