@@ -3,7 +3,7 @@
 backend:
   name: github
   repo: faizanaiworks/faizan-ai-works
-  branch: final-website-media-integration   # CMS reads and commits to this branch only; change deliberately when you decide to publish from another branch
+  branch: seo/intent-led-refresh-2026-12-05   # CMS reads and commits to the SEO branch only.
   # For phone-friendly GitHub login, deploy the free sveltia-cms-auth Worker and add its URL:
   # base_url: https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev
   # (Alternative for a sole owner: sign in with a GitHub Personal Access Token. See README.)
